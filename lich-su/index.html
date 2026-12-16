@@ -487,6 +487,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 
 <nav class="tabs" aria-label="Các mục chính">
   <div class="wrap">
+    <a href="#lo-trinh" data-v="lo-trinh">Lộ trình</a>
     <a href="#hom-nay" data-v="hom-nay">Hôm nay</a>
     <a href="#tra-cuu" data-v="tra-cuu">Tra cứu</a>
     <a href="#the-gioi" data-v="the-gioi">Thế giới</a>
@@ -522,6 +523,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 </main>
 
 <nav class="bnav" aria-label="Điều hướng nhanh">
+  <a href="#lo-trinh" data-v="lo-trinh"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Lộ trình</a>
   <a href="#hom-nay" data-v="hom-nay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Hôm nay</a>
   <a href="#tra-cuu" data-v="tra-cuu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Tra cứu</a>
   <a href="#the-gioi" data-v="the-gioi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>Thế giới</a>
@@ -1131,5 +1133,7 @@ window.addEventListener("hashchange", route);
 drawRibbon(); drawTimeline(); drawDynasties(); drawSources(); drawList(); drawToday(); route();
 }
 </script>
+<script>window.LT_CFG={theme:{bg:'#7a2318',bg2:'#8a2c1f',ink:'#b9773a',bar:'#5a170f',bar2:'#4b130c',foot:'#4b130c',pat:'dongson'},title:"Lộ trình Lịch sử",home:"#hom-nay",token:"hinh-tuong.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("bk-read")||"{}")||{}}catch(e){}const S=window.SU;return S.periods.map(p=>({name:p.ten,items:S.entries.filter(e=>e.p===p.id).map(e=>({id:e.id,t:e.t,done:!!R[e.id],href:"#muc-"+e.id}))}))}};</script>
+<script src="lo-trinh.js"></script>
 </body>
 </html>

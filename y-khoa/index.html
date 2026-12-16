@@ -357,6 +357,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <div class="dd" id="dd" role="listbox"></div>
  </div>
  <nav class="tools">
+  <button class="tb" data-nav="lo-trinh" title="Lộ trình"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span class="lbl">Lộ trình</span></button>
   <button class="tb" data-nav="" title="Trang chủ"><svg class="i"><use href="#i-home"/></svg><span class="lbl">Trang chủ</span></button>
   <button class="tb" data-nav="quiz" id="tbq" title="Ôn tập"><svg class="i"><use href="#i-cards"/></svg><span class="lbl">Ôn tập</span></button>
   <button class="tb" data-nav="saved" id="tbs" title="Đã lưu"><svg class="i"><use href="#i-star"/></svg><span class="lbl">Đã lưu</span><span class="n" id="nsaved"></span></button>
@@ -887,5 +888,7 @@ route();
 }
 </script>
 <script>{const f=(()=>{try{return window.top!==window}catch(_){return true}})();if(!f&&"serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});}</script>
+<script>window.LT_CFG={theme:{bg:'#31aeb6',img:'nen-y-khoa.jpg',bar:'#17797b',bar2:'#136a6c',foot:'#136a6c'},title:"Lộ trình Y khoa",home:"",token:"hinh-tuong.png",units(){let L=[];try{L=JSON.parse(localStorage.getItem("yk-learn"))||[]}catch(e){}const S=new Set(L),D=(window.YK_D||[]).filter(e=>!e.plan);return [["gp","Giải phẫu"],["sl","Sinh lý"],["slb","Sinh lý bệnh"],["ncs","Nội cơ sở"],["noi","Nội khoa"],["ngoai","Ngoại khoa"],["san","Sản phụ khoa"],["nhi","Nhi khoa"],["td","Thang điểm"]].map(([c,n])=>({name:n,items:D.filter(e=>e.c===c).map(e=>({id:e.id,t:e.t,done:S.has(e.id),href:"#"+e.id}))}))}};</script>
+<script src="lo-trinh.js"></script>
 </body>
 </html>

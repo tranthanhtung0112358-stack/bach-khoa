@@ -181,7 +181,7 @@ select{font-size:16px;min-height:40px;border-radius:8px;background:var(--bg2);co
 <header class="top">
   <a class="logo" href="#trang-chu"><i></i>Bách khoa Thiên văn</a>
   <button class="btn tocbtn" id="tocbtn" aria-label="Mở mục lục">☰ Mục lục</button>
-  <nav class="nav" id="nav"><a href="#hom-nay" data-v="today">Hôm nay</a><a href="#trang-chu" data-v="home">Mục lục</a><a href="#tu-dien" data-v="gloss">Từ điển</a><a href="#on-tap" data-v="quiz">Ôn tập</a></nav>
+  <nav class="nav" id="nav"><a href="#lo-trinh" data-v="path">Lộ trình</a><a href="#hom-nay" data-v="today">Hôm nay</a><a href="#trang-chu" data-v="home">Mục lục</a><a href="#tu-dien" data-v="gloss">Từ điển</a><a href="#on-tap" data-v="quiz">Ôn tập</a></nav>
   <div class="srch"><input id="q" type="search" placeholder="Tìm: hố đen, Sao Hỏa, nhật thực…" autocomplete="off" aria-label="Tìm kiếm"><div class="res" id="res" hidden></div></div>
 </header>
 <main id="app"><p class="band">Đang mở bách khoa…</p></main>
@@ -442,5 +442,7 @@ res.addEventListener('click', () => { res.hidden = true; qi.value = ''; });
 route();
 }
 </script>
+<script>window.LT_CFG={theme:{bg:'#141a46',bar:'#0c1033',bar2:'#0a0d2a',foot:'#0a0d2a',pat:'stars'},title:"Lộ trình Thiên văn",home:"#trang-chu",token:"hinh-tuong.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("tv-read")||"{}")}catch(e){}return (window.CH||[]).map(c=>({name:"Chương "+c.n+": "+c.t,items:c.sec.map(s=>({id:s.id,t:s.t,done:!!R[s.id],href:"#"+s.id}))}))}};</script>
+<script src="lo-trinh.js"></script>
 </body>
 </html>

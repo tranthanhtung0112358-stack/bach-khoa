@@ -181,7 +181,7 @@ svg.dg .w{fill:#fff;stroke:#1f2a2e99;stroke-width:3px}
 <header class="top">
   <a class="logo" href="#trang-chu"><i><b></b><b></b><b></b></i>Bách khoa Kinh tế học</a>
   <button class="btn tocbtn" id="tocbtn" aria-label="Mở mục lục">☰ Mục lục</button>
-  <nav class="nav" id="nav"><a href="#hom-nay" data-v="today">Hôm nay</a><a href="#trang-chu" data-v="home">Mục lục</a><a href="#tu-dien" data-v="gloss">Từ điển</a><a href="#on-tap" data-v="quiz">Ôn tập</a></nav>
+  <nav class="nav" id="nav"><a href="#lo-trinh" data-v="path">Lộ trình</a><a href="#hom-nay" data-v="today">Hôm nay</a><a href="#trang-chu" data-v="home">Mục lục</a><a href="#tu-dien" data-v="gloss">Từ điển</a><a href="#on-tap" data-v="quiz">Ôn tập</a></nav>
   <div class="srch"><input id="q" type="search" placeholder="Tìm: lạm phát, lãi kép, Nash…" autocomplete="off" aria-label="Tìm kiếm"><div class="res" id="res" hidden></div></div>
 </header>
 <main id="app"><p class="band">Đang mở bách khoa…</p></main>
@@ -366,5 +366,7 @@ route();
 }
 </script>
 <script>{const f=(()=>{try{return window.top!==window}catch(_){return true}})();if(!f&&"serviceWorker" in navigator&&window.isSecureContext){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});}}</script>
+<script>window.LT_CFG={theme:{bg:'#1f6b3d',bar:'#124a29',bar2:'#0f3f23',foot:'#0f3f23',pat:'money'},title:"Lộ trình Kinh tế học",home:"#trang-chu",token:"hinh-tuong.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("kt-read")||"{}")}catch(e){}return (window.CH||[]).map(c=>({name:"Chương "+c.n+": "+c.t,items:c.sec.map(s=>({id:s.id,t:s.t,done:!!R[s.id],href:"#"+s.id}))}))}};</script>
+<script src="lo-trinh.js"></script>
 </body>
 </html>
