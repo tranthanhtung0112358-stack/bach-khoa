@@ -3,7 +3,7 @@
    2) Mở được trang khi không có mạng.
    v2: không chặn lượt mở trang (navigation) và không lưu phản hồi có chuyển hướng,
    để Safari không báo lỗi "Response served by service worker has redirections". */
-const CACHE = "kinh-te-v4";
+const CACHE = "kinh-te-v5";
 const CORE = ["index.html", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "figs.js", "figs-2.js", "data-1.js", "data-2.js", "data-3.js", "credits.js", "scenes.js", "events.js"];
 
@@ -12,7 +12,9 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()).then(cacheImages));
+    .then(() => self.clients.claim()));
+  /* tải ảnh chạy nền, KHÔNG giữ bước kích hoạt (để thông báo đẩy hoạt động ngay) */
+  cacheImages();
 });
 /* Tải dần toàn bộ ảnh về máy (sau khi cài) để đọc offline */
 async function cacheImages() {
@@ -64,3 +66,5 @@ self.addEventListener("notificationclick", e => {
     return self.clients.openWindow(url);
   }));
 });
+
+self.addEventListener("message", e => { if (e.data === "cache-images") e.waitUntil(cacheImages()); });

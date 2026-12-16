@@ -3,7 +3,7 @@
    2) Nhận thông báo đẩy hằng ngày từ máy chủ (iPhone đã thêm vào MH chính, Android, máy tính).
    v2: không chặn lượt mở trang (navigation) và không lưu phản hồi có chuyển hướng,
    để Safari không báo lỗi "Response served by service worker has redirections". */
-const CACHE = "thien-van-v6";
+const CACHE = "thien-van-v7";
 const CORE = ["index.html", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "figs.js", "figs-2.js", "data-1.js", "data-2.js", "data-3.js", "data-4.js", "events.js", "credits.js"];
 
@@ -12,7 +12,9 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()).then(cacheImages));
+    .then(() => self.clients.claim()));
+  /* tải ảnh chạy nền, KHÔNG giữ bước kích hoạt (để thông báo đẩy hoạt động ngay) */
+  cacheImages();
 });
 /* Tải dần toàn bộ ảnh về máy (sau khi cài) để đọc offline */
 async function cacheImages() {
@@ -62,3 +64,5 @@ self.addEventListener("notificationclick", e => {
     return self.clients.openWindow(url);
   }));
 });
+
+self.addEventListener("message", e => { if (e.data === "cache-images") e.waitUntil(cacheImages()); });

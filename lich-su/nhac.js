@@ -26,8 +26,23 @@
     if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
     return j;
   }
-  async function reg() { return navigator.serviceWorker.ready; }
-  async function getSub() { if (!supported) return null; const r = await reg(); return r.pushManager.getSubscription(); }
+  /* Chờ service worker của ứng dụng ở trạng thái "activated" (tối đa 20 giây) */
+  async function reg() {
+    let r = await navigator.serviceWorker.getRegistration();
+    if (!r) r = await navigator.serviceWorker.register('sw.js');
+    const w = r.installing || r.waiting || r.active;
+    if (w && w.state !== 'activated') {
+      await new Promise((ok, no) => {
+        const t = setTimeout(() => no(new Error('sw')), 20000);
+        const chk = () => { const a = r.active; if (a && a.state === 'activated') { clearTimeout(t); ok(); } };
+        [r.installing, r.waiting, r.active].forEach(x => x && x.addEventListener('statechange', chk));
+        chk();
+      });
+    }
+    if (!r.active) throw new Error('sw');
+    return r;
+  }
+  async function getSub() { if (!supported) return null; const r = await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; }
   async function enable(hour) {
     const p = await Notification.requestPermission();
     if (p !== 'granted') throw new Error('perm');
@@ -83,7 +98,7 @@
       const opts = Array.from({ length: 24 }, (_, h) => `<option value="${h}"${h === hour ? ' selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('');
       const n = next();
       body = `<h3>🔔 Nhắc mỗi ngày</h3>
-<p>${on ? `Đang bật: mỗi ngày lúc <b>${String(hour).padStart(2, '0')}:00</b> (giờ Việt Nam) máy sẽ nhắc bạn học.` : 'Mỗi ngày đến giờ đã chọn, máy sẽ hiện thông báo nhắc bài tiếp theo, kể cả khi ứng dụng đang tắt.'}</p>
+<p style="font-size:13px">Mỗi ứng dụng bật nhắc riêng.</p><p>${on ? `Đang bật: mỗi ngày lúc <b>${String(hour).padStart(2, '0')}:00</b> (giờ Việt Nam) máy sẽ nhắc bạn học.` : 'Mỗi ngày đến giờ đã chọn, máy sẽ hiện thông báo nhắc bài tiếp theo, kể cả khi ứng dụng đang tắt.'}</p>
 ${n.t ? `<p>Bài tiếp theo: <b>${esc(n.t)}</b></p>` : ''}
 <div class="nh-row"><label for="nh-h">Giờ nhắc</label><select id="nh-h">${opts}</select></div>
 <button class="nh-b" data-nh="on">${on ? 'Lưu giờ nhắc' : 'Bật nhắc mỗi ngày'}</button>
@@ -99,15 +114,15 @@ ${Notification.permission === 'denied' ? '<p>Thông báo đang bị chặn. Vào
       const b = e.target.closest('[data-nh]'); if (!b) return;
       b.disabled = true;
       try {
-        if (b.dataset.nh === 'on') { const h = +sh.querySelector('#nh-h').value; say('Đang bật…'); await enable(h); sh.remove(); open(); return; }
+        if (b.dataset.nh === 'on') { const h = +sh.querySelector('#nh-h').value; say('Đang bật…'); await enable(h); let r = {}; try { r = await test(); } catch (_) {} sh.remove(); await open(); const sh2 = document.querySelector('.nh-sh .nh-st'); if (sh2) sh2.textContent = r.ok ? 'Đã bật! Một thông báo thử vừa được gửi tới máy này.' : 'Đã bật nhắc. (Chưa gửi thử được, bấm Gửi thử để kiểm tra.)'; return; }
         if (b.dataset.nh === 'test') { say('Đang gửi…'); const r = await test(); say(r.ok ? 'Đã gửi! Thông báo sẽ hiện sau vài giây.' : 'Máy chủ báo lỗi ' + r.status + '. Thử tắt rồi bật lại nhắc.', !r.ok); }
         if (b.dataset.nh === 'off') { await disable(); sh.remove(); open(); return; }
       } catch (err) {
-        say(err.message === 'perm' ? 'Bạn chưa cho phép thông báo.' : 'Không kết nối được máy chủ nhắc. Kiểm tra mạng rồi thử lại.', true);
+        say(err.message === 'perm' ? 'Bạn chưa cho phép thông báo.' : err.message === 'sw' ? 'Ứng dụng đang cập nhật, hãy tắt hẳn ứng dụng rồi mở lại và thử lần nữa.' : /fetch|network|Load failed/i.test(err.message) ? 'Không kết nối được máy chủ nhắc. Kiểm tra mạng rồi thử lại.' : 'Lỗi: ' + err.message, true);
       }
       b.disabled = false;
     });
   }
   window.Nhac = { open, refresh };
-  addEventListener('load', () => setTimeout(refresh, 3000));
+  addEventListener('load', () => setTimeout(() => { refresh(); if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('cache-images'); }, 3000));
 })();
