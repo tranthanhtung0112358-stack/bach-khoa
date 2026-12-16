@@ -357,6 +357,20 @@ body.pathmode{background:#2f86d2}
 .pgo:active{transform:translateY(3px);box-shadow:0 2px 0 #45753c}
 @media (max-width:860px){.phead{top:calc(54px + env(safe-area-inset-top))}.pcoach{top:calc(100px + env(safe-area-inset-top))}}
 @media (max-width:560px){.pathbtn span{display:none}body.pathmode .pathbtn span{display:none}.usign{width:128px}.pdeco{transform:scale(.8);transform-origin:50% 100%}}
+
+/* ---- 3D: mây, đền, tháp, tiêu đề xanh kiểu bản đồ câu đố ---- */
+body.pathmode .top{display:none}
+.ptitle{position:sticky;top:0;z-index:31;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;background:#1d5b93;color:#fff}
+.ptitle h2{margin:0;text-align:center;font:900 20px/1.2 var(--font);letter-spacing:.01em}
+.pback{border:0;background:none;color:#fff;width:44px;height:44px;display:grid;place-items:center}.pback svg{width:26px;height:26px}
+.phead,body.pathmode .phead{top:calc(56px + env(safe-area-inset-top));background:#1a5288;border-top:1px solid rgba(255,255,255,.12)}
+body.pathmode .pcoach{position:absolute;top:auto;left:0;right:0;margin-top:0}
+.nd .nnum,.nd .nchk{text-shadow:0 2px 0 #fff,0 -2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff,0 5px 4px rgba(10,40,80,.25)}
+.nd .cl3{position:absolute;left:-12%;width:124%;bottom:4%;height:auto;filter:drop-shadow(0 8px 6px rgba(10,40,80,.3))}
+.nd.done .cl3{filter:saturate(1.6) brightness(.97) drop-shadow(0 8px 6px rgba(10,40,80,.3))}
+.nd.lock .cl3{filter:brightness(.93) drop-shadow(0 8px 6px rgba(10,40,80,.3))}
+.nd .nnum,.nd .nchk,.nd .nic{margin-top:-4%}
+.pdeco img.d3{position:absolute;left:0;bottom:0;width:150px;height:auto;filter:drop-shadow(0 12px 10px rgba(10,40,80,.32))}
 .sheet{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
 .sbody{position:relative;width:min(640px,100%);background:var(--surf);border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;gap:16px;animation:up .2s ease}
@@ -410,8 +424,8 @@ body.pathmode{background:#2f86d2}
   <div class="backdrop" id="backdrop"></div>
   <aside class="lib" id="lib">
     <div class="libhead">
-      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 16/12/2026 · lần 10</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <h3>Thư viện <small class="ver">bản 16/12/2026 · lần 10</small></h3>
+      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 16/12/2026 · lần 11</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <h3>Thư viện <small class="ver">bản 16/12/2026 · lần 11</small></h3>
       <div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Tìm khai cuộc, biến thể…" autocomplete="off"></div>
       <div class="rev">
         <button class="btn" id="revSic" title="Luyện ngẫu nhiên một biến Sicilian chưa thuộc">Ôn Sicilian</button>
@@ -1168,7 +1182,7 @@ function renderPath(){
   const cyc=[];for(let i=0;i<amp;i++)cyc.push(i);for(let i=amp;i>-amp;i--)cyc.push(i);for(let i=-amp;i<0;i++)cyc.push(i);
   const BOT=330,HT=Math.ceil((BOT+all.length*H2+260)/H2)*H2,cx=W/2;
   const pos=n=>({x:cx+cyc[n.k%cyc.length]*H2,y:HT-BOT-n.k*H2});
-  let h=`<div class="phead"><span class="pst fire" title="Chuỗi ngày học">${ic('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>')}${streakDays()}</span><span class="pst gem" title="Điểm kinh nghiệm">${ic('<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/>')}${xp()} XP</span><span class="pst pz" title="Điểm câu đố">${ic('<path d="M10 3h4v3a2 2 0 1 0 0 4v1h3v4h-1a2 2 0 1 0 0 4h1v2H7v-5h1a2 2 0 1 0 0-4H7V6h3z"/>')}${PZ.rating}</span><span class="pst pct">${Math.round(done/tot*100)}%</span></div>
+  let h=`<div class="ptitle"><button class="pback" data-a="pback" aria-label="Về bàn cờ">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><h2>Lộ trình khai cuộc</h2><button class="pback" data-a="plib" aria-label="Thư viện">${ic('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/>')}</button></div><div class="phead"><span class="pst fire" title="Chuỗi ngày học">${ic('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>')}${streakDays()}</span><span class="pst gem" title="Điểm kinh nghiệm">${ic('<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/>')}${xp()} XP</span><span class="pst pz" title="Điểm câu đố">${ic('<path d="M10 3h4v3a2 2 0 1 0 0 4v1h3v4h-1a2 2 0 1 0 0 4h1v2H7v-5h1a2 2 0 1 0 0-4H7V6h3z"/>')}${PZ.rating}</span><span class="pst pct">${Math.round(done/tot*100)}%</span></div>
   <div class="pcoach"><img src="han-tin.jpg" alt="Hàn Tín"><p>${TIPS[(new Date().getDate())%TIPS.length]}</p></div>`;
   h+=`<div class="pmap" style="width:${W}px;height:${HT}px"><svg class="pbg" width="${W}" height="${HT}" aria-hidden="true"><defs><pattern id="dia" patternUnits="userSpaceOnUse" width="${T}" height="${T}" x="${cx-H2}" y="${(HT-BOT)%T-H2}"><rect width="${T}" height="${T}" fill="#2f86d2"/><path d="M${H2} 0L${T} ${H2}L${H2} ${T}L0 ${H2}z" fill="#3b93dd"/></pattern>
     <pattern id="wood" patternUnits="userSpaceOnUse" width="${T}" height="${T}" x="${cx-H2}" y="${(HT-BOT)%T-H2}"><rect width="${T}" height="${T}" fill="#b9732f"/><path d="M${H2} 0L${T} ${H2}L${H2} ${T}L0 ${H2}z" fill="#d99a52"/></pattern>
@@ -1178,20 +1192,20 @@ function renderPath(){
   // trang trí: mây bồng và công trình ở bên trống
   units.forEach(u=>{
     const mid=u.nodes[Math.floor(u.nodes.length/2)],p=pos(mid),left=p.x>cx-1?true:false,dk=u.gi%4;
-    const art=u.gi===0?'':dk===1?TOWER:dk===2?PAGODA:dk===3?SUN:TOWER;
+    const art=u.gi===0?'':(u.gi%2?'<img class="d3" src="thap.png" alt="">':'<img class="d3" src="den.png" alt="">');
     const dx=left?Math.max(8,p.x-T*1.6-150):Math.min(W-158,p.x+T*0.9);
-    if(art)h+=`<div class="pdeco" style="left:${dx}px;top:${p.y-150}px"><span class="dcl a">${cloud('#fff','#bcd6ec','#e9f4fd')}</span><span class="dcl b">${cloud('#fff','#bcd6ec','#e9f4fd')}</span>${art}</div>`;
+    if(art)h+=`<div class="pdeco" style="left:${dx}px;top:${p.y-150}px">${art}</div>`;
     const f=u.nodes[0],pf=pos(f),sl=pf.x>cx-1;
     h+=`<div class="usign ${sl?'l':'r'}" style="--c:${UCOL[u.gi%UCOL.length][0]};--cd:${UCOL[u.gi%UCOL.length][1]};top:${pf.y-28}px;${sl?`right:${W-pf.x+H2+6}px`:`left:${pf.x+H2+6}px`}"><small>CHẶNG ${u.gi+1}</small><b>${u.g.n}</b><span class="ubar"><i style="width:${u.nodes.filter(n=>n.done).length/u.nodes.length*100}%"></i></span><button class="ubook" data-ub="${u.gi}" aria-label="Lý thuyết ${u.g.n}">${ic('<path d="M12 6c-2-1.6-4.8-2-8-1.6v13.2c3.2-.4 6 0 8 1.6 2-1.6 4.8-2 8-1.6V4.4C16.8 4 14 4.4 12 6z"/><path d="M12 6v13.2"/>')}</button></div>`;
   });
   all.forEach(n=>{
     const p=pos(n);let cls='nd t-'+n.type,inner='';
     if(n.done)cls+=' done';if(n.lock)cls+=' lock';if(n.cur)cls+=' cur';
-    const cl=n.done?cloud('#ffd24a','#c99400','#e6b422'):cloud('#f4faff','#8fb4d3','#d6e8f6');
+    const cl=`<img class="cl3" src="${n.done?'may-vang.png':'may-trang.png'}" alt="">`;
     if(n.type==='line')inner=n.done?'<b class="nchk">✓</b>':(n.cur?'':`<b class="nnum">${n.k+1}</b>`);
     else inner=`<span class="nic">${n.type==='chest'?CHEST:TROPHY}</span>`;
     const lab=n.type==='line'?n.l.n:n.type==='chest'?'Rương câu đố':'Kiểm tra chặng';
-    h+=`<div class="nwrap${n.cur?' hascur':''}" style="left:${p.x}px;top:${p.y}px;--sz:${T*0.86}px">${n.cur?`<span class="token"><img src="ma-3d-go.png" alt=""><span class="tbub">${PS(n.type==='line'?(n.l.moves[lineKey(n.l)-1]||{piece:'N'}).piece.toUpperCase():'N')}</span></span>`:''}<button class="${cls}" data-nk="${n.k}" aria-label="Chặng ${n.k+1}: ${lab}${n.done?' – đã xong':n.lock?' – chưa mở':''}">${cl}${inner}</button></div>`;
+    h+=`<div class="nwrap${n.cur?' hascur':''}" style="left:${p.x}px;top:${p.y}px;--sz:${T*0.86}px">${n.cur?`<span class="token"><img src="ma-3d-moi.png" alt=""><span class="tbub">${PS(n.type==='line'?(n.l.moves[lineKey(n.l)-1]||{piece:'N'}).piece.toUpperCase():'N')}</span></span>`:''}<button class="${cls}" data-nk="${n.k}" aria-label="Chặng ${n.k+1}: ${lab}${n.done?' – đã xong':n.lock?' – chưa mở':''}">${cl}${inner}</button></div>`;
   });
   h+=`<div class="pend" style="top:${HT-BOT-all.length*H2-200}px">${TROPHY}<p>Hoàn thành mọi chặng để thành bậc thầy khai cuộc!</p></div></div>
   <div class="pfoot"><div class="pscore"><b>${xp()}</b><span>XP</span><i><u style="width:${Math.round(done/tot*100)}%"></u></i><em>${done}/${tot}</em></div>
@@ -1728,6 +1742,7 @@ openLine(ALL[0]);
 $('pathBtn').addEventListener('click',()=>showPath(!document.body.classList.contains('pathmode')));
 $('path').addEventListener('click',e=>{
   if(e.target.closest('[data-a=pgo]')){const c=$('path').querySelector('.nd.cur');if(c)c.click();return;}
+  if(e.target.closest('[data-a=pback]')){showPath(false);return;}
   if(e.target.closest('[data-a=plib]')){document.body.classList.add('drawer');return;}
   const ub=e.target.closest('[data-ub]');if(ub){const u=$('path')._units[+ub.dataset.ub];showPath(false);openLine(u.g.lines[0]);return;}
   const b=e.target.closest('[data-nk]');if(!b)return;
