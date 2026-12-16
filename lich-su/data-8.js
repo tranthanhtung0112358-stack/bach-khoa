@@ -1,0 +1,213 @@
+/* Sử Việt — dữ liệu phần 8: thêm sự kiện, nhân vật cận đại (1858 – 1945) và hiện đại (1945 – nay) */
+window.SU = window.SU || { entries: [] };
+
+SU.entries.push(
+/* ================= CẬN ĐẠI ================= */
+{ id: "nguyen-dinh-chieu", t: "Nguyễn Đình Chiểu", k: "nhan-vat", p: "phap-thuoc", y: 1822, y2: 1888, yl: "1822 – 1888",
+  s: "Nhà thơ mù yêu nước của Nam Kỳ, tác giả 'Lục Vân Tiên' và 'Văn tế nghĩa sĩ Cần Giuộc'.",
+  b: ["Nguyễn Đình Chiểu sinh ở Gia Định, đỗ tú tài năm 1843. Năm 1849, trên đường ra Huế thi, ông nghe tin mẹ mất, về chịu tang, khóc thương đến mù cả hai mắt. Ông mở trường dạy học, bốc thuốc chữa bệnh, được gọi là Đồ Chiểu.",
+     "Khi Pháp đánh Gia Định, ông dùng thơ văn cổ vũ kháng chiến. 'Văn tế nghĩa sĩ Cần Giuộc' (1861) ca ngợi những người nông dân áo vải hy sinh vì nước. Ông từ chối mọi sự mua chuộc của thực dân, sống ở Ba Tri (Bến Tre) đến khi mất. Truyện thơ Nôm 'Lục Vân Tiên' được truyền tụng rộng rãi khắp Nam Bộ."],
+  ev: ["su-lieu"], src: ["TDBK", "LSVN:6"], rel: ["khang-chien-nam-ky", "phap-xam-luoc"] },
+
+{ id: "tran-trong-kim", t: "Trần Trọng Kim", k: "nhan-vat", p: "phap-thuoc", y: 1883, y2: 1953, yl: "1883 – 1953",
+  s: "Nhà giáo, nhà sử học, tác giả 'Việt Nam sử lược'; Thủ tướng chính phủ Đế quốc Việt Nam năm 1945.",
+  b: ["Trần Trọng Kim người Nghi Xuân (Hà Tĩnh), học ở Pháp, làm thanh tra các trường tiểu học. Ông là tác giả 'Việt Nam sử lược' (1920), bộ thông sử đầu tiên viết bằng chữ Quốc ngữ, cùng 'Nho giáo' và bộ sách giáo khoa 'Quốc văn giáo khoa thư' (soạn chung).",
+     "Sau khi Nhật đảo chính Pháp, ông được Bảo Đại cử làm Thủ tướng (17/4/1945). Chính phủ của ông tồn tại khoảng bốn tháng, đã đưa chữ Quốc ngữ vào giảng dạy ở bậc trung học và thu hồi Bắc Kỳ, Nam Kỳ về danh nghĩa; nhưng thực quyền vẫn nằm trong tay Nhật. Chính phủ từ chức tháng 8/1945."],
+  ev: ["su-lieu", "tranh-luan"], src: ["VSL", "LSVN:9", "TDBK"], note: "Đánh giá về chính phủ Trần Trọng Kim còn khác nhau: có ý kiến coi đây là chính phủ bù nhìn của Nhật, có ý kiến ghi nhận một số việc làm vì quyền lợi dân tộc trong hoàn cảnh hạn chế.", rel: ["nhat-dao-chinh", "bao-dai"] },
+
+{ id: "pham-quynh-nam-phong", t: "Phạm Quỳnh và Nam Phong tạp chí", k: "nhan-vat", p: "phap-thuoc", y: 1917, y2: 1945, yl: "1892 – 1945",
+  s: "Chủ bút tạp chí Nam Phong (1917–1934), người cổ xúy chủ nghĩa quốc gia văn hóa và chủ trương lập hiến.",
+  b: ["Phạm Quỳnh (1892–1945) quê Hải Dương, làm việc ở Trường Viễn Đông Bác cổ. Năm 1917, với sự hậu thuẫn của chính quyền thuộc địa, ông làm chủ bút tạp chí Nam Phong, đăng nhiều bài khảo cứu, dịch thuật văn hóa Đông – Tây, góp phần phát triển văn xuôi chữ Quốc ngữ. Ông đề cao 'Truyện Kiều còn, tiếng ta còn; tiếng ta còn, nước ta còn'.",
+     "Từ năm 1932, ông làm quan ở triều đình Huế (Thượng thư bộ Học, rồi Thượng thư bộ Lại), chủ trương quân chủ lập hiến. Tháng 9/1945, ông bị lực lượng Việt Minh ở Huế bắt và xử tử."],
+  ev: ["su-lieu", "tranh-luan"], src: ["TDBK", "LSVN:8", "LSVN:9"], note: "Vai trò của Phạm Quỳnh được đánh giá rất khác nhau: đóng góp lớn về văn hóa, ngôn ngữ, nhưng hợp tác chặt chẽ với chính quyền thuộc địa.", rel: ["chu-quoc-ngu", "tho-moi", "nguyen-du"] },
+
+{ id: "thanh-nien-cach-mang", t: "Hội Việt Nam Cách mạng Thanh niên", k: "su-kien", p: "phap-thuoc", y: 1925, y2: 1929, yl: "6/1925 – 1929",
+  s: "Tổ chức tiền thân của Đảng Cộng sản, do Nguyễn Ái Quốc lập ở Quảng Châu.",
+  b: ["Tháng 6/1925, từ nhóm Tâm tâm xã, Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên ở Quảng Châu, mở các lớp huấn luyện chính trị cho thanh niên từ trong nước sang. Ngày 21/6/1925, số đầu tiên của báo Thanh niên ra đời; ngày này nay là Ngày Báo chí Cách mạng Việt Nam.",
+     "Bài giảng ở các lớp huấn luyện được in thành sách 'Đường Kách mệnh' (1927). Năm 1928, Hội phát động phong trào 'vô sản hóa', đưa hội viên vào nhà máy, hầm mỏ, đồn điền. Năm 1929, Hội phân hóa, dẫn tới sự ra đời của các tổ chức cộng sản."],
+  ev: ["su-lieu"], src: ["HCM", "LSD", "LSVN:8"],
+  db: [["2/1925", "Lập nhóm Cộng sản đoàn trong Tâm tâm xã."], ["6/1925", "Thành lập Hội Việt Nam Cách mạng Thanh niên."], ["21/6/1925", "Báo Thanh niên số 1."], ["1927", "Xuất bản 'Đường Kách mệnh'."], ["1928", "Phong trào 'vô sản hóa'."], ["5/1929", "Đại hội lần thứ nhất ở Hương Cảng; đoàn Bắc Kỳ bỏ về, chuẩn bị lập Đông Dương Cộng sản Đảng."]],
+  rel: ["nguyen-ai-quoc", "thanh-lap-dang", "pham-hong-thai"] },
+
+{ id: "pham-hong-thai", t: "Phạm Hồng Thái và tiếng bom Sa Diện", k: "nhan-vat", p: "phap-thuoc", y: 1895, y2: 1924, yl: "1895 – 1924",
+  s: "Thành viên Tâm tâm xã, ném bom mưu sát Toàn quyền Merlin ở Quảng Châu năm 1924.",
+  b: ["Phạm Hồng Thái quê Hưng Nguyên (Nghệ An), làm thợ ở Bến Thủy, Hòn Gai, Nam Định rồi sang Trung Quốc tham gia Tâm tâm xã.",
+     "Ngày 19/6/1924, nhân Toàn quyền Đông Dương Martial Merlin dự tiệc ở khách sạn Victoria (tô giới Sa Diện, Quảng Châu), ông ném bom vào phòng tiệc. Merlin thoát chết; ông bị truy đuổi và nhảy xuống sông Châu Giang tự vẫn. Chính quyền Quảng Châu cho an táng ông ở nghĩa trang Hoàng Hoa Cương. Sự kiện gây tiếng vang lớn, 'như chim én nhỏ báo hiệu mùa xuân' theo lời Nguyễn Ái Quốc."],
+  ev: ["su-lieu"], src: ["LSVN:8", "TDBK"], rel: ["phong-trao-1919-1926", "thanh-nien-cach-mang"] },
+
+{ id: "nguyen-an-ninh", t: "Nguyễn An Ninh", k: "nhan-vat", p: "phap-thuoc", y: 1900, y2: 1943, yl: "1900 – 1943",
+  s: "Trí thức yêu nước Nam Kỳ, chủ báo 'La Cloche fêlée' (Chuông rè), nhiều lần bị tù.",
+  b: ["Nguyễn An Ninh người Hóc Môn (Gia Định), con nhà chí sĩ Nguyễn An Khương, tốt nghiệp cử nhân luật ở Pháp. Năm 1923, ông ra tờ báo tiếng Pháp 'La Cloche fêlée' ở Sài Gòn, công khai tố cáo chế độ thuộc địa, đòi các quyền tự do dân chủ.",
+     "Ông tổ chức diễn thuyết, lập hội kín, sau hợp tác với những người cộng sản và trốtkít trong nhóm báo 'La Lutte' (1934–1937). Ông bị bắt nhiều lần và mất trong nhà tù Côn Đảo ngày 14/8/1943."],
+  ev: ["su-lieu"], src: ["LSVN:8", "TDBK"], rel: ["phong-trao-1919-1926", "nha-tu-thuoc-dia"] },
+
+{ id: "le-hong-phong-ha-huy-tap-nguyen-van-cu", t: "Lê Hồng Phong, Hà Huy Tập, Nguyễn Văn Cừ", k: "nhan-vat", p: "phap-thuoc", y: 1930, y2: 1942, yl: "các thập niên 1930 – 1940",
+  s: "Ba nhà lãnh đạo Đảng thời kỳ 1934 – 1940, đều hy sinh trong nhà tù thực dân.",
+  b: ["Lê Hồng Phong (1902–1942), quê Hưng Nguyên (Nghệ An), đứng đầu Ban Chỉ huy ở ngoài của Đảng (1934), dẫn đầu đoàn đại biểu dự Đại hội VII Quốc tế Cộng sản (1935). Ông bị bắt năm 1940 và mất ở nhà tù Côn Đảo ngày 6/9/1942.",
+     "Hà Huy Tập (1906–1941), quê Cẩm Xuyên (Hà Tĩnh), là Tổng Bí thư từ 1936 đến 1938. Nguyễn Văn Cừ (1912–1941), quê Từ Sơn (Bắc Ninh), Tổng Bí thư từ 1938 đến 1940, tác giả cuốn 'Tự chỉ trích' (1939). Cả hai bị xử bắn ở Hóc Môn ngày 28/8/1941, cùng ngày với Nguyễn Thị Minh Khai."],
+  ev: ["su-lieu"], src: ["LSD", "TDBK", "LSVN:9"], rel: ["phong-trao-dan-chu-1936", "khoi-nghia-1940", "nguyen-thi-minh-khai"] },
+
+{ id: "cao-dai-hoa-hao", t: "Đạo Cao Đài và Phật giáo Hòa Hảo", k: "van-hoa", p: "phap-thuoc", y: 1926, y2: 1947, yl: "1926 và 1939",
+  s: "Hai tôn giáo bản địa ra đời ở Nam Kỳ thời thuộc địa, có ảnh hưởng chính trị – xã hội lớn.",
+  b: ["Đạo Cao Đài (Đại Đạo Tam Kỳ Phổ Độ) chính thức ra mắt năm 1926, đặt Tòa Thánh ở Tây Ninh, với các chức sắc như Ngô Văn Chiêu, Lê Văn Trung, Phạm Công Tắc. Đạo hướng tới dung hợp Phật, Lão, Nho, Thiên Chúa giáo và tín ngưỡng dân gian.",
+     "Phật giáo Hòa Hảo do Huỳnh Phú Sổ sáng lập năm 1939 ở làng Hòa Hảo (Phú Tân, An Giang), chủ trương tu tại gia, giản dị. Trong những năm 1940 – 1950, cả hai tôn giáo đều có lực lượng vũ trang riêng và giữ vai trò phức tạp trong chính trường Nam Bộ. Huỳnh Phú Sổ mất năm 1947."],
+  ev: ["su-lieu"], src: ["LSVN:9", "LSVN:10", "TDBK"], rel: ["viet-nam-cong-hoa"] },
+
+{ id: "nha-tu-thuoc-dia", t: "Nhà tù Côn Đảo và Hỏa Lò", k: "dia-danh", p: "phap-thuoc", y: 1862, y2: 1975, yl: "1862 – 1975",
+  s: "Những nhà tù lớn của chế độ thực dân, nơi giam giữ hàng vạn tù chính trị.",
+  b: ["Nhà tù Côn Đảo được Pháp lập năm 1862 trên quần đảo Côn Sơn, nổi tiếng với chế độ khắc nghiệt và 'chuồng cọp'. Nhiều nhà cách mạng như Phan Châu Trinh, Huỳnh Thúc Kháng, Tôn Đức Thắng, Lê Duẩn, Phạm Văn Đồng, Lê Hồng Phong, Võ Thị Sáu từng bị giam hoặc hy sinh ở đây. Nhà tù tiếp tục được chính quyền Sài Gòn sử dụng đến năm 1975.",
+     "Nhà tù Hỏa Lò (Maison Centrale) ở Hà Nội được xây từ năm 1896, là nơi giam giữ nhiều chiến sĩ cách mạng; trong chiến tranh chống Mỹ được dùng giam giữ phi công Mỹ bị bắn rơi. Cả hai nay là di tích lịch sử."],
+  ev: ["su-lieu"], src: ["LSVN:7", "TDBK"], rel: ["nguyen-an-ninh", "le-hong-phong-ha-huy-tap-nguyen-van-cu"] },
+
+{ id: "giao-duc-thuoc-dia", t: "Giáo dục, khoa học thời Pháp thuộc", k: "van-hoa", p: "phap-thuoc", y: 1900, y2: 1945, yl: "1900 – 1945",
+  s: "Trường Viễn Đông Bác cổ, Đại học Đông Dương và sự chấm dứt của khoa cử Nho học.",
+  b: ["Trường Viễn Đông Bác cổ (EFEO) được thành lập năm 1900, sớm chuyển trụ sở ra Hà Nội; trường tiến hành khảo cổ, sưu tầm thư tịch Hán Nôm, nghiên cứu văn hóa Đông Dương, phát hiện văn hóa Đông Sơn, Sa Huỳnh, Óc Eo.",
+     "Đại học Đông Dương được lập năm 1906, khai giảng năm 1907, đóng cửa năm 1908 và mở lại năm 1917, với các trường Y, Luật, Sư phạm, Mỹ thuật Đông Dương (1925). Các kỳ thi Hương cuối cùng diễn ra năm 1915 (Bắc Kỳ) và 1918 (Trung Kỳ); khoa thi Hội cuối cùng năm 1919. Viện Pasteur Sài Gòn (1891), Nha Trang (1895) và Hà Nội cũng ra đời trong thời kỳ này."],
+  ev: ["su-lieu"], src: ["LSVN:7", "TDBK"], rel: ["khoa-cu", "chu-quoc-ngu"] },
+
+{ id: "khoi-nghia-ba-to", t: "Khởi nghĩa Ba Tơ", k: "su-kien", p: "phap-thuoc", y: 1945, yl: "11/3/1945",
+  s: "Cuộc khởi nghĩa giành chính quyền ở Quảng Ngãi ngay sau khi Nhật đảo chính Pháp.",
+  b: ["Ngày 11/3/1945, các chính trị phạm vừa vượt ngục và quần chúng ở Ba Tơ (Quảng Ngãi) khởi nghĩa, chiếm đồn Ba Tơ, giành chính quyền trong huyện.",
+     "Ngày 12/3/1945, Đội du kích Ba Tơ ra đời, một trong những lực lượng vũ trang đầu tiên ở miền Trung, tiền thân của nhiều đơn vị Quân đội nhân dân ở Liên khu V."],
+  ev: ["su-lieu"], src: ["LSVN:9"], rel: ["nhat-dao-chinh", "cach-mang-thang-tam"] },
+
+/* ================= HIỆN ĐẠI: 1945 – 1975 ================= */
+{ id: "ha-noi-60-ngay-dem", t: "Hà Nội 60 ngày đêm khói lửa", k: "su-kien", p: "khang-chien", y: 1946, y2: 1947, yl: "19/12/1946 – 17/2/1947",
+  s: "Trận chiến đấu ở Thủ đô mở đầu cuộc kháng chiến toàn quốc, giữ chân quân Pháp để cơ quan đầu não rút lên Việt Bắc.",
+  b: ["20 giờ ngày 19/12/1946, đèn điện Hà Nội vụt tắt, các lực lượng tự vệ, công an xung phong và quân đội nổ súng tấn công quân Pháp trong thành phố.",
+     "Cuộc chiến đấu diễn ra trên từng phố, từng nhà, nhất là ở Liên khu I (khu phố cổ). Ngày 6/1/1947, Trung đoàn Thủ đô được thành lập. Đêm 17/2/1947, Trung đoàn bí mật rút ra ngoài qua gầm cầu Long Biên, bảo toàn lực lượng."],
+  ev: ["su-lieu"], src: ["LSVN:10", "LSD"],
+  db: [["19/12/1946", "Lời kêu gọi toàn quốc kháng chiến; Hà Nội nổ súng."], ["20/12/1946", "Lời kêu gọi được phát trên Đài Tiếng nói Việt Nam."], ["12/1946 – 1/1947", "Chiến đấu ác liệt ở Bắc Bộ phủ, chợ Đồng Xuân, ga Hàng Cỏ, Ô Cầu Dền."], ["6/1/1947", "Thành lập Trung đoàn Thủ đô (Trung đoàn Liên khu I)."], ["Đêm 17/2/1947", "Trung đoàn Thủ đô rút ra an toàn qua sông Hồng."]],
+  rel: ["nam-1946", "khang-chien-chong-phap"] },
+
+{ id: "nhan-van-giai-pham", t: "Vụ Nhân văn – Giai phẩm", k: "su-kien", p: "khang-chien", y: 1955, y2: 1958, yl: "1955 – 1958",
+  s: "Phong trào đòi tự do sáng tác của một nhóm văn nghệ sĩ, trí thức ở miền Bắc và việc xử lý sau đó.",
+  b: ["Từ năm 1955, một số văn nghệ sĩ như Phan Khôi, Trần Dần, Lê Đạt, Hoàng Cầm, Phùng Quán, Nguyễn Hữu Đang, Trương Tửu ra các tập 'Giai phẩm' và báo 'Nhân văn' (5 số, 9 – 11/1956), đòi tự do sáng tác, tự do báo chí, phê phán tình trạng quan liêu.",
+     "Từ năm 1957 – 1958, các ấn phẩm bị đình bản; nhiều người tham gia bị kỷ luật, cấm sáng tác hoặc đi lao động cải tạo; Nguyễn Hữu Đang bị kết án 15 năm tù. Năm 2007, Trần Dần, Lê Đạt, Hoàng Cầm, Phùng Quán được trao Giải thưởng Nhà nước về văn học nghệ thuật."],
+  ev: ["su-lieu", "tranh-luan"], src: ["LSVN:12", "TDBK"], note: "Các tài liệu chính thức thời đó đánh giá đây là hoạt động chống đối; các nghiên cứu về sau có cách nhìn khác. Mục này chỉ trình bày diễn biến chính.", rel: ["cai-cach-ruong-dat"] },
+
+{ id: "chien-tranh-pha-hoai", t: "Chiến tranh phá hoại miền Bắc", k: "su-kien", p: "khang-chien", y: 1964, y2: 1973, yl: "1964 – 1973",
+  s: "Hai đợt Mỹ dùng không quân, hải quân đánh phá miền Bắc; miền Bắc vừa chiến đấu vừa chi viện cho miền Nam.",
+  b: ["Lần thứ nhất (1965 – 1968): chiến dịch 'Sấm Rền' (Rolling Thunder) đánh phá giao thông, công nghiệp, đê điều. Lần thứ hai (1972): các chiến dịch 'Linebacker', thả mìn phong tỏa cảng Hải Phòng, đỉnh cao là cuộc tập kích B-52 tháng 12/1972.",
+     "Miền Bắc chuyển hướng kinh tế sang thời chiến, sơ tán trẻ em, trường học; phong trào 'Ba sẵn sàng', 'Ba đảm đang', 'Xe chưa qua nhà không tiếc' lan rộng. Các trọng điểm như cầu Hàm Rồng, Ngã ba Đồng Lộc, Khâm Thiên trở thành biểu tượng."],
+  ev: ["su-lieu"], src: ["LSVN:13", "LSD"],
+  db: [["5/8/1964", "Máy bay Mỹ đánh phá lần đầu sau sự kiện Vịnh Bắc Bộ."], ["2/3/1965", "Bắt đầu chiến dịch Rolling Thunder."], ["3 – 4/4/1965", "Trận Hàm Rồng (Thanh Hóa)."], ["24/7/1965", "Tên lửa phòng không lần đầu bắn rơi máy bay Mỹ."], ["24/7/1968", "10 cô gái thanh niên xung phong hy sinh ở Ngã ba Đồng Lộc."], ["1/11/1968", "Mỹ ngừng ném bom miền Bắc."], ["6/4/1972", "Mỹ ném bom trở lại."], ["9/5/1972", "Thả mìn phong tỏa cảng Hải Phòng."], ["18 – 29/12/1972", "Tập kích bằng B-52 vào Hà Nội, Hải Phòng."], ["15/1/1973", "Mỹ tuyên bố ngừng mọi hoạt động đánh phá miền Bắc."]],
+  rel: ["vinh-bac-bo-1964", "dien-bien-phu-tren-khong", "khang-chien-chong-my"] },
+
+{ id: "son-my", t: "Thảm sát Sơn Mỹ (Mỹ Lai)", k: "su-kien", p: "khang-chien", y: 1968, yl: "16/3/1968",
+  s: "Lính Mỹ giết hại 504 dân thường ở xã Tịnh Khê, Sơn Tịnh, Quảng Ngãi.",
+  b: ["Sáng 16/3/1968, đại đội Charlie thuộc Lữ đoàn 11 Lục quân Mỹ, do trung úy William Calley chỉ huy một trung đội, đổ bộ xuống thôn Mỹ Lai, Cổ Lũy và giết hại 504 người, phần lớn là phụ nữ, trẻ em, người già.",
+     "Phi công trực thăng Hugh Thompson đã can thiệp cứu một số người dân. Tháng 11/1969, nhà báo Seymour Hersh công bố vụ việc, gây chấn động dư luận Mỹ và thế giới. Năm 1971, Calley bị tòa án quân sự kết án nhưng chỉ chịu quản thúc tại gia ít năm."],
+  ev: ["su-lieu"], src: ["LSVN:13"], rel: ["mau-than-1968", "khang-chien-chong-my"] },
+
+{ id: "chat-doc-da-cam", t: "Chất độc da cam / dioxin", k: "su-kien", p: "khang-chien", y: 1961, y2: 1971, yl: "1961 – 1971 và hậu quả kéo dài",
+  s: "Mỹ rải hàng chục triệu lít chất diệt cỏ chứa dioxin xuống miền Nam, gây hậu quả lâu dài cho con người và môi trường.",
+  b: ["Ngày 10/8/1961, quân đội Mỹ thử nghiệm rải chất diệt cỏ lần đầu ở Kon Tum; ngày này được chọn làm Ngày vì nạn nhân chất độc da cam Việt Nam. Trong chiến dịch Ranch Hand (1962–1971), khoảng 80 triệu lít chất diệt cỏ, phần lớn là chất da cam chứa dioxin, được rải xuống rừng và đồng ruộng miền Nam.",
+     "Hàng triệu người bị phơi nhiễm, nhiều thế hệ con cháu chịu dị tật bẩm sinh. Hội Nạn nhân chất độc da cam/dioxin Việt Nam (VAVA) thành lập năm 2004. Mỹ và Việt Nam hợp tác tẩy độc sân bay Đà Nẵng (2012–2018) và sân bay Biên Hòa (từ 2019)."],
+  ev: ["su-lieu"], src: ["LSVN:13", "LSVN:15"], rel: ["khang-chien-chong-my"] },
+
+{ id: "duong-9-nam-lao", t: "Chiến dịch Đường 9 – Nam Lào", k: "su-kien", p: "khang-chien", y: 1971, yl: "2 – 3/1971",
+  s: "Đánh bại cuộc hành quân 'Lam Sơn 719' nhằm cắt đường Trường Sơn ở Nam Lào.",
+  b: ["Ngày 8/2/1971, quân đội Sài Gòn với sự yểm trợ của không quân và pháo binh Mỹ mở cuộc hành quân 'Lam Sơn 719' theo Đường 9 sang Nam Lào, nhằm cắt đứt tuyến vận tải chiến lược Trường Sơn.",
+     "Quân Giải phóng phối hợp với quân đội Lào phản công, tiêu diệt nhiều căn cứ như đồi 31, Bản Đông. Đến ngày 23/3/1971, quân Sài Gòn rút khỏi Nam Lào. Cuộc hành quân là thử thách lớn đầu tiên của chiến lược 'Việt Nam hóa chiến tranh'."],
+  ev: ["su-lieu"], src: ["LSVN:13"], rel: ["duong-truong-son", "khang-chien-chong-my"] },
+
+{ id: "tien-cong-1972", t: "Cuộc tiến công chiến lược năm 1972", k: "su-kien", p: "khang-chien", y: 1972, yl: "30/3 – 9/1972",
+  s: "Tiến công lớn trên ba hướng Quảng Trị, Tây Nguyên và Đông Nam Bộ, tạo thế cho Hiệp định Paris.",
+  b: ["Ngày 30/3/1972, Quân Giải phóng mở cuộc tiến công trên hướng Quảng Trị, sau đó mở rộng ra Tây Nguyên (Kon Tum) và Đông Nam Bộ (Lộc Ninh, An Lộc). Ngày 1/5/1972, tỉnh Quảng Trị được giải phóng.",
+     "Mỹ phản ứng bằng việc ném bom trở lại miền Bắc và hỗ trợ quân đội Sài Gòn phản công tái chiếm Quảng Trị (81 ngày đêm Thành cổ). Cuộc tiến công làm thay đổi cục diện, buộc Mỹ phải nhân nhượng trên bàn đàm phán."],
+  ev: ["su-lieu"], src: ["LSVN:13", "LSD"],
+  db: [["30/3/1972", "Mở màn tiến công ở Quảng Trị."], ["4/1972", "Tiến công ở Lộc Ninh, bao vây An Lộc (Bình Long)."], ["1/5/1972", "Giải phóng tỉnh Quảng Trị."], ["5 – 6/1972", "Tiến công Kon Tum."], ["28/6 – 16/9/1972", "81 ngày đêm Thành cổ Quảng Trị."]],
+  rel: ["thanh-co-quang-tri", "chien-tranh-pha-hoai", "hiep-dinh-paris"] },
+
+{ id: "ngo-dinh-diem", t: "Ngô Đình Diệm", k: "nhan-vat", p: "khang-chien", y: 1901, y2: 1963, yl: "1901 – 1963",
+  s: "Tổng thống đầu tiên của Việt Nam Cộng hòa (1955 – 1963), bị lật đổ và sát hại trong cuộc đảo chính 1963.",
+  b: ["Ngô Đình Diệm quê Lệ Thủy (Quảng Bình), từng làm Thượng thư bộ Lại của triều Bảo Đại (1933) rồi từ chức. Tháng 7/1954, ông được Bảo Đại cử làm Thủ tướng Quốc gia Việt Nam; năm 1955 lập Việt Nam Cộng hòa và làm Tổng thống.",
+     "Chính quyền của ông dựa vào gia đình (đặc biệt là Ngô Đình Nhu), đảng Cần Lao, thực hiện quốc sách ấp chiến lược và Luật 10/59 đàn áp những người kháng chiến cũ. Khủng hoảng Phật giáo năm 1963 làm Mỹ mất lòng tin. Ngày 2/11/1963, ông và Ngô Đình Nhu bị giết sau cuộc đảo chính."],
+  ev: ["su-lieu"], src: ["LSVN:12", "DCLS:3"], rel: ["viet-nam-cong-hoa", "bien-co-phat-giao-1963"] },
+
+{ id: "nguyen-van-thieu", t: "Nguyễn Văn Thiệu", k: "nhan-vat", p: "khang-chien", y: 1923, y2: 2001, yl: "1923 – 2001",
+  s: "Tổng thống Việt Nam Cộng hòa (1967 – 1975).",
+  b: ["Nguyễn Văn Thiệu quê Ninh Thuận, sĩ quan quân đội, tham gia cuộc đảo chính 1963. Từ 1965, ông làm Chủ tịch Ủy ban Lãnh đạo Quốc gia; năm 1967 đắc cử Tổng thống theo Hiến pháp Đệ nhị Cộng hòa, tái cử năm 1971.",
+     "Ông thực hiện chương trình 'Việt Nam hóa chiến tranh', 'Người cày có ruộng' (1970), phản đối nhiều điều khoản của Hiệp định Paris. Ngày 21/4/1975, ông từ chức rồi rời Việt Nam; ông mất năm 2001 tại Mỹ."],
+  ev: ["su-lieu"], src: ["LSVN:13", "DCLS:3"], rel: ["viet-nam-cong-hoa", "giai-phong-mien-nam"] },
+
+{ id: "duong-van-minh", t: "Dương Văn Minh", k: "nhan-vat", p: "khang-chien", y: 1916, y2: 2001, yl: "1916 – 2001",
+  s: "Tướng lĩnh cầm đầu cuộc đảo chính 1963; Tổng thống cuối cùng của Việt Nam Cộng hòa, tuyên bố đầu hàng ngày 30/4/1975.",
+  b: ["Dương Văn Minh quê Mỹ Tho, là sĩ quan quân đội Quốc gia Việt Nam rồi Việt Nam Cộng hòa. Ông đứng đầu Hội đồng Quân nhân Cách mạng sau cuộc đảo chính 1/11/1963, nhưng bị lật đổ đầu năm 1964.",
+     "Ngày 28/4/1975, ông được trao chức Tổng thống. Sáng 30/4/1975, ông tuyên bố đầu hàng không điều kiện trên đài phát thanh, tránh cho Sài Gòn một trận đánh lớn. Sau đó ông sang Pháp, rồi Mỹ, mất năm 2001."],
+  ev: ["su-lieu"], src: ["LSVN:13"], rel: ["giai-phong-mien-nam", "viet-nam-cong-hoa"] },
+
+{ id: "nguyen-thi-dinh", t: "Nguyễn Thị Định", k: "nhan-vat", p: "khang-chien", y: 1920, y2: 1992, yl: "1920 – 1992",
+  s: "Lãnh đạo phong trào Đồng khởi Bến Tre, nữ tướng đầu tiên của Quân đội nhân dân Việt Nam.",
+  b: ["Nguyễn Thị Định quê Giồng Trôm (Bến Tre), tham gia cách mạng từ năm 1936, chồng bà hy sinh ở Côn Đảo. Năm 1946, bà chỉ huy chuyến tàu chở vũ khí từ miền Bắc vào Nam Bộ.",
+     "Năm 1960, bà lãnh đạo phong trào Đồng khởi ở Bến Tre, khai sinh 'Đội quân tóc dài'. Năm 1965, bà là Phó Tư lệnh Quân Giải phóng miền Nam; năm 1974 được phong Thiếu tướng. Sau 1975, bà là Chủ tịch Hội Liên hiệp Phụ nữ Việt Nam, Phó Chủ tịch Hội đồng Nhà nước."],
+  ev: ["su-lieu"], src: ["TDBK", "LSVN:12"], rel: ["dong-khoi"] },
+
+{ id: "nguyen-thi-binh", t: "Nguyễn Thị Bình", k: "nhan-vat", p: "khang-chien", y: 1927, yl: "sinh năm 1927",
+  s: "Bộ trưởng Ngoại giao Chính phủ Cách mạng lâm thời, người phụ nữ duy nhất ký Hiệp định Paris.",
+  b: ["Nguyễn Thị Bình là cháu ngoại chí sĩ Phan Châu Trinh, tham gia phong trào học sinh, sinh viên ở Sài Gòn, bị tù từ 1951 đến 1953.",
+     "Bà dẫn đầu đoàn Mặt trận Dân tộc Giải phóng, sau đó là đoàn Chính phủ Cách mạng lâm thời tại hội nghị Paris, và là một trong những người ký Hiệp định ngày 27/1/1973. Sau 1975, bà làm Bộ trưởng Bộ Giáo dục, Phó Chủ tịch nước (1992 – 2002)."],
+  ev: ["su-lieu"], src: ["TDBK", "LSVN:13"], rel: ["hiep-dinh-paris", "chinh-phu-cach-mang-lam-thoi"] },
+
+{ id: "le-duc-tho", t: "Lê Đức Thọ", k: "nhan-vat", p: "khang-chien", y: 1911, y2: 1990, yl: "1911 – 1990",
+  s: "Cố vấn đặc biệt của phái đoàn Việt Nam tại Paris, người từ chối giải Nobel Hòa bình năm 1973.",
+  b: ["Lê Đức Thọ (Phan Đình Khải) quê Nam Định, tham gia cách mạng từ 1928, nhiều lần bị tù ở Côn Đảo, Sơn La. Trong kháng chiến chống Pháp, ông là Phó Bí thư Xứ ủy Nam Bộ.",
+     "Từ năm 1968, ông là Cố vấn đặc biệt của đoàn Việt Nam Dân chủ Cộng hòa tại hội nghị Paris, đàm phán trực tiếp với Henry Kissinger. Năm 1973, ông được trao giải Nobel Hòa bình cùng Kissinger nhưng từ chối vì hòa bình chưa thực sự được lập lại. Năm 1975, ông tham gia chỉ đạo chiến dịch Hồ Chí Minh."],
+  ev: ["su-lieu"], src: ["TDBK", "LSD"], rel: ["hiep-dinh-paris", "giai-phong-mien-nam"] },
+
+{ id: "ton-duc-thang", t: "Tôn Đức Thắng", k: "nhan-vat", p: "khang-chien", y: 1888, y2: 1980, yl: "1888 – 1980",
+  s: "Chủ tịch nước Việt Nam Dân chủ Cộng hòa rồi Cộng hòa xã hội chủ nghĩa Việt Nam (1969 – 1980).",
+  b: ["Tôn Đức Thắng quê Long Xuyên (An Giang), là thợ máy, lãnh đạo cuộc bãi công của công nhân Ba Son (1925). Ông bị giam ở Côn Đảo 15 năm (1930 – 1945).",
+     "Ông giữ các chức Chủ tịch Ủy ban Mặt trận Tổ quốc, Phó Chủ tịch nước (1960 – 1969), và sau khi Chủ tịch Hồ Chí Minh mất, làm Chủ tịch nước đến năm 1980. Ông là người đầu tiên được tặng Huân chương Sao Vàng."],
+  ev: ["su-lieu", "tranh-luan"], src: ["TDBK", "LSD"], note: "Việc ông tham gia cuộc binh biến của thủy thủ Pháp ở Biển Đen năm 1919, thường được nhắc tới, đã được một số nhà nghiên cứu đặt lại vấn đề.", rel: ["phong-trao-1919-1926", "nha-tu-thuoc-dia"] },
+
+{ id: "nguyen-chi-thanh", t: "Nguyễn Chí Thanh", k: "nhan-vat", p: "khang-chien", y: 1914, y2: 1967, yl: "1914 – 1967",
+  s: "Đại tướng, Chủ nhiệm Tổng cục Chính trị, Bí thư Trung ương Cục miền Nam.",
+  b: ["Nguyễn Chí Thanh (Nguyễn Vịnh) quê Quảng Điền (Thừa Thiên Huế), hoạt động cách mạng từ thập niên 1930. Ông là Chủ nhiệm Tổng cục Chính trị Quân đội (1950 – 1961), được phong Đại tướng năm 1959.",
+     "Từ năm 1964, ông vào miền Nam làm Bí thư Trung ương Cục miền Nam, Chính ủy Quân Giải phóng, chỉ đạo đối phó với 'chiến tranh cục bộ' của Mỹ. Ông mất đột ngột tại Hà Nội ngày 6/7/1967."],
+  ev: ["su-lieu"], src: ["TDBK", "LSD"], rel: ["khang-chien-chong-my", "vo-nguyen-giap"] },
+
+{ id: "van-tien-dung", t: "Văn Tiến Dũng", k: "nhan-vat", p: "khang-chien", y: 1917, y2: 2002, yl: "1917 – 2002",
+  s: "Đại tướng, Tổng Tham mưu trưởng, Tư lệnh chiến dịch Hồ Chí Minh năm 1975.",
+  b: ["Văn Tiến Dũng quê Hà Nội, công nhân dệt, tham gia cách mạng từ 1936. Ông là Tổng Tham mưu trưởng Quân đội nhân dân trong nhiều năm (1953 – 1978), được phong Đại tướng năm 1974.",
+     "Mùa xuân 1975, ông trực tiếp chỉ huy chiến dịch Tây Nguyên và là Tư lệnh chiến dịch Hồ Chí Minh. Ông là Bộ trưởng Bộ Quốc phòng từ 1980 đến 1986. Hồi ký 'Đại thắng mùa xuân' của ông kể lại chiến dịch 1975."],
+  ev: ["su-lieu"], src: ["TDBK", "LSVN:13"], rel: ["giai-phong-mien-nam", "vo-nguyen-giap"] },
+
+/* ================= HIỆN ĐẠI: 1975 – NAY ================= */
+{ id: "mien-nam-sau-1975", t: "Miền Nam những năm đầu sau 1975", k: "su-kien", p: "hien-dai", y: 1975, y2: 1980, yl: "1975 – 1980",
+  s: "Quân quản, học tập cải tạo, đổi tiền, cải tạo công thương nghiệp và lập vùng kinh tế mới.",
+  b: ["Sau 30/4/1975, chính quyền quân quản được thiết lập ở các đô thị miền Nam. Binh sĩ, sĩ quan, công chức chế độ cũ phải trình diện và đi 'học tập cải tạo'; nhiều người bị giữ trong các trại cải tạo nhiều năm.",
+     "Tháng 9/1975, chính quyền đổi tiền ở miền Nam. Năm 1978, tiến hành cải tạo công thương nghiệp tư bản tư doanh và đổi tiền thống nhất cả nước. Hàng triệu người dân thành thị được đưa đi lập nghiệp ở các vùng kinh tế mới. Những chính sách này cùng khó khăn kinh tế góp phần tạo nên làn sóng di cư sau 1975."],
+  ev: ["su-lieu", "tranh-luan"], src: ["LSVN:14"], note: "Số người qua các trại cải tạo và thời gian giam giữ có nhiều ước tính khác nhau giữa các nguồn.", rel: ["thong-nhat", "bao-cap", "thuyen-nhan"] },
+
+{ id: "thuy-dien-hoa-binh", t: "Nhà máy Thủy điện Hòa Bình", k: "dia-danh", p: "hien-dai", y: 1979, y2: 1994, yl: "1979 – 1994",
+  s: "Công trình thủy điện lớn nhất Đông Nam Á thời điểm hoàn thành, xây dựng với sự giúp đỡ của Liên Xô.",
+  b: ["Nhà máy được khởi công ngày 6/11/1979 trên sông Đà, với khoảng 35.000 công nhân, kỹ sư Việt Nam và chuyên gia Liên Xô. Tổ máy đầu tiên phát điện năm 1988; công trình khánh thành ngày 20/12/1994 với công suất 1.920 MW.",
+     "Thủy điện Hòa Bình cung cấp điện cho đường dây 500 kV Bắc – Nam (1994), đồng thời cắt lũ cho đồng bằng sông Hồng. Đài tưởng niệm ở chân đập ghi nhớ 168 người đã hy sinh trong quá trình xây dựng."],
+  ev: ["su-lieu"], src: ["LSVN:14", "LSVN:15", "TDBK"], rel: ["vo-van-kiet", "doi-moi"] },
+
+{ id: "phan-van-khai", t: "Phan Văn Khải", k: "nhan-vat", p: "hien-dai", y: 1933, y2: 2018, yl: "1933 – 2018",
+  s: "Thủ tướng Chính phủ (1997 – 2006), thúc đẩy Luật Doanh nghiệp và tiến trình gia nhập WTO.",
+  b: ["Phan Văn Khải quê Củ Chi (Thành phố Hồ Chí Minh), từng học kinh tế ở Liên Xô, làm Chủ tịch Ủy ban nhân dân Thành phố Hồ Chí Minh, Chủ nhiệm Ủy ban Kế hoạch Nhà nước.",
+     "Trong nhiệm kỳ Thủ tướng, Luật Doanh nghiệp 1999 được ban hành, tạo làn sóng thành lập doanh nghiệp tư nhân; Hiệp định Thương mại song phương Việt – Mỹ được ký (2000). Năm 2005, ông là Thủ tướng Việt Nam đầu tiên thăm chính thức nước Mỹ kể từ sau 1975."],
+  ev: ["su-lieu"], src: ["TDBK", "LSVN:15"], rel: ["hoi-nhap", "vo-van-kiet"] },
+
+{ id: "ha-noi-mo-rong-2008", t: "Mở rộng địa giới Hà Nội năm 2008", k: "su-kien", p: "hien-dai", y: 2008, yl: "1/8/2008",
+  s: "Sáp nhập tỉnh Hà Tây và một số địa phương lân cận vào Thủ đô.",
+  b: ["Ngày 29/5/2008, Quốc hội thông qua Nghị quyết số 15/2008/QH12 về điều chỉnh địa giới hành chính Thủ đô, có hiệu lực từ 1/8/2008.",
+     "Toàn bộ tỉnh Hà Tây, huyện Mê Linh (Vĩnh Phúc) và bốn xã của huyện Lương Sơn (Hòa Bình) được nhập vào Hà Nội. Diện tích Thủ đô tăng lên hơn 3.300 km², gấp khoảng 3,6 lần trước đó."],
+  ev: ["su-lieu"], src: ["QH"], rel: ["sap-xep-2025", "kinh-do"] },
+
+{ id: "gian-khoan-981", t: "Sự kiện giàn khoan Hải Dương 981", k: "su-kien", p: "hien-dai", y: 2014, yl: "5 – 7/2014",
+  s: "Trung Quốc hạ đặt giàn khoan trong vùng đặc quyền kinh tế của Việt Nam, gây căng thẳng lớn trên Biển Đông.",
+  b: ["Ngày 2/5/2014, Trung Quốc đưa giàn khoan Hải Dương 981 cùng nhiều tàu hộ tống vào vùng biển gần quần đảo Hoàng Sa, nằm trong vùng đặc quyền kinh tế và thềm lục địa của Việt Nam. Lực lượng cảnh sát biển, kiểm ngư Việt Nam ra đấu tranh, nhiều tàu bị đâm va, phun vòi rồng.",
+     "Việt Nam phản đối trên các diễn đàn quốc tế; trong nước diễn ra các cuộc biểu tình, có nơi dẫn tới bạo loạn ở một số khu công nghiệp. Ngày 15/7/2014, Trung Quốc rút giàn khoan."],
+  ev: ["su-lieu"], src: ["LSVN:15"], note: "Bộ Lịch sử Việt Nam 15 tập chỉ viết đến năm 2000; nội dung dựa trên tuyên bố chính thức của Bộ Ngoại giao Việt Nam năm 2014.", rel: ["hoang-sa-truong-sa", "gac-ma-1988"] },
+
+{ id: "nguyen-phu-trong", t: "Nguyễn Phú Trọng", k: "nhan-vat", p: "hien-dai", y: 1944, y2: 2024, yl: "1944 – 2024",
+  s: "Tổng Bí thư (2011 – 2024), người khởi xướng chiến dịch phòng, chống tham nhũng quy mô lớn.",
+  b: ["Nguyễn Phú Trọng quê Đông Anh (Hà Nội), phó giáo sư, tiến sĩ khoa học chính trị, từng là Tổng Biên tập Tạp chí Cộng sản, Bí thư Thành ủy Hà Nội, Chủ tịch Quốc hội (2006 – 2011).",
+     "Ông làm Tổng Bí thư ba nhiệm kỳ (từ Đại hội XI năm 2011), kiêm Chủ tịch nước (2018 – 2021). Ông chỉ đạo cuộc đấu tranh phòng, chống tham nhũng mạnh mẽ, thường được ví là 'đốt lò', và đường lối 'ngoại giao cây tre'. Ông mất ngày 19/7/2024."],
+  ev: ["su-lieu"], src: ["VKD", "QH"], note: "Sự kiện gần đây, chưa có trong các bộ thông sử; nội dung dựa trên văn kiện và thông cáo chính thức.", rel: ["dai-hoi-dang", "hoi-nhap"] }
+);

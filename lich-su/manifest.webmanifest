@@ -1,0 +1,21 @@
+{
+  "name": "Bách Khoa Lịch sử",
+  "short_name": "Lịch sử",
+  "description": "Bách khoa thư lịch sử Việt Nam và thế giới: nhân vật của ngày, ngày này năm xưa, câu đố ôn tập mỗi ngày",
+  "lang": "vi",
+  "id": "./",
+  "start_url": "./index.html#hom-nay",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f2a26",
+  "theme_color": "#143630",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Hôm nay", "url": "./index.html#hom-nay" },
+    { "name": "Ôn tập", "url": "./index.html#on-tap" }
+  ]
+}
