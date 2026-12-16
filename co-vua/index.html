@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#262421">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -281,6 +281,10 @@ details.grp.full .gname::after{content:"✓";margin-left:6px;color:var(--acc-ink
 .eye svg{width:22px;height:22px;flex:none}
 .eye.on{background:#e7f3d9}.eye b{color:#1d5e0a}.eye small{color:#6b6965}
 .controls .btn.on{color:var(--acc-ink)}
+
+/* chống tự phóng to trên iPhone: ô nhập đủ 16px, tắt phóng to khi chạm đúp */
+html{touch-action:manipulation}
+@media (max-width:1024px){input,select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#143630">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -463,6 +463,10 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 .rdst small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
 .item.read .tt::after{content:" ✓";color:var(--patina)}
 .item.read .tt{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+
+/* chống tự phóng to trên iPhone: ô nhập đủ 16px, tắt phóng to khi chạm đúp */
+html{touch-action:manipulation}
+@media (max-width:1024px){input,select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
