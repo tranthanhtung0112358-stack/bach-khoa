@@ -160,6 +160,20 @@ svg.dg .w{fill:#fff;stroke:#1f2a2e99;stroke-width:3px}
  body.tocopen .toc{transform:none}.tocbtn{display:inline-flex}}
 @media(max-width:600px){.scn::before,.scn.red::before{background:linear-gradient(90deg,#040d1fe6,#040d1fa6)}.scn.red::before{background:linear-gradient(90deg,#140406e6,#140406a6)}.mast{min-height:130px}.mast h2{font-size:30px}body{font-size:16px}.top{gap:6px 8px}.logo{font-size:18px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;order:2;scrollbar-width:none}.nav a{flex:none;padding:0 12px;min-height:40px}.srch input{min-height:40px}.tocbtn{min-height:40px}.photos.n2,.photos.n3{grid-template-columns:minmax(0,1fr)}.photos.n3 figure:first-child{grid-row:auto}.toc{inset:0 8% 0 0}.facts td{display:block;width:auto!important;border:0;padding:2px 0}.facts tr{display:block;border-top:1px solid var(--line);padding:8px 0}.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}.srch{max-width:none;order:3;flex-basis:100%}.hero{min-height:520px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* đã đọc */
+.rdchip{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;font-size:13px;line-height:1.2;cursor:pointer;opacity:.85}
+.rdchip.on{background:#2e8b57;border-color:#2e8b57;color:#fff;opacity:1}
+.rdbar{margin:26px 0 10px;padding:16px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);display:grid;gap:14px}
+.rdbtn{justify-self:start;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid #2e8b57;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
+.rdbtn.on{background:#2e8b57;color:#fff}
+.rdst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.rdst>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:14px}
+.rdst b{font-size:20px;font-variant-numeric:tabular-nums}
+.rdst i{grid-column:1/-1;height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden}
+.rdst u{display:block;height:100%;background:#2e8b57;border-radius:4px}
+.rdst small{grid-column:1/-1;opacity:.7;font-size:12.5px}
+.tpc{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;opacity:.7;padding-left:6px}
 </style>
 </head>
 <body>
@@ -204,17 +218,17 @@ function home() {
   app.innerHTML = `<section class="hero scn">${scn('hero', 1600, 600)}<div class="cap"><h1>Bách khoa Kinh tế học từ cơ bản đến nâng cao</h1>
   <p>Từ chi phí cơ hội, giá ly cà phê và lãi suất tiết kiệm đến lý thuyết trò chơi, mô hình Solow, khủng hoảng 2008 và kinh tế học hành vi: ${CH.length} chương, ${ALL.length} mục ở ba cấp độ, mỗi mục có ảnh thật, đồ thị giải thích và câu hỏi ôn tập; cấp trung cấp và nâng cao có thêm công thức.</p>
   <a class="cta" href="#${ALL[0].id}">Bắt đầu đọc chương 1</a>
-  <div class="stats"><div><b>${CH.length}</b><span>chương</span></div><div><b>${ALL.length}</b><span>mục</span></div><div><b>${Object.keys(CRED).length}</b><span>ảnh</span></div><div><b>${Object.keys(FIG).length}</b><span>đồ thị, sơ đồ</span></div><div><b>${done}/${ALL.length}</b><span>mục bạn đã đọc</span></div></div></div></section>
+  <div class="stats"><div><b>${CH.length}</b><span>chương</span></div><div><b>${ALL.length}</b><span>mục</span></div><div><b>${Object.keys(CRED).length}</b><span>ảnh</span></div><div><b>${Object.keys(FIG).length}</b><span>đồ thị, sơ đồ</span></div><div><b>${ALL.length ? Math.round(done / ALL.length * 100) : 0}%</b><span>đã đọc (${done}/${ALL.length} mục)</span></div></div></div></section>
   <section class="band"><div class="wrap"><div class="sh"><h2>Mục lục</h2><span class="chint" style="margin:0">Ba cấp độ: đọc lần lượt, hoặc nhảy tới cấp phù hợp</span></div>
   <div class="chips">${[1, 2, 3].map(l => `<button class="chip" type="button" data-go="lv-${l}">${LVN[l]}</button>`).join('')}</div>
   ${[1, 2, 3].map(l => { const cs = CH.filter(c => lvOf(c) === l), ss = cs.flatMap(c => c.sec), n = ss.filter(s => read[s.id]).length;
-    return `<div class="lvband scn${redc(SCN[l])}" id="lv-${l}">${scn(SCN[l], 1600, 300)}<span><span class="lvl lv${l}">Chương ${cs[0].n}–${cs[cs.length - 1].n} · ${n}/${ss.length} mục đã đọc</span></span><h3>${LVN[l]}</h3><p>${LVD[l]}</p></div>
+    return `<div class="lvband scn${redc(SCN[l])}" id="lv-${l}">${scn(SCN[l], 1600, 300)}<span><span class="lvl lv${l}">Chương ${cs[0].n}–${cs[cs.length - 1].n} · ${n}/${ss.length} mục đã đọc (${Math.round(n / ss.length * 100)}%)</span></span><h3>${LVN[l]}</h3><p>${LVD[l]}</p></div>
   <div class="grid">${cs.map(c => { const n = c.sec.filter(s => read[s.id]).length;
-    return `<a class="card" href="#${c.id}"><div class="ph" style="background-image:url('${src(c.cover)}')"></div><div class="bd"><span class="no">Chương ${c.n} <span class="lvl lv${l}">${LVN[l]}</span></span><h3>${esc(c.t)}</h3><p>${esc(c.intro)}</p><div class="bar"><i style="width:${n / c.sec.length * 100}%"></i></div><small>${n}/${c.sec.length} mục đã đọc</small></div></a>`; }).join('')}</div>`; }).join('')}</div></section>`;
+    return `<a class="card" href="#${c.id}"><div class="ph" style="background-image:url('${src(c.cover)}')"></div><div class="bd"><span class="no">Chương ${c.n} <span class="lvl lv${l}">${LVN[l]}</span></span><h3>${esc(c.t)}</h3><p>${esc(c.intro)}</p><div class="bar"><i style="width:${n / c.sec.length * 100}%"></i></div><small>${Math.round(n / c.sec.length * 100)}% · ${n}/${c.sec.length} mục đã đọc</small></div></a>`; }).join('')}</div>`; }).join('')}</div></section>`;
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => document.getElementById(b.dataset.go).scrollIntoView({ behavior: 'smooth' }));
 }
 
-const tocHtml = cur => CH.map((c, i) => (i === 0 || lvOf(CH[i - 1]) !== lvOf(c) ? `<div class="tlv">${LVN[lvOf(c)]}</div>` : '') + `<details ${cur && cur.ch === c || cur === c ? 'open' : ''}><summary><span>${c.n}</span>${esc(c.t)}</summary>${c.sec.map(s => `<a href="#${s.id}" class="${s === cur ? 'on' : ''} ${read[s.id] ? 'done' : ''}">${esc(s.t)}</a>`).join('')}</details>`).join('');
+const tocHtml = cur => CH.map((c, i) => (i === 0 || lvOf(CH[i - 1]) !== lvOf(c) ? `<div class="tlv">${LVN[lvOf(c)]}</div>` : '') + `<details ${cur && cur.ch === c || cur === c ? 'open' : ''}><summary><span>${c.n}</span>${esc(c.t)}<em class="tpc">${Math.round(c.sec.filter(s => read[s.id]).length / c.sec.length * 100)}%</em></summary>${c.sec.map(s => `<a href="#${s.id}" class="${s === cur ? 'on' : ''} ${read[s.id] ? 'done' : ''}">${esc(s.t)}</a>`).join('')}</details>`).join('');
 
 function photos(keys) {
   const ks = keys.filter(k => CRED[k]); if (!ks.length) return '';
@@ -228,10 +242,32 @@ function chapter(c) {
   <div class="chlist">${c.sec.map((s, i) => `<a href="#${s.id}"><span class="th" style="background-image:url('${src(firstImg(s))}')"></span><span>${c.n}.${i + 1} ${esc(s.t)}${read[s.id] ? ' ✓' : ''}</span></a>`).join('')}</div></article></div>`;
 }
 
+/* ---- Đã đọc: đánh dấu thủ công, tự đánh dấu khi đọc tới cuối bài, hiện % hoàn thành ---- */
+const rdPct = arr => { const n = arr.filter(x => read[x.id]).length; return [n, arr.length, arr.length ? Math.round(n / arr.length * 100) : 0]; };
+function markUI(s) {
+  const box = app.querySelector('#rdbar'), chip = app.querySelector('#rdchip'); if (!box) return;
+  const toggle = () => { if (read[s.id]) delete read[s.id]; else read[s.id] = 1; saveRead(); draw(); };
+  const draw = () => {
+    const on = !!read[s.id], [cn, ct, cp] = rdPct(s.ch.sec), [an, at, ap] = rdPct(ALL);
+    if (chip) { chip.className = 'rdchip' + (on ? ' on' : ''); chip.textContent = on ? '✓ Đã đọc' : 'Chưa đọc · bấm để đánh dấu'; chip.onclick = toggle; }
+    box.innerHTML = `<button class="rdbtn ${on ? 'on' : ''}" type="button">${on ? '✓ Đã đọc mục này' : 'Đánh dấu đã đọc'}</button>
+      <div class="rdst"><div><span>Chương ${s.ch.n}</span><b>${cp}%</b><i><u style="width:${cp}%"></u></i><small>${cn}/${ct} mục</small></div>
+      <div><span>Toàn bộ</span><b>${ap}%</b><i><u style="width:${ap}%"></u></i><small>${an}/${at} mục</small></div></div>`;
+    box.querySelector('.rdbtn').onclick = toggle;
+    const t = app.querySelector('.toc a.on'); if (t) t.classList.toggle('done', on);
+    const tp = t && t.closest('details') && t.closest('details').querySelector('.tpc'); if (tp) tp.textContent = cp + '%';
+  };
+  draw();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!read[s.id]) { read[s.id] = 1; saveRead(); draw(); } } }, { threshold: .5 });
+    setTimeout(() => io.observe(box), 1500);
+  }
+}
+
 function section(s) {
   const c = s.ch, i = ALL.indexOf(s), pv = ALL[i - 1], nx = ALL[i + 1], k = c.sec.indexOf(s) + 1, q = s.q;
   app.innerHTML = `<div class="reader"><nav class="toc" id="toc">${tocHtml(s)}</nav><article>
-  <div class="mast scn${redc(chScene(c))}">${scn(chScene(c), 1200, 300)}<a class="crumb" href="#${c.id}">Chương ${c.n} · ${esc(c.t)}</a><span><span class="lvl lv${lvOf(c)}">${LVN[lvOf(c)]}</span></span><h2>${c.n}.${k} ${esc(s.t)}</h2></div><p class="lead">${s.lead}</p>
+  <div class="mast scn${redc(chScene(c))}">${scn(chScene(c), 1200, 300)}<a class="crumb" href="#${c.id}">Chương ${c.n} · ${esc(c.t)}</a><span><span class="lvl lv${lvOf(c)}">${LVN[lvOf(c)]}</span></span><button class="rdchip" id="rdchip" type="button"></button><h2>${c.n}.${k} ${esc(s.t)}</h2></div><p class="lead">${s.lead}</p>
   ${photos(s.img)}
   ${dg(s.fig, 'Đồ thị minh họa')}
   <div class="body">${s.body.map(p => `<p>${p}</p>`).join('')}</div>
@@ -240,13 +276,14 @@ function section(s) {
   <table class="facts"><caption>Số liệu nhanh</caption><tbody>${s.facts.map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</tbody></table>
   <div class="know"><h3>Bạn có biết?</h3><p>${esc(s.know)}</p></div>
   <div class="quiz" id="qz"><h3>Tự kiểm tra</h3><p class="qq">${esc(q[0])}</p><div class="opts">${q[1].map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>
+  <div class="rdbar" id="rdbar"></div>
   <div class="pn">${pv ? `<a href="#${pv.id}"><small>← Mục trước</small>${esc(pv.t)}</a>` : '<span></span>'}${nx ? `<a href="#${nx.id}"><small>Mục tiếp →</small>${esc(nx.t)}</a>` : `<a href="#on-tap"><small>Hoàn thành!</small>Làm bài ôn tập</a>`}</div>
   </article></div>`;
   const qz = $('#qz');
   qz.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || qz.dataset.done) return; qz.dataset.done = 1;
     const j = +b.dataset.j; qz.querySelectorAll('.opt').forEach(o => { if (+o.dataset.j === q[2]) o.classList.add('ok'); });
     if (j !== q[2]) b.classList.add('no'); const ex = qz.querySelector('.ex'); ex.hidden = false; ex.textContent = (j === q[2] ? 'Chính xác! ' : 'Chưa đúng. ') + q[3]; });
-  read[s.id] = 1; saveRead();
+  markUI(s);
   const on = app.querySelector('.toc a.on'); if (on) on.scrollIntoView({ block: 'nearest' });
 }
 

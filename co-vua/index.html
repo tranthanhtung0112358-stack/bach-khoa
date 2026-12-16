@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Khai cuộc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Học Khai Cuộc Cờ Vua</title>
+<meta name="claude:search" content="Ứng dụng học khai cuộc cờ vua bằng tiếng Việt: thư viện Sicilian, Ruy Lopez, Ý, Pháp, Caro-Kann, Gambit Hậu, hệ Ấn Độ, Anh, Réti, mỗi khai cuộc có hình thế cờ đặc trưng. Người học xem từng nước trên bàn cờ, đọc ý tưởng và kế hoạch, rồi tự đi quân để luyện và ôn ngẫu nhiên. Giao diện thư viện bên trái, bàn cờ xanh kem ở giữa, bảng bài học bên phải; giống một trình luyện khai cuộc kiểu repertoire trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap&subset=vietnamese">
+<style>
+/* Giao diện: thư viện kiểu sách tra cứu y khoa (danh mục trái, bài đọc phải, hộp "trọng tâm"),
+   bàn cờ kiểu trang cờ trực tuyến (ô xanh kem, khung tối, thanh người chơi). */
+:root{color-scheme:light;
+  --bg:#eef1f4;--surf:#ffffff;--surf2:#f6f8fa;--line:#dfe4ea;--ink:#16202a;--mute:#5d6976;
+  --acc:#5d9732;--acc-h:#6cab3c;--acc-d:#467425;--acc-ink:#2f6a12;--acc-soft:#e8f3df;
+  --amber:#f2b632;--hy:#fff6d6;--hy-line:#f0d98a;
+  --user:#2f7de1;--opp:#d9822b;--err:#d93f44;--ok:#4f9a2a;
+  --stage:#262421;--stage2:#1d1c1a;--stage-ink:#ece9e4;--stage-mute:#a5a19a;
+  --light:#ebecd0;--dark:#739552;
+  --shadow:0 1px 2px rgba(16,30,48,.06),0 6px 20px rgba(16,30,48,.07);
+  --bs:min(calc(100vh - 176px), calc(100vw - 820px), 680px);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pieces:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans","Arial Unicode MS",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --bg:#141619;--surf:#1d2024;--surf2:#24282d;--line:#33383f;--ink:#e6e9ed;--mute:#9aa3ad;
+  --acc-ink:#9bd06a;--acc-soft:#22321a;--hy:#3a3116;--hy-line:#6b5a22;--user:#5aa2ff;--opp:#f0a04b}}
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#141619;--surf:#1d2024;--surf2:#24282d;--line:#33383f;--ink:#e6e9ed;--mute:#9aa3ad;
+  --acc-ink:#9bd06a;--acc-soft:#22321a;--hy:#3a3116;--hy-line:#6b5a22;--user:#5aa2ff;--opp:#f0a04b}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+
+/* ---------- thanh trên ---------- */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;height:60px;padding:0 18px;
+  padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));
+  background:var(--surf);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap;margin-right:auto}
+.logo .mk{width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font:28px/1 var(--pieces);padding-bottom:3px;box-shadow:0 2px 0 var(--acc-d)}
+.logo span{font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
+#stats{display:flex;gap:8px;font-size:13px;color:var(--mute)}
+#stats .pill{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:var(--surf2);border:1px solid var(--line);white-space:nowrap}
+#stats .pill b{color:var(--ink)}
+#stats .meter{width:56px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+#stats .meter i{display:block;height:100%;background:var(--acc);border-radius:3px}
+#menuBtn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surf2);align-items:center;justify-content:center;flex:none}
+
+/* ---------- bố cục ---------- */
+.app{display:grid;grid-template-columns:320px auto 400px;gap:18px;padding:18px;align-items:start;justify-content:center}
+
+/* ---------- thư viện ---------- */
+.lib{background:var(--surf);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+  max-height:calc(100vh - 96px);overflow:auto;position:sticky;top:78px}
+.libhead{position:sticky;top:0;z-index:2;background:var(--surf);padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.libhead h3{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.sbox{position:relative}
+.sbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#search{width:100%;height:42px;padding:0 12px 0 36px;border-radius:10px;border:1px solid var(--line);background:var(--surf2);color:var(--ink);font:inherit;font-size:16px}
+#search:focus{outline:none;border-color:var(--acc);background:var(--surf);box-shadow:0 0 0 3px var(--acc-soft)}
+.rev{display:flex;gap:8px;margin-top:10px}
+.rev .btn{flex:1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+#libList{padding:6px 8px 14px}
+.sec{margin-top:10px}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mute);padding:8px 8px 6px}
+.sec.star .sec-h{color:var(--acc-ink)}
+.sec.star .sec-h::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--amber);transform:rotate(45deg)}
+details.grp{border-radius:12px;margin:2px 0}
+details.grp[open]{background:var(--surf2)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--surf2)}
+.thumb{width:64px;height:64px;border-radius:6px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.25);display:block}
+.thumb svg,.fig svg{display:block;width:100%;height:100%}
+.gname{font-weight:700;font-size:14px;line-height:1.3}
+.gdesc{font-size:12px;color:var(--mute);line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gbar{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;color:var(--mute)}
+.gbar .meter{flex:1;max-width:90px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.gbar .meter i{display:block;height:100%;background:var(--acc)}
+.gp{border:1px solid var(--line);background:var(--surf);border-radius:8px;width:34px;height:34px;display:grid;place-items:center;color:var(--acc-ink)}
+.gp:hover{border-color:var(--acc)}
+.lns{padding:2px 6px 8px 14px}
+.ln{display:flex;align-items:center;gap:9px;padding:8px 8px;border-radius:8px;cursor:pointer;font-size:13.5px;border-left:3px solid transparent}
+.ln:hover{background:var(--surf)}
+.ln.active{background:var(--surf);border-left-color:var(--acc);font-weight:600;box-shadow:var(--shadow)}
+.ln .nm{flex:1}
+.ln .pr{border:0;background:none;color:var(--acc-ink);opacity:0;padding:2px 4px;display:grid;place-items:center}
+.ln:hover .pr,.ln.active .pr{opacity:1}
+.badge{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.badge.m1{background:var(--amber)}.badge.m2{background:var(--acc)}
+
+/* ---------- nút ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:9px 12px;min-height:40px;font-weight:600;font-size:14px;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 3px 0 var(--acc-d)}
+.btn.pri:hover{background:var(--acc-h)}
+.btn.sm{min-height:32px;padding:5px 9px;font-size:12.5px}
+
+/* ---------- sân khấu bàn cờ ---------- */
+.center{background:var(--stage);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);color:var(--stage-ink);display:flex;flex-direction:column;gap:8px}
+.mtitle{display:none}
+.pbar{display:flex;align-items:center;gap:10px;height:44px;width:var(--bs)}
+.ava{width:38px;height:38px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:26px/1 var(--pieces)}
+.ava.w{background:#f2f2f0;color:#222}.ava.b{background:#111;color:#eee;border:1px solid #4a4743}
+.pname{font-weight:700;font-size:14px}.pname small{display:block;font-weight:400;color:var(--stage-mute);font-size:12px}
+.pcap{flex:1;font:18px/1 var(--pieces);color:var(--stage-mute);letter-spacing:-2px}
+.pcap em{font:600 12px var(--font);letter-spacing:0;margin-left:6px;color:var(--stage-ink)}
+.turn{padding:5px 11px;border-radius:6px;background:#3a3835;color:var(--stage-mute);font-size:12px;font-weight:600}
+.turn.on{background:#f2f2f0;color:#1d1c1a}
+.board-wrap{position:relative;border-radius:4px;overflow:hidden}
+#board{width:var(--bs);height:var(--bs);display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.sq{position:relative}
+.sq.l{background:var(--light)}.sq.d{background:var(--dark)}
+.ov{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ov.lm{background:rgba(255,255,51,.42)}
+.ov.sel{background:rgba(255,255,51,.6)}
+.ov.hint{box-shadow:inset 0 0 0 5px var(--user);background:rgba(78,163,255,.25);animation:pulse 1s infinite}
+.ov.chk{background:radial-gradient(circle,rgba(255,40,40,.95) 0%,rgba(255,0,0,.55) 45%,rgba(255,0,0,0) 75%)}
+.ov.fl.bad{animation:flbad .7s}.ov.fl.ok{animation:flok .6s}
+@keyframes flbad{0%,60%{background:rgba(229,72,77,.75)}100%{background:rgba(229,72,77,0)}}
+@keyframes flok{0%{background:rgba(129,182,76,.8)}100%{background:rgba(129,182,76,0)}}
+@keyframes pulse{50%{background:rgba(78,163,255,.05)}}
+.cr{position:absolute;z-index:2;font-size:calc(var(--bs)/8*.17);font-weight:700;pointer-events:none}
+.cr.rk{top:3px;left:4px}.cr.fl2{bottom:2px;right:5px}
+.sq.l .cr{color:var(--dark)}.sq.d .cr{color:var(--light)}
+.pc{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;font-size:calc(var(--bs)/8*.82);line-height:1;padding-bottom:calc(var(--bs)/8*.05);
+  font-family:var(--pieces);font-variant-emoji:text;cursor:grab;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+.pc.w{color:#fff;text-shadow:-1px -1px 0 #333,1px -1px 0 #333,-1px 1px 0 #333,1px 1px 0 #333,0 0 2px #000}
+.pc.b{color:#262421;text-shadow:0 0 1px rgba(255,255,255,.35)}
+.pc.lift{opacity:.25}
+.dot{position:absolute;z-index:4;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.18);pointer-events:none}
+.ring{position:absolute;z-index:4;inset:4%;border-radius:50%;border:calc(var(--bs)/8*.08) solid rgba(0,0,0,.18);pointer-events:none}
+.ghost{position:fixed;z-index:1000;pointer-events:none;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%) scale(1.08)}
+.arrows{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+/* ---------- bảng bài học ---------- */
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 96px);overflow:auto;position:sticky;top:78px}
+.panel>*{flex-shrink:0}
+#crumb{font-size:12.5px;color:var(--mute);font-weight:500}
+#title{margin:3px 0 0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surf2);cursor:pointer;text-align:left;width:100%}
+.card:hover{border-color:var(--acc)}
+.fig{width:132px;height:132px;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.card h4{margin:0 0 4px;font-size:11.5px;font-weight:700;color:var(--acc-ink);letter-spacing:.02em}
+.card .kl{font-weight:700;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
+.card p{margin:6px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.card .go{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--acc-ink)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--surf2);border:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:9px;border-radius:9px;font-weight:700;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:7px}
+.tabs button.on{background:var(--surf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.siderow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.siderow button{border:1px solid var(--line);background:var(--surf);border-radius:8px;padding:6px 10px;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.siderow button.on{background:var(--ink);border-color:var(--ink);color:var(--surf);font-weight:600}
+.status{padding:12px 14px;border-radius:10px;background:var(--surf2);line-height:1.55;border-left:4px solid var(--line)}
+.status.your{border-color:var(--user);background:color-mix(in srgb,var(--user) 9%,var(--surf))}
+.status.opp{border-color:var(--opp);background:color-mix(in srgb,var(--opp) 9%,var(--surf))}
+.status.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,var(--surf))}
+.status.bad{border-color:var(--err);background:color-mix(in srgb,var(--err) 10%,var(--surf))}
+.status.done{border-color:var(--amber);background:var(--hy)}
+.comment{padding:12px 14px;border-radius:10px;border:1px solid var(--line);line-height:1.55;font-size:14px}
+.comment .ck{display:block;font-size:11.5px;font-weight:700;color:var(--acc-ink);margin-bottom:2px}
+.comment:empty{display:none}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+.controls .btn{flex:1;min-width:44px;white-space:nowrap;padding:9px 8px}
+.movesHead{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;padding-top:4px;border-top:1px solid var(--line);padding-top:12px}
+.movesHead label{font-weight:500;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:6px}
+.moves{display:flex;flex-direction:column;gap:3px;max-height:330px;overflow:auto;padding-right:3px}
+.mhead,.mrow{display:grid;grid-template-columns:28px 1fr 1fr;gap:4px}
+.mhead{font-size:11.5px;color:var(--mute);padding:0 2px}
+.mrow:nth-child(odd) .mc{background:var(--surf2)}
+.mnum{color:var(--mute);text-align:right;padding-top:7px;font-size:12px;font-variant-numeric:tabular-nums}
+.mc{padding:5px 8px;border-radius:7px;background:var(--surf);border:1px solid transparent;border-left:3px solid var(--line);cursor:pointer;min-height:44px}
+.mc:hover{border-color:var(--line)}
+.mc.you{border-left-color:var(--user)}.mc.opp{border-left-color:var(--opp)}
+.mc.cur{background:var(--acc-soft)!important;border-color:var(--acc)}
+.mc.fut{opacity:.45}
+.mc .rl{font-size:10px;font-weight:700;letter-spacing:.02em}
+.mc.you .rl{color:var(--user)}.mc.opp .rl{color:var(--opp)}
+.mc .san{font-weight:800;font-size:15px;margin-left:4px}
+.mc .ds{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+.mc.hid .san,.mc.hid .ds{filter:blur(6px)}
+.mc.wait{border-style:dashed;border-left-style:solid;display:flex;align-items:center;color:var(--mute)}
+.mc.empty{visibility:hidden}
+.plan{padding:12px 14px;border-radius:10px;background:var(--hy);border:1px solid var(--hy-line);font-size:14px;line-height:1.6}
+.plan:empty{display:none}
+.plan h4{margin:0 0 4px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px}
+.plan h4::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--amber);transform:rotate(45deg)}
+.kb{font-size:12px;color:var(--mute)}
+.rbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--mute)}
+.rbtn:hover{border-color:var(--acc);color:var(--acc-ink)}
+.rbtn.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
+.ln.read .nm{color:var(--mute)}
+.badge.m0.rd{background:var(--user)}
+details.grp.full .gname::after{content:"✓";margin-left:6px;color:var(--acc-ink)}
+.gbar b{color:var(--ink)}
+.backdrop,#closeLib{display:none}
+
+/* ---------- màn vừa: thư viện thành ngăn kéo ---------- */
+@media (max-width:1240px){
+  :root{--bs:min(calc(100vh - 176px), calc(100vw - 500px), 680px)}
+  .app{grid-template-columns:auto 400px}
+  #menuBtn{display:flex}
+  .lib{position:fixed;top:0;left:0;bottom:0;width:min(88vw,380px);z-index:100;max-height:none;border-radius:0 16px 16px 0;border:0;
+    transform:translateX(-105%);transition:transform .25s ease;overscroll-behavior:contain;
+    padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left)}
+  body.drawer .lib{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.35)}
+  body.drawer{overflow:hidden}
+  .backdrop{display:block;position:fixed;inset:0;background:rgba(10,14,20,.5);z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+  body.drawer .backdrop{opacity:1;pointer-events:auto}
+  .libhead h3{display:none}
+  #closeLib{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:10px}
+  #closeLib button{border:1px solid var(--line);background:var(--surf2);border-radius:9px;width:38px;height:38px;display:grid;place-items:center}
+}
+@media (hover:none){.ln .pr{opacity:1;padding:6px}.kb{display:none}}
+/* ---------- điện thoại ---------- */
+@media (max-width:860px){
+  :root{--bs:min(calc(100vw - 20px), calc(100dvh - 210px))}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .top{height:auto;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px;gap:10px}
+  .logo{font-size:16px}.logo span{display:none}.logo .mk{width:30px;height:30px;font-size:24px}
+  #stats .pill:nth-child(2){display:none}
+  #stats .meter{display:none}
+  .app{display:flex;flex-direction:column;align-items:center;padding:8px;gap:10px}
+  .center{padding:8px 0;width:100%;align-items:center;border-radius:12px;gap:4px}
+  .mtitle{display:block;width:var(--bs);font-weight:800;font-size:16px;line-height:1.25;padding:0 2px 2px}
+  .mtitle small{display:block;font-weight:500;font-size:11.5px;color:var(--stage-mute)}
+  .pbar{height:34px;gap:8px}
+  .ava{width:28px;height:28px;font-size:19px}
+  .pname{font-size:13px}.pname small{font-size:11px}
+  .pcap{font-size:15px}
+  .turn{padding:4px 8px;font-size:11px}
+  .panel{width:100%;max-height:none;padding:12px;gap:10px;overflow:visible;position:static}
+  .panel .ttl{display:none}
+  #readBtn{order:-6;align-self:stretch;justify-content:center}
+  #controls{order:-5}#status{order:-4}#card{order:-3}#comment{order:-2}.tabs{order:-1}
+  .controls .btn{padding:12px 4px;min-height:46px}
+  .card{grid-template-columns:104px minmax(0,1fr)}.fig{width:104px;height:104px}
+  .siderow button{padding:8px 11px}
+  .moves{max-height:none;overflow:visible}
+  summary{padding:10px 8px}
+  .ln{padding:12px 8px;font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" aria-label="Mở thư viện khai cuộc"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="logo"><span class="mk" aria-hidden="true">♞</span>Học Khai Cuộc<span>Thư viện khai cuộc có bàn cờ luyện tập</span></div>
+  <div id="stats"></div>
+</header>
+<main class="app">
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="lib" id="lib">
+    <div class="libhead">
+      <div id="closeLib"><span>Thư viện khai cuộc</span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <h3>Thư viện</h3>
+      <div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Tìm khai cuộc, biến thể…" autocomplete="off"></div>
+      <div class="rev">
+        <button class="btn" id="revSic" title="Luyện ngẫu nhiên một biến Sicilian chưa thuộc">Ôn Sicilian</button>
+        <button class="btn" id="revAll" title="Luyện ngẫu nhiên một biến bất kỳ">Ôn tất cả</button>
+      </div>
+      <div class="legend"><span><i style="background:var(--line)"></i>Chưa đọc</span><span><i style="background:var(--user)"></i>Đã đọc</span><span><i style="background:var(--amber)"></i>Đang luyện</span><span><i style="background:var(--acc)"></i>Đã thuộc</span></div>
+    </div>
+    <div id="libList"></div>
+  </aside>
+
+  <section class="center">
+    <div class="mtitle" id="mTitle"></div>
+    <div class="pbar" id="barTop"></div>
+    <div class="board-wrap"><div id="board"></div></div>
+    <div class="pbar" id="barBot"></div>
+  </section>
+
+  <aside class="panel">
+    <div class="ttl"><div id="crumb"></div><h2 id="title"></h2></div>
+    <button class="rbtn" id="readBtn" type="button"></button>
+    <button class="card" id="card" type="button"></button>
+    <div class="tabs"><button data-mode="study">Học</button><button data-mode="practice">Luyện tập</button></div>
+    <div class="siderow">Tôi cầm quân:
+      <button data-side="auto" title="Theo khai cuộc (vd. Sicilian = Đen)">Tự động</button>
+      <button data-side="w">Trắng</button>
+      <button data-side="b">Đen</button>
+      <span style="flex:1"></span>
+      <button id="flipBtn" title="Lật bàn cờ (phím F)" aria-label="Lật bàn cờ"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v14M7 18l-3-3M7 18l3-3M17 20V6M17 6l-3 3M17 6l3 3"/></svg></button>
+      <button id="soundBtn" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh"></button>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="comment" class="comment"></div>
+    <div id="controls" class="controls"></div>
+    <div class="movesHead"><span>Các nước đi</span><label id="hideLbl"><input type="checkbox" id="hideFuture"> Che các nước sau</label></div>
+    <div class="legend"><span><i style="background:var(--user)"></i>Nước của bạn</span><span><i style="background:var(--opp)"></i>Nước của đối thủ</span></div>
+    <div id="moves" class="moves"></div>
+    <div id="plan" class="plan"></div>
+    <div class="kb">Phím tắt: ← → xem nước · Home/End · F lật bàn · H gợi ý · R làm lại</div>
+  </aside>
+</main>
+<script>
+/*@@CORE*/
+// ================= CHESS ENGINE =================
+const FILES='abcdefgh';
+const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+const KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const DIAG=[[-1,-1],[-1,1],[1,-1],[1,1]], ORTH=[[-1,0],[1,0],[0,-1],[0,1]];
+const isW=p=>p===p.toUpperCase();
+const colorOf=p=>p?(isW(p)?'w':'b'):null;
+const sqName=i=>FILES[i&7]+(8-(i>>3));
+function startPos(){
+  const rows=['rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR'];
+  const b=[];for(const r of rows)for(const c of r)b.push(c==='.'?null:c);
+  return {b,turn:'w',castle:{K:1,Q:1,k:1,q:1},ep:-1};
+}
+function attacked(pos,sq,by){
+  const b=pos.b,r=sq>>3,c=sq&7,W=by==='w';
+  const pr=W?r+1:r-1;
+  if(pr>=0&&pr<8)for(const dc of [-1,1]){const cc=c+dc;if(cc>=0&&cc<8&&b[pr*8+cc]===(W?'P':'p'))return true;}
+  const N=W?'N':'n',K=W?'K':'k',B=W?'B':'b',R=W?'R':'r',Q=W?'Q':'q';
+  for(const [dr,dc] of KN){const rr=r+dr,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===N)return true;}
+  for(const [dr,dc] of KG){const rr=r+dr,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===K)return true;}
+  for(const [dirs,P1] of [[DIAG,B],[ORTH,R]]){
+    for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;
+      while(rr>=0&&rr<8&&cc>=0&&cc<8){const p=b[rr*8+cc];if(p){if(p===P1||p===Q)return true;break;}rr+=dr;cc+=dc;}}
+  }
+  return false;
+}
+function inCheck(pos,color){const k=pos.b.indexOf(color==='w'?'K':'k');return k>=0&&attacked(pos,k,color==='w'?'b':'w');}
+function make(pos,m){
+  const np={b:pos.b.slice(),turn:pos.turn==='w'?'b':'w',castle:Object.assign({},pos.castle),ep:-1};
+  const b=np.b,p=b[m.from],W=isW(p);
+  b[m.to]=m.promo?(W?m.promo.toUpperCase():m.promo):p;b[m.from]=null;
+  if(m.ep)b[(m.from&~7)+(m.to&7)]=null;
+  if(m.castle==='K'){b[m.to-1]=b[m.to+1];b[m.to+1]=null;}
+  if(m.castle==='Q'){b[m.to+1]=b[m.to-2];b[m.to-2]=null;}
+  if(m.double)np.ep=(m.from+m.to)/2;
+  if(p==='K'){np.castle.K=0;np.castle.Q=0;}
+  if(p==='k'){np.castle.k=0;np.castle.q=0;}
+  for(const s of [m.from,m.to]){if(s===63)np.castle.K=0;if(s===56)np.castle.Q=0;if(s===7)np.castle.k=0;if(s===0)np.castle.q=0;}
+  return np;
+}
+function gen(pos){
+  const b=pos.b,us=pos.turn,them=us==='w'?'b':'w',out=[];
+  const add=(f,t,x)=>{const m={from:f,to:t,piece:b[f],capture:!!b[t],cap:b[t]};if(x)Object.assign(m,x);out.push(m);};
+  for(let sq=0;sq<64;sq++){
+    const p=b[sq];if(!p||colorOf(p)!==us)continue;
+    const r=sq>>3,c=sq&7,t=p.toLowerCase();
+    if(t==='p'){
+      const d=us==='w'?-1:1,start=us==='w'?6:1,last=us==='w'?0:7,r1=r+d;
+      const addP=to=>{if(r1===last){for(const pr of ['q','r','b','n'])add(sq,to,{promo:pr});}else add(sq,to);};
+      if(r1>=0&&r1<8&&!b[r1*8+c]){addP(r1*8+c);if(r===start&&!b[(r+2*d)*8+c])add(sq,(r+2*d)*8+c,{double:true});}
+      for(const dc of [-1,1]){const cc=c+dc;if(cc<0||cc>7||r1<0||r1>7)continue;const to=r1*8+cc;
+        if(b[to]&&colorOf(b[to])===them)addP(to);
+        else if(to===pos.ep)add(sq,to,{ep:true,capture:true,cap:us==='w'?'p':'P'});}
+    }else if(t==='n'||t==='k'){
+      for(const [dr,dc] of (t==='n'?KN:KG)){const rr=r+dr,cc=c+dc;if(rr<0||rr>7||cc<0||cc>7)continue;const to=rr*8+cc;if(!b[to]||colorOf(b[to])===them)add(sq,to);}
+      if(t==='k'){
+        const home=us==='w'?60:4;
+        if(sq===home&&!attacked(pos,home,them)){
+          const R=us==='w'?'R':'r',ks=us==='w'?'K':'k',qs=us==='w'?'Q':'q';
+          if(pos.castle[ks]&&!b[home+1]&&!b[home+2]&&b[home+3]===R&&!attacked(pos,home+1,them)&&!attacked(pos,home+2,them))add(sq,home+2,{castle:'K'});
+          if(pos.castle[qs]&&!b[home-1]&&!b[home-2]&&!b[home-3]&&b[home-4]===R&&!attacked(pos,home-1,them)&&!attacked(pos,home-2,them))add(sq,home-2,{castle:'Q'});
+        }
+      }
+    }else{
+      const dirs=t==='b'?DIAG:t==='r'?ORTH:DIAG.concat(ORTH);
+      for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;
+        while(rr>=0&&rr<8&&cc>=0&&cc<8){const to=rr*8+cc;if(b[to]){if(colorOf(b[to])===them)add(sq,to);break;}add(sq,to);rr+=dr;cc+=dc;}}
+    }
+  }
+  return out.filter(m=>!inCheck(make(pos,m),us));
+}
+function toSan(pos,m,all){
+  let s;
+  if(m.castle)s=m.castle==='K'?'O-O':'O-O-O';
+  else{
+    const t=m.piece.toUpperCase();
+    if(t==='P'){s=(m.capture?FILES[m.from&7]+'x':'')+sqName(m.to)+(m.promo?'='+m.promo.toUpperCase():'');}
+    else{
+      s=t;
+      const amb=all.filter(o=>o!==m&&o.piece===m.piece&&o.to===m.to);
+      if(amb.length){
+        const sf=amb.some(o=>(o.from&7)===(m.from&7)),sr=amb.some(o=>(o.from>>3)===(m.from>>3));
+        if(!sf)s+=FILES[m.from&7];else if(!sr)s+=(8-(m.from>>3));else s+=sqName(m.from);
+      }
+      s+=(m.capture?'x':'')+sqName(m.to);
+    }
+  }
+  const np=make(pos,m);
+  if(inCheck(np,np.turn))s+=gen(np).length?'+':'#';
+  return s;
+}
+function legal(pos){const ms=gen(pos);for(const m of ms)m.san=toSan(pos,m,ms);return ms;}
+const norm=s=>s.replace(/[+#!?]/g,'').replace(/0/g,'O').trim();
+function findMove(pos,san){const n=norm(san);return legal(pos).find(m=>norm(m.san)===n);}
+
+// ================= OPENING DATA =================
+const OS5='e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3';   // Sicilian Mở sau 5.Nc3
+const NC ='e4 c5 Nf3 Nc6 d4 cxd4 Nxd4';           // 2...Nc6
+const E6 ='e4 c5 Nf3 e6 d4 cxd4 Nxd4';            // 2...e6
+
+const LIB=[
+{sec:'Phòng thủ Sicilian (1.e4 c5)',star:true,sic:true,groups:[
+ {n:'Najdorf (5...a6)',side:'b',desc:'Biến thể nổi tiếng và sắc bén nhất của Sicilian.',lines:[
+  {n:'6.Bg5 – Biến chính',m:`${OS5} a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5`,
+   plan:'<b>Trắng</b>: đẩy g4-g5 đuổi Mã f6, sau đó f5 phá tốt e6 và tấn công Vua Đen.<br><b>Đen</b>: phản công cánh Hậu (nơi Vua Trắng nhập thành) bằng ...b5-b4 đuổi Mã c3, ...Bb7 đánh tốt e4, cột c nửa mở cho Xe.'},
+  {n:'6.Bg5 – Tốt độc (Poisoned Pawn)',m:`${OS5} a6 Bg5 e6 f4 Qb6 Qd2 Qxb2 Rb1 Qa3 f5 Nc6 fxe6 fxe6 Nxc6 bxc6`,
+   plan:'Đen ăn tốt b2 và giữ được hơn quân nhưng Hậu bị đuổi. <b>Trắng</b> thí tốt để phát triển nhanh, mở cột f tấn công. <b>Đen</b> phải phòng thủ chính xác rồi tận dụng tốt thừa. Biến lý thuyết rất nặng – học kỹ từng nước!'},
+  {n:'6.Be3 – Tấn công Anh (6...e5)',m:`${OS5} a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5 g5 b4`,
+   plan:'Nhập thành khác cánh → cuộc đua tấn công. <b>Trắng</b>: g4-g5, h4-h5. <b>Đen</b>: ...b5-b4, ...a5-a4, Xe vào cột c. Đen luôn phải kiểm soát ô d5 (Tượng e6, Mã d7-f6).'},
+  {n:'6.Be3 – Tấn công Anh (6...e6)',m:`${OS5} a6 Be3 e6 f3 b5 Qd2 Nbd7 g4 h6 O-O-O Bb7 h4 b4`,
+   plan:'Cấu trúc Scheveningen. ...h6 làm chậm g5. <b>Đen</b> phản công nhanh bằng ...b4, ...d5 hoặc ...Nc5. <b>Trắng</b> phá bằng g5 (có thể thí quân).'},
+  {n:'6.Be2 – Biến cổ điển',m:`${OS5} a6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6 Qd2 Nbd7 a4 Rc8`,
+   plan:'Thế cờ chiến lược. <b>Trắng</b> chiếm ô d5 (Nd5) và chơi a4 hạn chế ...b5. <b>Đen</b> dùng cột c, tìm thời điểm đẩy ...d5 để giải phóng.'},
+  {n:'6.Bc4 – Tấn công Fischer–Sozin',m:`${OS5} a6 Bc4 e6 Bb3 b5 O-O Be7 Qf3 Qc7 Qg3 O-O Bh6 Ne8`,
+   plan:'<b>Trắng</b> nhắm vào ô e6/g7 bằng Tượng b3 và Hậu g3, có thể thí quân ở e6. <b>Đen</b> phòng thủ chặt rồi ...b4, ...Bb7 phản công tốt e4.'},
+ ]},
+ {n:'Rồng – Dragon (5...g6)',side:'b',desc:'Tượng g7 trên đường chéo dài – vũ khí phản công cực mạnh.',lines:[
+  {n:'Tấn công Nam Tư – 9.Bc4',m:`${OS5} g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5`,
+   plan:'<b>Trắng</b>: h4-h5, Bh6 đổi Tượng g7 rồi chiếu hết dọc cột h. <b>Đen</b>: ...h5 chặn tấn công, Mã e5-c4, Xe c8 – thường thí đổi chất ...Rxc3 phá vỡ thế Vua Trắng.'},
+  {n:'Tấn công Nam Tư – 9.O-O-O d5',m:`${OS5} g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O d5 exd5 Nxd5 Nxc6 bxc6 Bd4 e5 Bc5 Be6`,
+   plan:'Đen phá trung tâm ngay bằng thí tốt ...d5. Quân Đen hoạt động mạnh, cột b mở chĩa vào Vua Trắng. Trắng phải chơi chính xác (Ne4, h4...).'},
+  {n:'Rồng cổ điển – 6.Be2',m:`${OS5} g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3 Be6 f4 Qc8`,
+   plan:'Thế yên tĩnh hơn. Đen phát triển nhẹ nhàng, nhắm ...d5 hoặc ...Bc4 đổi Tượng; Trắng có thể f5 đuổi Tượng e6.'},
+  {n:'Rồng cấp tốc – Maroczy Bind',m:`${NC} g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6 O-O Bd7 Qd2 Nxd4 Bxd4 Bc6`,
+   plan:'Trắng siết không gian bằng tốt c4–e4. Đen đổi quân để giảm áp lực, chuẩn bị ...a5, ...Nd7-c5 và phá bằng ...b5 hoặc ...f5.'},
+  {n:'Rồng cấp tốc – 5.Nc3',m:`${NC} g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3 Bd7 Qd2 Nxd4 Bxd4 b5`,
+   plan:'Đen thường đổi Mã d4 rồi phản công bằng ...b5-b4, ...a5-a4 đuổi Tượng b3.'},
+ ]},
+ {n:'Scheveningen & Cổ điển',side:'b',desc:'Cấu trúc d6–e6 vững chắc và hệ thống ...Nc6 cổ điển.',lines:[
+  {n:'Scheveningen – Tấn công Keres',m:`${OS5} e6 g4 h6 h4 Nc6 Rg1 h5 gxh5 Nxh5 Bg5 Nf6`,
+   plan:'Trắng đẩy tốt g ngay nước 6 để đuổi Mã f6. Đen trả đòn bằng ...h6/...h5 tranh ô và giữ Mã hoạt động.'},
+  {n:'Scheveningen – Biến cổ điển',m:`${OS5} e6 Be2 Be7 O-O O-O f4 Nc6 Be3 a6 a4 Qc7 Kh1 Re8`,
+   plan:'<b>Trắng</b>: Qe1-g3, f5 hoặc e5 tấn công cánh Vua. <b>Đen</b>: giữ vững, chờ phá ...e5 hoặc ...d5, Xe e8 giữ e6.'},
+  {n:'Cổ điển – Richter–Rauzer',m:`${OS5} Nc6 Bg5 e6 Qd2 a6 O-O-O Bd7 f4 b5`,
+   plan:'Trắng ghim Mã f6, nhập thành cánh Hậu, tấn công bằng f4–e5. Đen phản công ...b5-b4, có thể chấp nhận tốt chồng f sau Bxf6.'},
+  {n:'Cổ điển – Sozin/Velimirović',m:`${OS5} Nc6 Bc4 e6 Be3 Be7 Qe2 a6 O-O-O Qc7 Bb3 Na5 g4 b5`,
+   plan:'Tấn công Velimirović: Trắng đẩy g4-g5 và hay thí quân ở e6/d5. Đen đổi Tượng b3 bằng Mã a5 và phản công ...b4.'},
+ ]},
+ {n:'Sveshnikov & Kalashnikov (...Nc6, ...e5)',side:'b',desc:'Đen chấp nhận điểm yếu d5 đổi lấy hoạt tính.',lines:[
+  {n:'Sveshnikov – 9.Bxf6 (biến chính)',m:`${NC} Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Bxf6 gxf6 Nd5 f5 Bd3 Be6 O-O Bxd5 exd5 Ne7`,
+   plan:'Đen có cặp Tượng, tốt f5 phá trung tâm. Trắng giữ ô d5 và Mã a3 tìm đường về (c2-e3). Đen nhắm ...Bg7, ...e4, ...f4.'},
+  {n:'Sveshnikov – 9.Nd5',m:`${NC} Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2 Bg5 a4 bxa4 Rxa4 a5`,
+   plan:'Thế chiến lược: Trắng giữ Mã d5 mạnh và đánh cánh Hậu (a4). Đen đổi Tượng đen, chơi ...Rb8, ...g6/...f5.'},
+  {n:'Kalashnikov',m:`${NC} e5 Nb5 d6 N1c3 a6 Na3 b5 Nd5 Nge7`,
+   plan:'Giống Sveshnikov nhưng Mã g8 có thể ra e7. Đen chơi ...Nxd5, ...f5 phá trung tâm.'},
+ ]},
+ {n:'Taimanov, Kan & Bốn Mã (2...e6)',side:'b',desc:'Hệ thống ...e6 linh hoạt, ít lý thuyết bắt buộc.',lines:[
+  {n:'Taimanov – Tấn công Anh',m:`${E6} Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4 f3 Ne5 Nb3 b5`,
+   plan:'Hậu c7 + Tượng b4 gây áp lực lên c3/e4. Đen phản công nhanh cánh Hậu bằng ...b5-b4, Mã e5-c4.'},
+  {n:'Taimanov – 5.Nb5',m:`${E6} Nc6 Nb5 d6 c4 Nf6 N1c3 a6 Na3 Be7 Be2 O-O O-O b6`,
+   plan:'Trắng tạo cấu trúc Maroczy (c4+e4). Đen chơi "nhím" (Hedgehog): ...b6, ...Bb7, chờ phá ...d5 hoặc ...b5.'},
+  {n:'Kan – 5.Bd3',m:`${E6} a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6 Nc3 Bg7 Rd1 O-O`,
+   plan:'Đen phát triển Tượng ra g7, cấu trúc nhím. Trắng giữ không gian; Đen chờ ...Nbd7, ...b6 và phá ...b5/...d5.'},
+  {n:'Sicilian Bốn Mã',m:`${E6} Nf6 Nc3 Nc6 Ndb5 Bb4 a3 Bxc3+ Nxc3 d5 exd5 exd5 Bd3 O-O O-O`,
+   plan:'Đen có tốt d5 cô lập nhưng quân hoạt động tốt. Trắng có cặp Tượng, nhắm vào tốt d5.'},
+ ]},
+ {n:'Chống Sicilian (Anti-Sicilian)',side:'b',desc:'Các cách Trắng tránh Sicilian Mở – Đen cần biết cách đối phó.',lines:[
+  {n:'Alapin 2.c3 – 2...Nf6',m:'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nxd7 Qxd7',
+   plan:'Đen tấn công tốt e5 ngay, đổi quân để giảm sức ép. Trắng thường có tốt d4 cô lập; Đen phong tỏa ô d5.'},
+  {n:'Alapin 2.c3 – 2...d5',m:'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O Nc6 Be3 cxd4 cxd4 Be7',
+   plan:'Hậu Đen ra sớm nhưng an toàn vì c3 lấy ô của Mã. Đen gây áp lực lên tốt d4 cô lập.'},
+  {n:'Gambit Smith–Morra',m:'e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5 h3 O-O',
+   plan:'Đen nhận tốt, phát triển chắc chắn (...e6, ...Be7), đóng cột d bằng ...e5. Hơn 1 tốt nếu sống sót qua giai đoạn đầu.'},
+  {n:'Sicilian Đóng',m:'e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 e6 Qd2 Rb8 Nge2 Nd4 O-O b5',
+   plan:'Trắng chuẩn bị f4-f5 tấn công cánh Vua. Đen phản công cánh Hậu: ...Rb8, ...b5-b4, Mã d4 chiếm tiền đồn.'},
+  {n:'Tấn công Grand Prix',m:'e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O Nxb5 Nxb5 d6',
+   plan:'Đen đổi lấy Tượng b5 bằng Mã d4, có cặp Tượng. Sau đó ...a6 đuổi Mã, ...Nf6, ...O-O.'},
+  {n:'Rossolimo 3.Bb5',m:'e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6 dxc6 d3 Qe7 Nbd2 Nf6',
+   plan:'Đen có cặp Tượng nhưng tốt chồng c. Đen kiểm soát d4 bằng ...e5, ...c4 và chơi ...Nd7-f8-e6.'},
+  {n:'Biến Moscow 3.Bb5+ Bd7',m:'e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nc6 Nc3 g6 d4 cxd4 Nxd4 Bg7 Be3 Nf6 f3 O-O',
+   plan:'Đổi Tượng sớm, Trắng lập cấu trúc Maroczy. Đen chơi ...Rfc8, ...a6, ...b5 phá thế bind.'},
+  {n:'Biến Moscow 3.Bb5+ Nd7',m:'e4 c5 Nf3 d6 Bb5+ Nd7 d4 Nf6 Nc3 cxd4 Qxd4 e5 Qd3 h6 O-O Be7',
+   plan:'Đen giữ cặp Tượng, ...a6 đuổi Tượng b5, ...b5 chiếm không gian.'},
+ ]},
+]},
+{sec:'Khai cuộc mở (1.e4 e5)',groups:[
+ {n:'Ý & Hai Mã',side:'w',desc:'Tượng c4 nhắm vào ô yếu f7.',lines:[
+  {n:'Giuoco Piano (Pianissimo)',m:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3',
+   plan:'Thế chậm, chiến lược. Trắng chuẩn bị Nbd2-f1-g3, d4. Đen chơi ...h6, ...Re8, ...Be6.'},
+  {n:'Hai Mã – 4.Ng5',m:'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6',
+   plan:'Đen thí tốt để phát triển nhanh và đuổi quân Trắng. Đừng đi ...Nxd5? – Trắng có Nxf7 (Fried Liver)!'},
+  {n:'Gambit Evans',m:'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O Nge7',
+   plan:'Trắng thí tốt b để đánh trung tâm bằng c3–d4 nhanh. Đen phải phát triển an toàn rồi trả tốt khi cần.'},
+ ]},
+ {n:'Ruy Lopez (Tây Ban Nha)',side:'w',desc:'3.Bb5 – khai cuộc cổ điển nhất.',lines:[
+  {n:'Ruy Lopez đóng – Chigorin',m:'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7',
+   plan:'Trắng: Nbd2-f1-g3, d5 chiếm không gian, tấn công cánh Vua. Đen: phản công cánh Hậu ...c4, ...Nc6.'},
+  {n:'Phòng thủ Berlin',side:'b',m:'e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8',
+   plan:'"Bức tường Berlin": đổi Hậu sớm, Đen có cặp Tượng và thế rất khó phá. Trắng có đa số tốt cánh Vua.'},
+  {n:'Tấn công Marshall',side:'b',m:'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3',
+   plan:'Đen thí tốt để tấn công dữ dội vào Vua Trắng: ...Bg4, ...Rae8. Trắng phải phòng thủ cực kỳ chính xác.'},
+ ]},
+ {n:'Scotch, Petrov & khác',side:'w',desc:'',lines:[
+  {n:'Khai cuộc Scotch',m:'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6',
+   plan:'Trắng mở trung tâm sớm, đẩy e5 chiếm không gian. Đen phản công tốt c4 và phát triển ...g6, ...Bg7.'},
+  {n:'Phòng thủ Petrov',side:'b',m:'e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4 Nb4',
+   plan:'Khai cuộc đối xứng vững chắc. Lưu ý: không ăn ngay 3...Nxe4? vì 4.Qe2! Đen giữ Mã e4 tiền đồn.'},
+  {n:'Phòng thủ Philidor',side:'b',m:'e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4',
+   plan:'Đen giữ tốt e5 vững chắc, thế cờ thụ động nhưng chắc chắn. Kế hoạch ...b6, ...Bb7, ...Re8.'},
+  {n:'Gambit Vua – Kieseritzky',m:'e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4 Nh5',
+   plan:'Trắng thí tốt f để mở cột f và chiếm trung tâm. Đen giữ tốt thừa nhưng phải cẩn thận ô f7.'},
+  {n:'Khai cuộc Vienna',m:'e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3 f5',
+   plan:'Trắng chuẩn bị f4 như Gambit Vua nhưng đã phát triển Mã. Đen phản công ở trung tâm bằng ...d5.'},
+ ]},
+]},
+{sec:'Phòng thủ khác chống 1.e4',groups:[
+ {n:'Phòng thủ Pháp (1...e6)',side:'b',desc:'Vững chắc, phản công trung tâm bằng ...c5.',lines:[
+  {n:'Winawer',m:'e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4',
+   plan:'Đen thí tốt cánh Vua để phản công trung tâm và cột c. Cực kỳ sắc bén.'},
+  {n:'Biến Tiến (Advance)',m:'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5',
+   plan:'Đen tấn công chuỗi tốt Trắng ở gốc d4, khóa cánh Hậu bằng ...c4 và chiếm ô b3.'},
+  {n:'Tarrasch',m:'e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6',
+   plan:'Đen chấp nhận Hậu ra sớm, Trắng dẫn phát triển. Đen chơi ...Be7, ...O-O, ...e5 cân bằng.'},
+  {n:'Cổ điển – Steinitz',m:'e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5',
+   plan:'Đen phá chuỗi tốt bằng ...c5 và ...f6. Trắng tấn công cánh Vua.'},
+ ]},
+ {n:'Caro-Kann (1...c6)',side:'b',desc:'Chuẩn bị ...d5 mà không khóa Tượng c8.',lines:[
+  {n:'Biến Tiến (Advance)',m:'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Nd7 O-O Ne7',
+   plan:'Tượng f5 ra ngoài chuỗi tốt trước khi đi ...e6. Đen phá bằng ...c5.'},
+  {n:'Biến cổ điển 4...Bf5',m:'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O Be7',
+   plan:'Thế cờ rất vững. Trắng chiếm không gian cánh Vua (h5); Đen nhập thành và phá bằng ...c5.'},
+  {n:'Tấn công Panov',m:'e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O',
+   plan:'Trắng có tốt d4 cô lập (IQP) và thế tấn công. Đen phong tỏa ô d5 và đổi quân.'},
+ ]},
+ {n:'Các phòng thủ khác',side:'b',desc:'',lines:[
+  {n:'Scandinavian 2...Qxd5',m:'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Qe2 Bb4',
+   plan:'Hậu đứng a5 an toàn, Đen phát triển Tượng ra ngoài rồi đóng thế bằng ...c6/...e6.'},
+  {n:'Pirc – Tấn công Áo',m:'e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 O-O c5 d5 Rb8',
+   plan:'Đen để Trắng chiếm trung tâm bằng 3 tốt rồi phản công bằng ...c5 và ...b5.'},
+  {n:'Alekhine – Biến hiện đại',m:'e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 h3 Bh5 Nc3 O-O Be3 d5',
+   plan:'Đen mời tốt Trắng tiến lên rồi tấn công chúng. ...d5 khóa trung tâm, Đen chơi cánh Hậu.'},
+ ]},
+]},
+{sec:'Khai cuộc Hậu (1.d4)',groups:[
+ {n:'Gambit Hậu (1.d4 d5 2.c4)',side:'b',desc:'',lines:[
+  {n:'QGD – Biến chính thống',m:'d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5',
+   plan:'Đen giải phóng thế cờ bằng đổi quân (...Nd5) rồi đẩy ...e5. Thế rất vững.'},
+  {n:'QGD – Biến đổi (Trắng)',side:'w',m:'d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Qc2 O-O Nge2 Re8',
+   plan:'Trắng chuẩn bị "tấn công thiểu số" b4-b5 tạo điểm yếu ở c6, hoặc f3–e4 ở trung tâm.'},
+  {n:'QGA – Gambit Hậu nhận (Trắng)',side:'w',m:'d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 dxc5 Qxd1 Rxd1 Bxc5',
+   plan:'Trắng lấy lại tốt dễ dàng và dẫn phát triển. Có thể đổi Hậu sớm để chơi tàn cuộc dễ.'},
+  {n:'Phòng thủ Slav',m:'d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Nbd7',
+   plan:'Đen giữ Tượng c8 hoạt động (Bf5), cấu trúc rất vững. Trắng đẩy e4 khi được.'},
+  {n:'Semi-Slav – Meran',m:'d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 O-O a6',
+   plan:'Đen chiếm không gian cánh Hậu bằng ...b5, chuẩn bị ...c5 phá trung tâm.'},
+ ]},
+ {n:'Hệ Ấn Độ (1.d4 Nf6)',side:'b',desc:'',lines:[
+  {n:'King\'s Indian – Cổ điển',m:'d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7',
+   plan:'Trung tâm đóng: Trắng tấn công cánh Hậu (c5), Đen tấn công cánh Vua bằng ...f5-f4, ...g5. Cuộc đua kinh điển!'},
+  {n:'Nimzo-Ấn – Cổ điển 4.Qc2',m:'d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7 e3 d6',
+   plan:'Trắng có cặp Tượng, Đen kiểm soát ô e4 bằng Tượng b7 và Mã f6.'},
+  {n:'Nimzo-Ấn – Rubinstein 4.e3',m:'d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7',
+   plan:'Đen gây sức ép lên tốt c3/d4. Trắng muốn đẩy e4 với cặp Tượng.'},
+  {n:'Grünfeld – Biến đổi',m:'d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O',
+   plan:'Trắng có trung tâm tốt lớn, Đen tấn công nó bằng quân: Tượng g7, ...c5, ...Nc6, ...Bg4.'},
+  {n:'Queen\'s Indian',m:'d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5',
+   plan:'Đen kiểm soát e4/d5 từ xa, cấu trúc chắc chắn.'},
+  {n:'Benoni hiện đại',m:'d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8',
+   plan:'Đen có đa số tốt cánh Hậu (...b5), Trắng có đa số trung tâm (e5). Rất năng động.'},
+ ]},
+ {n:'Hệ thống của Trắng',side:'w',desc:'',lines:[
+  {n:'Hệ thống London',m:'d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6',
+   plan:'Dựng thế "kim tự tháp" c3–d4–e3, Tượng f4 ra trước. Kế hoạch Ne5, Qe2, tấn công cánh Vua.'},
+  {n:'Catalan',m:'d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7',
+   plan:'Tượng g2 chĩa vào cánh Hậu Đen. Trắng gây sức ép lâu dài lên c6/b7.'},
+  {n:'Hà Lan Leningrad (Đen)',side:'b',m:'d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5 a5',
+   plan:'Đen kiểm soát e4, kế hoạch ...e5, ...Qf7/...Qh5 tấn công cánh Vua.'},
+ ]},
+]},
+{sec:'Khai cuộc cánh (1.c4, 1.Nf3)',groups:[
+ {n:'Anh & Réti',side:'w',desc:'',lines:[
+  {n:'Anh – Sicilian đảo ngược',m:'c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 d3 O-O',
+   plan:'Trắng chơi Sicilian với thêm 1 nước. Kế hoạch a3, b4 mở rộng cánh Hậu, Tượng g2 nhắm b7.'},
+  {n:'Anh – Đối xứng',m:'c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 e6 O-O Nge7 d3 O-O',
+   plan:'Thế cờ chiến lược, tranh ô d5. Trắng thường chơi a3, Rb1, b4.'},
+  {n:'Khai cuộc Réti',m:'Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2 Nc6',
+   plan:'Hai Tượng fianchetto kiểm soát trung tâm từ xa. Trắng linh hoạt chọn d4 hoặc e4 sau.'},
+ ]},
+]},
+];
+
+// Bình luận theo vị trí (chuỗi nước đi từ đầu)
+const COMMENTS_RAW={
+ 'e4':'Trắng chiếm trung tâm, mở đường cho Hậu và Tượng f1 – nước khai cuộc phổ biến nhất.',
+ 'd4':'Trắng chiếm trung tâm bằng tốt Hậu – thường dẫn tới thế cờ chiến lược, đóng hơn 1.e4.',
+ 'c4':'Khai cuộc Anh: kiểm soát ô d5 từ cánh.',
+ 'Nf3':'Khai cuộc Réti: phát triển quân, chưa vội cam kết tốt trung tâm.',
+ 'e4 c5':'⭐ Phòng thủ Sicilian! Đen tranh ô d4 bằng tốt cánh, tạo thế cờ mất cân bằng – cách phản công mạnh nhất chống 1.e4.',
+ 'e4 c5 Nf3':'Nước chính: chuẩn bị d4 mở trung tâm (Sicilian Mở).',
+ 'e4 c5 Nf3 d6':'Kiểm soát ô e5, chuẩn bị ...Nf6. Con đường tới Najdorf, Rồng, Scheveningen, Cổ điển.',
+ 'e4 c5 Nf3 d6 d4':'Trắng mở trung tâm – Sicilian Mở.',
+ 'e4 c5 Nf3 d6 d4 cxd4':'Đen đổi tốt cánh (c) lấy tốt trung tâm (d): Đen thừa một tốt trung tâm và có cột c nửa mở.',
+ 'e4 c5 Nf3 d6 d4 cxd4 Nxd4':'Mã chiếm trung tâm, Trắng dẫn trước về phát triển và không gian.',
+ 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6':'Tấn công tốt e4, buộc Trắng phát triển Mã c3 để bảo vệ.',
+ [OS5]:'Vị trí xuất phát của Sicilian Mở. Đen chọn hệ thống: ...a6 (Najdorf), ...g6 (Rồng), ...e6 (Scheveningen), ...Nc6 (Cổ điển).',
+ [OS5+' a6']:'NAJDORF! Nước tinh tế: kiểm soát ô b5 (không cho Mã/Tượng Trắng vào), chuẩn bị ...e5 hoặc ...e6 và ...b5. Vũ khí của Fischer và Kasparov.',
+ [OS5+' a6 Bg5']:'Biến chính sắc bén nhất: ghim Mã f6, chuẩn bị f4 và Qf3.',
+ [OS5+' a6 Bg5 e6']:'Mở đường cho Tượng f8, chuẩn bị ...Be7 để gỡ ghim.',
+ [OS5+' a6 Bg5 e6 f4']:'Trắng dọa e5 đuổi Mã f6 và mở cột f.',
+ [OS5+' a6 Bg5 e6 f4 Qb6']:'Biến TỐT ĐỘC: Hậu Đen dọa ăn tốt b2 và tấn công Mã d4. Cực kỳ sắc bén!',
+ [OS5+' a6 Bg5 e6 f4 Qb6 Qd2 Qxb2']:'Đen ăn tốt nhưng Hậu có thể bị vây – mỗi nước đều phải chính xác.',
+ [OS5+' a6 Bg5 e6 f4 Be7']:'Phát triển, gỡ ghim. Đen chuẩn bị ...Qc7, ...Nbd7, ...b5.',
+ [OS5+' a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O']:'Trắng nhập thành cánh Hậu – sẽ dùng tốt g, f tấn công.',
+ [OS5+' a6 Be3']:'Tấn công Anh: kế hoạch f3, Qd2, O-O-O rồi g4-g5 tấn công cánh Vua.',
+ [OS5+' a6 Be3 e5']:'Đẩy Mã d4 đi, chiếm không gian. Đổi lại ô d5 thành điểm yếu – Đen phải luôn canh ô này!',
+ [OS5+' a6 Be3 e5 Nb3 Be6']:'Tượng kiểm soát ô d5 quan trọng.',
+ [OS5+' a6 Be3 e6']:'Cấu trúc Scheveningen: Đen giữ thế linh hoạt, chuẩn bị ...b5.',
+ [OS5+' a6 Be2']:'Biến cổ điển, yên tĩnh: Trắng nhập thành gần và chơi chiến lược.',
+ [OS5+' a6 Bc4']:'Tấn công Fischer–Sozin: Tượng nhắm vào ô e6 và f7.',
+ [OS5+' a6 Bc4 e6']:'Chặn đường chéo của Tượng c4.',
+ [OS5+' g6']:'Biến RỒNG 🐉: Tượng sẽ lên g7, kiểm soát đường chéo dài a1–h8.',
+ [OS5+' g6 Be3 Bg7 f3']:'Tấn công Nam Tư: f3 ngăn ...Ng4, chuẩn bị Qd2, O-O-O, h4-h5 mở cột h.',
+ [OS5+' g6 Be3 Bg7 f3 O-O Qd2 Nc6']:'Hai bên sắp nhập thành khác cánh → cuộc đua tấn công!',
+ [OS5+' g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O d5']:'Thí tốt phá trung tâm ngay – cách phản công sắc bén nhất.',
+ [OS5+' g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4']:'Tượng kiểm soát ô d5 và nhắm ô f7.',
+ [OS5+' g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8']:'Xe vào cột c nửa mở – chuẩn bị thí đổi chất ...Rxc3.',
+ [OS5+' g6 Be2']:'Biến cổ điển: Trắng nhập thành gần, chơi chậm.',
+ [OS5+' e6']:'Scheveningen: tốt d6–e6 tạo "trung tâm nhỏ" vững chắc và linh hoạt.',
+ [OS5+' e6 g4']:'Tấn công Keres! Đẩy g4-g5 để đuổi Mã f6 ngay lập tức.',
+ [OS5+' Nc6']:'Sicilian Cổ điển: phát triển tự nhiên, thêm áp lực lên d4.',
+ [OS5+' Nc6 Bg5']:'Tấn công Richter–Rauzer: ghim Mã, chuẩn bị Qd2 và O-O-O.',
+ [OS5+' Nc6 Bc4']:'Tấn công Sozin: Tượng nhắm ô e6/f7.',
+ 'e4 c5 Nf3 Nc6':'Phát triển Mã, giữ linh hoạt: Sveshnikov, Rồng cấp tốc, Kalashnikov...',
+ [NC]:'Sicilian Mở với 2...Nc6.',
+ [NC+' Nf6 Nc3 e5']:'SVESHNIKOV: Đen chấp nhận lỗ hổng d5 và tốt d6 lạc hậu để giành thời gian và quân hoạt động.',
+ [NC+' Nf6 Nc3 e5 Ndb5']:'Mã dọa nhảy vào ô d6 – chiếu và chĩa vào nhiều quân.',
+ [NC+' Nf6 Nc3 e5 Ndb5 d6']:'Chặn ô d6.',
+ [NC+' Nf6 Nc3 e5 Ndb5 d6 Bg5']:'Ghim Mã f6 – chuẩn bị đổi để chiếm ô d5.',
+ [NC+' Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5']:'Đen đuổi Mã ra biên a3 – quân này sẽ mất nhiều thời gian quay lại.',
+ [NC+' Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Bxf6 gxf6']:'Tốt chồng f nhưng Đen có cặp Tượng và sẽ phá trung tâm bằng ...f5.',
+ [NC+' e5']:'Kalashnikov: giống Sveshnikov nhưng chưa đi ...Nf6.',
+ [NC+' g6']:'Rồng cấp tốc: chưa đi ...d6 nên sau này Đen có thể đẩy thẳng ...d5, tiết kiệm một nước.',
+ [NC+' g6 c4']:'Maroczy Bind: tốt c4+e4 siết chặt ô d5, Trắng chiếm không gian.',
+ 'e4 c5 Nf3 e6':'Hệ thống ...e6 (Taimanov, Kan, Bốn Mã): linh hoạt, cấu trúc vững chắc.',
+ [E6+' Nc6']:'Taimanov: Mã c6 gây áp lực d4, Hậu thường lên c7.',
+ [E6+' a6']:'Kan: ...a6 ngăn Nb5/Bb5, cực kỳ linh hoạt.',
+ [E6+' Nf6 Nc3 Nc6']:'Sicilian Bốn Mã.',
+ [E6+' Nf6 Nc3 Nc6 Ndb5 Bb4']:'Ghim Mã c3 và chuẩn bị ...d5.',
+ 'e4 c5 c3':'Alapin: chuẩn bị d4 để có trung tâm tốt hoàn chỉnh – tránh lý thuyết Sicilian Mở.',
+ 'e4 c5 c3 Nf6':'Tấn công e4 ngay, tận dụng việc c3 lấy mất ô của Mã b1.',
+ 'e4 c5 c3 d5':'Phá trung tâm; Hậu Đen ra d5 an toàn vì Trắng không có Nc3.',
+ 'e4 c5 d4 cxd4 c3':'Gambit Smith–Morra: thí tốt đổi lấy phát triển nhanh và các cột c, d mở.',
+ 'e4 c5 Nc3':'Chuẩn bị Sicilian Đóng (g3, Bg2) hoặc Grand Prix (f4).',
+ 'e4 c5 Nc3 Nc6 g3':'Sicilian Đóng: Trắng chơi chậm, sau đó tấn công cánh Vua bằng f4-f5.',
+ 'e4 c5 Nc3 Nc6 f4':'Tấn công Grand Prix: tốt f4 chuẩn bị tấn công nhanh cánh Vua.',
+ 'e4 c5 Nf3 Nc6 Bb5':'Rossolimo: dọa đổi Tượng lấy Mã c6 làm hỏng cấu trúc tốt Đen.',
+ 'e4 c5 Nf3 d6 Bb5':'Biến Moscow: chiếu sớm để đổi quân, tránh lý thuyết Najdorf/Rồng.',
+ 'e4 e5':'Đáp lại đối xứng, tranh trung tâm.',
+ 'e4 e5 Nf3':'Tấn công tốt e5 và phát triển quân.',
+ 'e4 e5 Nf3 Nc6':'Bảo vệ e5 bằng cách phát triển Mã.',
+ 'e4 e5 Nf3 Nc6 Bb5':'Ruy Lopez (Tây Ban Nha) – gây áp lực gián tiếp lên tốt e5 qua Mã c6.',
+ 'e4 e5 Nf3 Nc6 Bb5 a6':'Biến Morphy: hỏi Tượng ngay.',
+ 'e4 e5 Nf3 Nc6 Bb5 Nf6':'Phòng thủ Berlin – "bức tường" nổi tiếng của Kramnik.',
+ 'e4 e5 Nf3 Nc6 Bc4':'Khai cuộc Ý – Tượng nhắm ô f7 yếu.',
+ 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5':'Tấn công ô f7! Đen phải đáp ...d5.',
+ 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4':'Gambit Evans: thí tốt b để chiếm trung tâm với tempo.',
+ 'e4 e5 Nf3 Nc6 d4':'Khai cuộc Scotch – mở trung tâm ngay.',
+ 'e4 e5 Nf3 Nf6':'Phòng thủ Petrov – phản công đối xứng.',
+ 'e4 e5 Nf3 d6':'Phòng thủ Philidor – giữ e5 bằng tốt.',
+ 'e4 e5 f4':'Gambit Vua – thí tốt f để mở cột f và chiếm trung tâm.',
+ 'e4 e5 Nc3':'Khai cuộc Vienna.',
+ 'e4 e6':'Phòng thủ Pháp – vững chắc, chuẩn bị ...d5.',
+ 'e4 e6 d4 d5 Nc3 Bb4':'Winawer: ghim Mã c3, gây áp lực lên e4.',
+ 'e4 e6 d4 d5 e5':'Biến Tiến: Trắng chiếm không gian; Đen tấn công gốc chuỗi tốt bằng ...c5.',
+ 'e4 e6 d4 d5 Nd2':'Tarrasch: tránh ghim ...Bb4.',
+ 'e4 c6':'Caro-Kann – chuẩn bị ...d5 mà không khóa Tượng c8.',
+ 'e4 c6 d4 d5 e5':'Biến Tiến: Đen đưa Tượng ra f5 trước khi đi ...e6.',
+ 'e4 c6 d4 d5 exd5 cxd5 c4':'Tấn công Panov – dẫn tới thế tốt d cô lập.',
+ 'e4 d5':'Scandinavian – thách thức trung tâm ngay lập tức.',
+ 'e4 Nf6':'Phòng thủ Alekhine – mời Trắng đẩy tốt đi quá xa.',
+ 'e4 d6':'Pirc – để Trắng chiếm trung tâm rồi phản công.',
+ 'd4 d5':'Đối xứng – tranh trung tâm.',
+ 'd4 d5 c4':'Gambit Hậu – thí tốt c để kéo tốt d5 khỏi trung tâm.',
+ 'd4 d5 c4 e6':'QGD – giữ vững d5.',
+ 'd4 d5 c4 dxc4':'QGA – nhận gambit; Đen sẽ không cố giữ tốt mà phát triển nhanh.',
+ 'd4 d5 c4 c6':'Phòng thủ Slav – bảo vệ d5 mà vẫn để Tượng c8 tự do.',
+ 'd4 d5 Bf4':'Hệ thống London – dựng thế vững, dễ học.',
+ 'd4 Nf6':'Hệ thống Ấn Độ – kiểm soát e4 bằng quân.',
+ 'd4 Nf6 c4 g6':'Với ...g6: King\'s Indian hoặc Grünfeld.',
+ 'd4 Nf6 c4 g6 Nc3 Bg7 e4':'King\'s Indian – Đen nhường trung tâm, phản công bằng ...e5 hoặc ...c5.',
+ 'd4 Nf6 c4 g6 Nc3 d5':'Grünfeld – tấn công trung tâm Trắng bằng quân.',
+ 'd4 Nf6 c4 e6 Nc3 Bb4':'Nimzo-Ấn – ghim Mã c3, dọa làm hỏng cấu trúc tốt Trắng.',
+ 'd4 Nf6 c4 e6 Nf3 b6':'Queen\'s Indian – Tượng sẽ ra b7 hoặc a6.',
+ 'd4 Nf6 c4 e6 g3':'Catalan – Tượng g2 chĩa vào cánh Hậu.',
+ 'd4 Nf6 c4 c5 d5':'Benoni – mất cân bằng tốt, rất năng động.',
+ 'd4 f5':'Phòng thủ Hà Lan – tranh ô e4 từ cánh.',
+};
+/*@@ENDDATA*/
+const COMMENTS={};for(const k in COMMENTS_RAW)COMMENTS[k.split(' ').map(norm).join(' ')]=COMMENTS_RAW[k];
+
+// Build lines
+const ALL=[],BUILD_ERR=[];
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+function buildLine(str){
+  let pos=startPos();const positions=[pos],moves=[],sans=[];
+  for(const tk of str.trim().split(/\s+/)){
+    const m=findMove(pos,tk);
+    if(!m)throw new Error('Nước không hợp lệ "'+tk+'" sau: '+sans.join(' '));
+    moves.push(m);sans.push(norm(m.san));pos=make(pos,m);positions.push(pos);
+  }
+  return {positions,moves,sans};
+}
+LIB.forEach(sec=>sec.groups.forEach(g=>{
+  g.sec=sec;g.lines=g.lines.filter(l=>{
+    try{Object.assign(l,buildLine(l.m));}catch(e){BUILD_ERR.push(g.n+' / '+l.n+': '+e.message);return false;}
+    l.group=g;l.side=l.side||g.side;l.sic=!!sec.sic;l.id=slug(g.n+'_'+l.n);ALL.push(l);return true;
+  });
+}));
+/*@@ENDCORE*/
+
+// ---------- biểu tượng ----------
+const ic=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC={
+  target:ic('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/>'),
+  bulb:ic('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>'),
+  book:ic('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),
+  dice:ic('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="15" cy="9" r=".8" fill="currentColor"/><circle cx="9" cy="15" r=".8" fill="currentColor"/>'),
+  redo:ic('<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/>'),
+  next:ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  first:ic('<path d="M6 5v14M18 6l-8 6 8 6z"/>'),
+  prev:ic('<path d="M16 6l-8 6 8 6z"/>'),
+  fwd:ic('<path d="M8 6l8 6-8 6z"/>'),
+  last:ic('<path d="M18 5v14M6 6l8 6-8 6z"/>'),
+  play:ic('<path d="M7 5l12 7-12 7z"/>'),
+  pause:ic('<path d="M8 5v14M16 5v14"/>'),
+  vol:ic('<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>'),
+  mute:ic('<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9l4 6M21 9l-4 6"/>'),
+  arrow:ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>')
+};
+
+// ---------- hình minh họa: thế cờ đặc trưng của từng khai cuộc ----------
+function keyPlyOf(l){
+  const m=l.n.match(/(\d+)\.(\.\.)?\s*([A-Za-z][^\s–\-,()]*)/);
+  if(m){const p=(+m[1]-1)*2+(m[2]?1:0);if(l.sans[p]&&l.sans[p]===norm(m[3]))return p+1;}
+  return 0;
+}
+function groupKey(g){
+  const ls=g.lines;if(!ls.length)return 0;
+  const a=ls[0].sans;let k=0;
+  while(k<a.length&&ls.every(l=>l.sans[k]===a[k]))k++;
+  if(ls.length===1)k=keyPlyOf(ls[0])||Math.min(a.length,10);
+  if(k<2)k=Math.min(a.length,2);
+  return Math.min(k,a.length);
+}
+function lineKey(l){
+  const k=keyPlyOf(l);if(k)return k;
+  const g=groupKey(l.group);
+  return l.group.lines.length>1?Math.min(l.sans.length,g+1):g;
+}
+function seqText(moves,k){
+  let t='';for(let i=0;i<k;i++)t+=(i%2===0?(i?' ':'')+(i/2+1)+'.':' ')+moves[i].san;
+  return t;
+}
+function diagram(pos,mv,flip,label){
+  const W={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+  let s=`<svg viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label||'Thế cờ'}">`;
+  for(let sq=0;sq<64;sq++){
+    const r=sq>>3,c=sq&7,x=flip?7-c:c,y=flip?7-r:r;
+    s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${(r+c)%2?'#739552':'#ebecd0'}"/>`;
+    if(mv&&(mv.from===sq||mv.to===sq))s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#ffff33" fill-opacity=".45"/>`;
+  }
+  for(let sq=0;sq<64;sq++){
+    const p=pos.b[sq];if(!p)continue;
+    const r=sq>>3,c=sq&7,x=flip?7-c:c,y=flip?7-r:r,wt=isW(p);
+    s+=`<text x="${x+.5}" y="${y+.8}" font-size=".86" text-anchor="middle" font-family='"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif' fill="${wt?'#fff':'#262421'}" stroke="${wt?'#2b2b2b':'#262421'}" stroke-width="${wt?'.05':'.01'}" paint-order="stroke">${W[p.toLowerCase()]}</text>`;
+  }
+  if(mv){
+    const f={x:flip?7-(mv.from&7):(mv.from&7),y:flip?7-(mv.from>>3):(mv.from>>3)},t={x:flip?7-(mv.to&7):(mv.to&7),y:flip?7-(mv.to>>3):(mv.to>>3)};
+    const x1=f.x+.5,y1=f.y+.5,x2=t.x+.5,y2=t.y+.5,len=Math.hypot(x2-x1,y2-y1),k=(len-.35)/len;
+    s+=`<defs><marker id="dm" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="#f2a33a"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*k}" y2="${y1+(y2-y1)*k}" stroke="#f2a33a" stroke-width=".18" stroke-linecap="round" opacity=".9" marker-end="url(#dm)"/>`;
+  }
+  return s+'</svg>';
+}
+function renderCard(){
+  const l=S.line,el=$('card');
+  if(S.mode==='practice'&&!S.done){el.style.display='none';return;}
+  el.style.display='';
+  const k=lineKey(l),flip=effSide(l)==='b',seq=seqText(l.moves,k);
+  el.dataset.k=k;
+  el.innerHTML=`<span class="fig">${diagram(l.positions[k],l.moves[k-1],flip,'Thế cờ đặc trưng sau '+seq)}</span>
+    <span><h4>THẾ CỜ ĐẶC TRƯNG</h4><span class="kl">${seq}</span><p>${l.group.desc||l.group.sec.sec}</p><span class="go">Xem trên bàn cờ ${IC.arrow}</span></span>`;
+}
+
+if(BUILD_ERR.length)console.error(BUILD_ERR);
+
+// ================= APP =================
+const NAMES={p:'Tốt',n:'Mã',b:'Tượng',r:'Xe',q:'Hậu',k:'Vua'};
+const GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
+const $=id=>document.getElementById(id);
+const boardEl=$('board');
+const sideName=s=>s==='w'?'Trắng':'Đen';
+let P={};try{P=JSON.parse(localStorage.getItem('okc_progress_v1')||'{}')||{};}catch(e){P={};}
+const saveP=()=>{try{localStorage.setItem('okc_progress_v1',JSON.stringify(P));}catch(e){}};
+let RD={};try{RD=JSON.parse(localStorage.getItem('okc_read_v1')||'{}')||{};}catch(e){RD={};}
+const saveRD=()=>{try{localStorage.setItem('okc_read_v1',JSON.stringify(RD));}catch(e){}};
+const isRead=l=>!!RD[l.id]||mastery(l)>0;
+function setRead(l,on){if(on)RD[l.id]=Date.now();else delete RD[l.id];saveRD();}
+let sideOverride=null,soundOn=true;
+try{const st=JSON.parse(localStorage.getItem('okc_prefs')||'{}');sideOverride=st.side||null;if(st.sound===false)soundOn=false;}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem('okc_prefs',JSON.stringify({side:sideOverride,sound:soundOn}));}catch(e){}};
+
+const S={mode:'study',line:null,side:'b',flip:false,idx:0,pLines:[],pTitle:'',moves:[],positions:[],hist:[],
+  busy:false,done:false,mistakes:0,wrong:0,hint:0,usedHint:false,token:0,sel:null,targets:[],arrows:[],hintSq:null,
+  flash:null,anim:null,auto:null,status:{type:'info',html:''},lastOpp:null};
+const effSide=l=>sideOverride||l.side;
+const mastery=l=>{const r=P[l.id];return !r?0:(r.streak>=3?2:1);};
+
+function curPos(){return S.mode==='study'?S.line.positions[S.idx]:S.positions[S.positions.length-1];}
+function lastMove(){if(S.mode==='study')return S.idx>0?S.line.moves[S.idx-1]:null;return S.moves[S.moves.length-1]||null;}
+function bottomWhite(){return (S.side==='w')!==S.flip;}
+function vis(sq){const r=sq>>3,c=sq&7;return bottomWhite()?{x:c,y:r}:{x:7-c,y:7-r};}
+function fmtPly(i,san){return i%2===0?`${i/2+1}. ${san}`:`${(i+1)/2}... ${san}`;}
+function descMove(m){
+  if(m.castle)return m.castle==='K'?'Nhập thành cánh Vua':'Nhập thành cánh Hậu';
+  const t=m.piece.toLowerCase();
+  let s=`${NAMES[t]} ${sqName(m.from)}→${sqName(m.to)}`;
+  if(m.capture)s+=`, ăn ${NAMES[m.cap.toLowerCase()]}`+(m.ep?' (bắt tốt qua đường)':'');
+  if(m.promo)s+=`, phong ${NAMES[m.promo]}`;
+  if(m.san.endsWith('#'))s+=', CHIẾU HẾT';else if(m.san.endsWith('+'))s+=', chiếu';
+  return s;
+}
+
+// ---------- sound ----------
+let actx;
+function snd(type){
+  if(!soundOn)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
+    const f={move:440,cap:260,bad:140,ok:620,done:880}[type]||440;
+    o.type=type==='bad'?'sawtooth':'triangle';o.frequency.setValueAtTime(f,t);
+    if(type==='done')o.frequency.linearRampToValueAtTime(1320,t+.3);
+    g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+(type==='done'?.45:.13));
+    o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.5);
+  }catch(e){}
+}
+const moveSnd=m=>snd(m.capture?'cap':'move');
+
+// ---------- rendering ----------
+function renderAll(){renderBoard();renderBars();renderPanel();renderCard();updateLib();}
+function renderBoard(){
+  const pos=curPos(),lm=lastMove(),bw=bottomWhite();
+  const chk=inCheck(pos,pos.turn)?pos.b.indexOf(pos.turn==='w'?'K':'k'):-1;
+  let h='';
+  for(let vr=0;vr<8;vr++)for(let vc=0;vc<8;vc++){
+    const sq=bw?vr*8+vc:(7-vr)*8+(7-vc),r=sq>>3,c=sq&7;
+    let x='';
+    if(lm&&(lm.from===sq||lm.to===sq))x+='<div class="ov lm"></div>';
+    if(S.sel===sq)x+='<div class="ov sel"></div>';
+    if(S.hintSq===sq)x+='<div class="ov hint"></div>';
+    if(chk===sq)x+='<div class="ov chk"></div>';
+    if(S.flash&&S.flash.sq===sq)x+=`<div class="ov fl ${S.flash.type}"></div>`;
+    if(vc===0)x+=`<span class="cr rk">${8-r}</span>`;
+    if(vr===7)x+=`<span class="cr fl2">${FILES[c]}</span>`;
+    const p=pos.b[sq];
+    if(p)x+=`<span class="pc ${isW(p)?'w':'b'}">${GLYPH[p.toLowerCase()]}</span>`;
+    if(S.targets.includes(sq))x+=p?'<div class="ring"></div>':'<div class="dot"></div>';
+    h+=`<div class="sq ${(r+c)%2===0?'l':'d'}" data-sq="${sq}">${x}</div>`;
+  }
+  if(S.arrows.length){
+    const col={g:'#81b64c',r:'#e5484d',b:'#4ea3ff'};
+    h+='<svg class="arrows" viewBox="0 0 8 8"><defs>'+Object.entries(col).map(([k,v])=>`<marker id="ah${k}" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="${v}"/></marker>`).join('')+'</defs>';
+    for(const a of S.arrows){
+      const f=vis(a.from),t=vis(a.to),x1=f.x+.5,y1=f.y+.5,x2=t.x+.5,y2=t.y+.5,len=Math.hypot(x2-x1,y2-y1),k=(len-.4)/len;
+      h+=`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*k}" y2="${y1+(y2-y1)*k}" stroke="${col[a.c]}" stroke-width=".2" stroke-linecap="round" opacity=".85" marker-end="url(#ah${a.c})"/>`;
+    }
+    h+='</svg>';
+  }
+  boardEl.innerHTML=h;
+  S.flash=null;
+  if(S.anim){
+    const {from,to}=S.anim;S.anim=null;
+    const el=boardEl.querySelector(`[data-sq="${to}"] .pc`);
+    if(el){
+      const f=vis(from),t=vis(to);
+      el.style.transition='none';el.style.zIndex=20;
+      el.style.transform=`translate(${(f.x-t.x)*100}%,${(f.y-t.y)*100}%)`;
+      void el.offsetWidth;
+      el.style.transition='transform .22s ease';el.style.transform='';
+    }
+  }
+}
+function renderBars(){
+  const pos=curPos(),init={p:8,n:2,b:2,r:2,q:1},val={p:1,n:3,b:3,r:5,q:9};
+  const cnt={w:{},b:{}};for(const p of pos.b)if(p){const c=colorOf(p),t=p.toLowerCase();cnt[c][t]=(cnt[c][t]||0)+1;}
+  const mat=c=>Object.keys(val).reduce((s,t)=>s+(cnt[c][t]||0)*val[t],0);
+  const bar=(color,isUser)=>{
+    const opp=color==='w'?'b':'w';let cap='';
+    for(const t of ['q','r','b','n','p']){const miss=init[t]-(cnt[opp][t]||0);for(let i=0;i<miss;i++)cap+=GLYPH[t];}
+    const diff=mat(color)-mat(opp);
+    const who=isUser?'Bạn':'Đối thủ';
+    return `<div class="ava ${color}">${color==='w'?'♔':'♚'}</div>
+      <div class="pname">${who}<small>Quân ${sideName(color)}</small></div>
+      <div class="pcap">${cap}${diff>0?`<em>+${diff}</em>`:''}</div>
+      <div class="turn ${pos.turn===color?'on':''}">${pos.turn===color?'● Đến lượt':'Chờ'}</div>`;
+  };
+  const bottom=bottomWhite()?'w':'b',top=bottom==='w'?'b':'w';
+  $('barBot').innerHTML=bar(bottom,bottom===S.side);
+  $('barTop').innerHTML=bar(top,top===S.side);
+}
+function setStatus(type,html){S.status={type,html};}
+function renderPanel(){
+  const l=S.line;
+  $('crumb').textContent=S.mode==='practice'&&S.pLines.length>1?`${l.group.sec.sec} › Luyện cả nhóm`:`${l.group.sec.sec} › ${l.group.n}`;
+  $('title').textContent=S.mode==='practice'?S.pTitle:l.n;
+  $('mTitle').innerHTML='';{const sm=document.createElement('small');sm.textContent=$('crumb').textContent;$('mTitle').append(sm,$('title').textContent);}
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
+  document.querySelectorAll('[data-side]').forEach(b=>b.classList.toggle('on',(b.dataset.side==='auto'&&!sideOverride)||b.dataset.side===sideOverride));
+  $('soundBtn').innerHTML=soundOn?IC.vol:IC.mute;
+  const st=$('status');st.className='status '+S.status.type;st.innerHTML=S.status.html;
+  // comment
+  const hist=S.mode==='study'?l.sans.slice(0,S.idx):S.hist;
+  let cm='';
+  for(let k=hist.length;k>=1;k--){const key=hist.slice(0,k).join(' ');if(COMMENTS[key]){cm=`<span class="ck">Sau ${fmtPly(k-1,(S.mode==='study'?l.moves:S.moves)[k-1].san)}:</span> ${COMMENTS[key]}`;break;}}
+  if(!cm&&hist.length===0)cm=`<span class="ck">${l.group.n}:</span> ${l.group.desc||'Chọn ▶ để bắt đầu xem từng nước.'}`;
+  $('comment').innerHTML=cm;
+  // controls
+  const c=$('controls');
+  if(S.mode==='study'){
+    c.innerHTML=`<button class="btn" data-a="first" title="Về đầu (Home)" aria-label="Về đầu">${IC.first}</button><button class="btn" data-a="prev" title="Lùi (←)" aria-label="Lùi">${IC.prev}</button>
+      <button class="btn" data-a="next" title="Tiến (→)" aria-label="Tiến">${IC.fwd}</button><button class="btn" data-a="last" title="Đến cuối (End)" aria-label="Đến cuối">${IC.last}</button>
+      <button class="btn" data-a="auto" title="Tự động chạy" aria-label="Tự động chạy">${S.auto?IC.pause:IC.play}</button>
+      <button class="btn pri" data-a="practice" style="flex-basis:100%">${IC.target} Luyện biến này (tự đi quân)</button>`;
+  }else if(!S.done){
+    c.innerHTML=`<button class="btn" data-a="hint">${IC.bulb} Gợi ý</button><button class="btn" data-a="restart">${IC.redo} Làm lại</button><button class="btn" data-a="study">${IC.book} Xem đáp án</button>`;
+  }else{
+    c.innerHTML=`<button class="btn pri" data-a="restart">${IC.redo} Luyện lại</button><button class="btn" data-a="nextline">${IC.next} Biến tiếp</button><button class="btn" data-a="review">${IC.dice} Ôn ngẫu nhiên</button>`;
+  }
+  $('hideLbl').style.display=S.mode==='study'?'':'none';
+  renderMoves();
+  $('plan').innerHTML=(S.mode==='study'||S.done)&&l.plan?`<h4>Ý tưởng và kế hoạch</h4>${l.plan}`:'';
+}
+function renderMoves(){
+  const study=S.mode==='study',moves=study?S.line.moves:S.moves,shown=study?S.idx:moves.length;
+  const hide=study&&$('hideFuture').checked;
+  const role=c=>c===S.side?'Bạn':'Đối thủ';
+  let h=`<div class="mhead"><span></span><span>Trắng (${role('w')})</span><span>Đen (${role('b')})</span></div>`;
+  const cell=i=>{
+    if(i>=moves.length){
+      const waiting=!study&&!S.done&&i===moves.length&&!S.busy;
+      return waiting?`<div class="mc wait ${(i%2?'b':'w')===S.side?'you':'opp'}">… lượt ${role(i%2?'b':'w').toLowerCase()}</div>`:'<div class="mc empty"></div>';
+    }
+    const m=moves[i],col=i%2?'b':'w',you=col===S.side;
+    const cls=['mc',you?'you':'opp'];
+    if(i===shown-1)cls.push('cur');
+    if(study&&i>=shown){cls.push('fut');if(hide)cls.push('hid');}
+    return `<div class="${cls.join(' ')}" data-i="${i}"><span class="rl">${you?'Bạn':'Đối thủ'}</span><span class="san">${m.san}</span><span class="ds">${descMove(m)}</span></div>`;
+  };
+  const total=Math.max(moves.length+(!study&&!S.done?1:0),1);
+  for(let i=0;i<total;i+=2)h+=`<div class="mrow"><div class="mnum">${i/2+1}.</div>${cell(i)}${cell(i+1)}</div>`;
+  const el=$('moves');el.innerHTML=h;
+  const cur=el.querySelector('.mc.cur')||el.querySelector('.mc.wait');
+  if(cur){const top=cur.offsetTop-el.offsetTop;if(top<el.scrollTop||top>el.scrollTop+el.clientHeight-50)el.scrollTop=top-el.clientHeight/2;}
+}
+
+// ---------- library ----------
+function buildLib(){
+  let h='';
+  LIB.forEach((sec,si)=>{
+    h+=`<div class="sec ${sec.star?'star':''}"><div class="sec-h">${sec.sec}</div>`;
+    sec.groups.forEach((g,gi)=>{
+      const k=groupKey(g),l0=g.lines[0];
+      const th=l0?diagram(l0.positions[k],l0.moves[k-1],g.side==='b','Thế cờ '+g.n):'';
+      h+=`<details class="grp" ${sec.star&&gi===0?'open':''} data-g="${si}-${gi}"><summary><span class="thumb">${th}</span><span><span class="gname">${g.n}</span>${g.desc?`<span class="gdesc">${g.desc}</span>`:''}<span class="gbar"><span class="meter"><i></i></span><span class="gprog"></span></span></span><button class="gp" data-gp="${si}-${gi}" title="Luyện cả nhóm – đối thủ chọn biến ngẫu nhiên" aria-label="Luyện cả nhóm">${IC.target}</button></summary><div class="lns">`;
+      g.lines.forEach(l=>{h+=`<div class="ln" data-id="${l.id}"><span class="badge"></span><span class="nm">${l.n}</span><button class="pr" data-pr="${l.id}" title="Luyện ngay" aria-label="Luyện ngay">${IC.target}</button></div>`;});
+      h+='</div></details>';
+    });
+    h+='</div>';
+  });
+  $('libList').innerHTML=h;
+}
+function updateLib(){
+  document.querySelectorAll('.ln').forEach(el=>{
+    const l=ALL.find(x=>x.id===el.dataset.id);
+    el.querySelector('.badge').className='badge m'+mastery(l)+(isRead(l)?' rd':'');
+    el.classList.toggle('read',isRead(l));
+    el.classList.toggle('active',S.line===l);
+  });
+  LIB.forEach((sec,si)=>sec.groups.forEach((g,gi)=>{
+    const el=document.querySelector(`details[data-g="${si}-${gi}"] .gprog`);
+    if(el){const t=g.lines.length,r=g.lines.filter(isRead).length,n=g.lines.filter(l=>mastery(l)===2).length,pc=t?Math.round(r/t*100):0;el.innerHTML=`<b>${pc}%</b> đã đọc${n?` · ${n} thuộc`:''}`;const bar=el.parentNode.querySelector('.meter i');if(bar)bar.style.width=pc+'%';el.closest('details').classList.toggle('full',t>0&&r===t);}
+  }));
+  const m=ALL.filter(l=>mastery(l)===2).length,sic=ALL.filter(l=>l.sic),ms=sic.filter(l=>mastery(l)===2).length;
+  const rr=ALL.filter(isRead).length,rp=ALL.length?Math.round(rr/ALL.length*100):0;
+  $('stats').innerHTML=`<span class="pill">Đã đọc <b>${rp}%</b><span class="meter"><i style="width:${rp}%"></i></span></span><span class="pill">Đã thuộc <b>${m}/${ALL.length}</b><span class="meter"><i style="width:${ALL.length?m/ALL.length*100:0}%"></i></span></span>`;
+  const rb=$('readBtn');if(rb&&S.line){const on=isRead(S.line);rb.classList.toggle('on',on);rb.innerHTML=on?IC.check+' Đã đọc':IC.check+' Đánh dấu đã đọc';rb.setAttribute('aria-pressed',on);}
+}
+
+// ---------- modes ----------
+function resetUI(){S.sel=null;S.targets=[];S.arrows=[];S.hintSq=null;S.flash=null;S.anim=null;}
+function stopAuto(){if(S.auto){clearInterval(S.auto);S.auto=null;}}
+function openLine(l,idx){
+  stopAuto();S.token++;S.mode='study';S.line=l;S.side=effSide(l);S.idx=idx||0;S.done=false;resetUI();
+  setStatus('info',`<b>Chế độ Học</b> – bạn cầm quân <b>${sideName(S.side)}</b>. Bấm ▶ (hoặc phím →) để xem từng nước, hoặc tự đi quân trên bàn cờ để đoán nước tiếp theo.`);
+  renderAll();
+}
+function studyGo(i,anim){
+  const n=Math.max(0,Math.min(S.line.moves.length,i));
+  if(n===S.idx)return;
+  resetUI();
+  if(n===S.idx+1){const m=S.line.moves[S.idx];if(anim!==false)S.anim={from:m.from,to:m.to};moveSnd(m);}
+  S.idx=n;
+  if(n>0){const m=S.line.moves[n-1],col=(n-1)%2?'b':'w';
+    setStatus(col===S.side?'your':'opp',`Bước ${n}/${S.line.moves.length}: <b>${col===S.side?'Bạn':'Đối thủ'}</b> (${sideName(col)}) đi <b>${fmtPly(n-1,m.san)}</b> – ${descMove(m)}.`+(n===S.line.moves.length?'<br>Hết biến. Hãy bấm <b>Luyện biến này</b> để kiểm tra trí nhớ!':''));}
+  else setStatus('info','Vị trí ban đầu. Bấm ▶ để xem nước đầu tiên.');
+  if(n>=S.line.moves.length){stopAuto();if(!RD[S.line.id])setRead(S.line,true);}
+  renderAll();
+}
+function toggleAuto(){
+  if(S.auto){stopAuto();renderPanel();return;}
+  if(S.idx>=S.line.moves.length)S.idx=0;
+  S.auto=setInterval(()=>studyGo(S.idx+1),1300);studyGo(S.idx+1);
+}
+function startPractice(lines,title){
+  stopAuto();S.token++;S.mode='practice';S.pLines=lines;S.pTitle=title||lines[0].n;S.line=lines[0];
+  S.positions=[startPos()];S.moves=[];S.hist=[];S.mistakes=0;S.usedHint=false;S.done=false;S.busy=false;S.lastOpp=null;
+  S.side=effSide(lines[0]);resetUI();
+  step();
+}
+function pCands(){const h=S.hist.length;return S.pLines.filter(l=>l.sans.length>h&&S.hist.every((s,i)=>l.sans[i]===s));}
+function pushPractice(m,anim){
+  const pos=curPos();S.moves.push(m);S.hist.push(norm(m.san));S.positions.push(make(pos,m));
+  if(anim)S.anim={from:m.from,to:m.to};moveSnd(m);
+}
+function step(){
+  const c=pCands();
+  if(!c.length){finish();return;}
+  const pos=curPos();
+  if(pos.turn===S.side){
+    S.wrong=0;S.hint=0;S.hintSq=null;
+    const pre=S.lastOpp?`Đối thủ (${sideName(S.lastOpp.col)}) vừa đi <b>${S.lastOpp.txt}</b> – ${S.lastOpp.ds}.<br>`:(S.moves.length?'':'Bạn đi trước. ');
+    if(!S.status||S.status.type!=='ok'||S.lastOpp)setStatus('your',`${pre}<b>Đến lượt bạn</b> (${sideName(S.side)}): hãy đi nước tiếp theo của khai cuộc.`);
+    renderAll();
+  }else{
+    S.busy=true;
+    setStatus('opp',`${S.status.type==='ok'?S.status.html+'<br>':''}Đối thủ đang đi...`);
+    renderAll();
+    const tk=S.token;
+    setTimeout(()=>{
+      if(tk!==S.token)return;
+      const l=c[Math.floor(Math.random()*c.length)],h=S.hist.length,m=findMove(curPos(),l.sans[h]);
+      S.lastOpp={col:curPos().turn,txt:fmtPly(h,m.san),ds:descMove(m)};
+      resetUI();pushPractice(m,true);S.busy=false;step();
+    },650);
+  }
+}
+function expectedMove(){
+  const c=pCands();if(!c.length)return null;
+  c.sort((a,b)=>mastery(a)-mastery(b));
+  return findMove(curPos(),c[0].sans[S.hist.length]);
+}
+function practiceUserMove(m,dragged){
+  const h=S.hist.length,c=pCands(),s=norm(m.san);
+  if(c.some(l=>l.sans[h]===s)){
+    resetUI();pushPractice(m,!dragged);S.flash={sq:m.to,type:'ok'};S.lastOpp=null;
+    setStatus('ok',`✔ Chính xác! Bạn đi <b>${fmtPly(h,m.san)}</b> – ${descMove(m)}.`);
+    step();
+  }else{
+    S.mistakes++;S.wrong++;S.sel=null;S.targets=[];S.flash={sq:m.to,type:'bad'};snd('bad');
+    if(S.wrong>=3){
+      const em=expectedMove();S.arrows=[{from:em.from,to:em.to,c:'r'}];S.usedHint=true;
+      setStatus('bad',`✗ Sai ${S.wrong} lần. Nước đúng là <b>${fmtPly(h,em.san)}</b> – ${descMove(em)}. Hãy đi theo mũi tên.`);
+    }else setStatus('bad',`✗ <b>${m.san}</b> không phải nước trong khai cuộc này. Thử lại! (${S.wrong}/3) – bấm Gợi ý nếu cần.`);
+    renderAll();
+  }
+}
+function hint(){
+  if(S.mode!=='practice'||S.done||S.busy||curPos().turn!==S.side)return;
+  const em=expectedMove();if(!em)return;
+  S.usedHint=true;S.hint++;
+  if(S.hint===1){S.hintSq=em.from;setStatus('your',`Gợi ý: hãy di chuyển quân <b>${NAMES[em.piece.toLowerCase()]}</b> ở ô <b>${sqName(em.from)}</b>.`);}
+  else{S.hintSq=null;S.arrows=[{from:em.from,to:em.to,c:'b'}];setStatus('your',`Nước đúng: <b>${fmtPly(S.hist.length,em.san)}</b> – ${descMove(em)}.`);}
+  renderAll();
+}
+function finish(){
+  S.done=true;S.busy=false;
+  const fin=S.pLines.filter(l=>l.sans.length===S.hist.length&&S.hist.every((s,i)=>l.sans[i]===s));
+  const perfect=S.mistakes===0&&!S.usedHint;let streak=0;
+  fin.forEach(l=>{const r=P[l.id]||{runs:0,perfect:0,streak:0};r.runs++;if(perfect){r.perfect++;r.streak++;}else r.streak=0;r.last=Date.now();P[l.id]=r;streak=r.streak;});
+  saveP();fin.forEach(l=>{if(!RD[l.id])RD[l.id]=Date.now();});saveRD();
+  if(fin[0])S.line=fin[0];
+  snd('done');
+  const last=S.lastOpp?`Đối thủ đi nước cuối <b>${S.lastOpp.txt}</b>.<br>`:'';
+  setStatus('done',`${last}<b>Hoàn thành biến "${S.line.n}"!</b><br>`+
+    (perfect?'Hoàn hảo – không sai nước nào! ':`Số lần sai: <b>${S.mistakes}</b>${S.usedHint?' (có dùng gợi ý/đáp án)':''}. `)+
+    `<br>Chuỗi đúng liên tiếp: <b>${streak}/3</b> ${streak>=3?'<b>Đã thuộc!</b>':'(cần 3 lần hoàn hảo liên tiếp để tính là thuộc)'}`);
+  renderAll();
+}
+function review(sicOnly){
+  const pool=ALL.filter(l=>!sicOnly||l.sic);
+  const w=pool.map(l=>{const r=P[l.id];const st=r?r.streak:0;const days=r?(Date.now()-r.last)/864e5:5;return (st>=3?.25:1)/(1+st)+Math.min(days,7)*.04;});
+  let x=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<pool.length-1&&(x-=w[i])>0)i++;
+  startPractice([pool[i]]);
+}
+
+// ---------- board interaction ----------
+function canPick(p){
+  if(!p)return false;const pos=curPos();
+  if(S.mode==='practice')return !S.busy&&!S.done&&colorOf(p)===S.side&&pos.turn===S.side;
+  return colorOf(p)===pos.turn&&S.idx<S.line.moves.length;
+}
+function select(sq){S.sel=sq;S.targets=legal(curPos()).filter(m=>m.from===sq).map(m=>m.to);renderBoard();}
+function deselect(){S.sel=null;S.targets=[];renderBoard();}
+function tryMove(from,to,dragged){
+  const pos=curPos(),cands=legal(pos).filter(m=>m.from===from&&m.to===to);
+  if(!cands.length){deselect();return;}
+  let m=cands[0];
+  if(cands.length>1){m=cands.find(x=>x.promo==='q');}
+  S.sel=null;S.targets=[];
+  if(S.mode==='practice'){practiceUserMove(m,dragged);return;}
+  const exp=S.line.sans[S.idx];
+  if(norm(m.san)===exp){stopAuto();studyGo(S.idx+1,!dragged);S.flash={sq:m.to,type:'ok'};renderBoard();}
+  else{
+    snd('bad');S.flash={sq:m.to,type:'bad'};const em=S.line.moves[S.idx];S.arrows=[{from:em.from,to:em.to,c:'g'}];
+    setStatus('bad',`✗ ${m.san} không phải nước tiếp theo của biến. Nước đúng: <b>${fmtPly(S.idx,em.san)}</b> – ${descMove(em)} (xem mũi tên).`);
+    renderAll();
+  }
+}
+function sqFromPoint(x,y){
+  const r=boardEl.getBoundingClientRect();
+  const vc=Math.floor((x-r.left)/r.width*8),vr=Math.floor((y-r.top)/r.height*8);
+  if(vc<0||vc>7||vr<0||vr>7)return null;
+  return bottomWhite()?vr*8+vc:(7-vr)*8+(7-vc);
+}
+let drag=null;
+boardEl.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  const sq=sqFromPoint(e.clientX,e.clientY);if(sq==null)return;
+  e.preventDefault();
+  if(actx&&actx.state==='suspended')actx.resume();
+  if(S.sel!=null&&S.targets.includes(sq)){tryMove(S.sel,sq,false);return;}
+  const p=curPos().b[sq];
+  if(canPick(p)){
+    const wasSel=S.sel===sq;select(sq);
+    const el=boardEl.querySelector(`[data-sq="${sq}"] .pc`);
+    drag={sq,x:e.clientX,y:e.clientY,moved:false,wasSel,el,ghost:null};
+    boardEl.setPointerCapture(e.pointerId);
+  }else if(S.sel!=null)deselect();
+});
+boardEl.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
+  if(!drag.moved){
+    drag.moved=true;
+    const g=document.createElement('span');g.className='pc ghost '+(isW(curPos().b[drag.sq])?'w':'b');
+    const size=boardEl.clientWidth/8;g.style.width=g.style.height=size+'px';g.style.inset='auto';
+    g.textContent=drag.el.textContent;document.body.appendChild(g);drag.ghost=g;drag.el.classList.add('lift');
+  }
+  drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+});
+const endDrag=e=>{
+  if(!drag)return;const d=drag;drag=null;
+  if(d.ghost)d.ghost.remove();
+  if(!d.moved){if(d.wasSel)deselect();return;}
+  const to=sqFromPoint(e.clientX,e.clientY);
+  if(to!=null&&to!==d.sq&&S.targets.includes(to))tryMove(d.sq,to,true);
+  else renderBoard();
+};
+boardEl.addEventListener('pointerup',endDrag);
+boardEl.addEventListener('pointercancel',()=>{if(drag){if(drag.ghost)drag.ghost.remove();drag=null;renderBoard();}});
+
+// ---------- UI events ----------
+$('controls').addEventListener('click',e=>{
+  const a=e.target.closest('[data-a]');if(!a)return;
+  switch(a.dataset.a){
+    case 'first':stopAuto();studyGo(0);break;
+    case 'prev':stopAuto();studyGo(S.idx-1);break;
+    case 'next':stopAuto();studyGo(S.idx+1);break;
+    case 'last':stopAuto();studyGo(S.line.moves.length);break;
+    case 'auto':toggleAuto();break;
+    case 'practice':startPractice([S.line]);break;
+    case 'hint':hint();break;
+    case 'restart':startPractice(S.pLines,S.pTitle);break;
+    case 'study':openLine(S.line,S.hist.length);break;
+    case 'nextline':{const g=S.line.group.lines,i=g.indexOf(S.line);startPractice([g[(i+1)%g.length]]);break;}
+    case 'review':review(S.line.sic);break;
+  }
+});
+$('moves').addEventListener('click',e=>{
+  const c=e.target.closest('.mc[data-i]');if(!c||S.mode!=='study')return;
+  stopAuto();S.idx=+c.dataset.i;studyGo(+c.dataset.i+1,false);
+});
+$('hideFuture').addEventListener('change',renderMoves);
+$('readBtn').addEventListener('click',()=>{const l=S.line;if(mastery(l)>0&&isRead(l))return;setRead(l,!RD[l.id]);updateLib();});
+$('card').addEventListener('click',()=>{const k=+$('card').dataset.k||0;if(S.mode!=='study')openLine(S.line,k);else{stopAuto();S.idx=Math.max(0,k-1);studyGo(k,false);}if(innerWidth<=860)$('board').scrollIntoView({behavior:'smooth',block:'center'});});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.mode===S.mode)return;
+  if(b.dataset.mode==='practice')startPractice([S.line]);else openLine(S.line);
+}));
+document.querySelectorAll('[data-side]').forEach(b=>b.addEventListener('click',()=>{
+  sideOverride=b.dataset.side==='auto'?null:b.dataset.side;savePrefs();
+  if(S.mode==='practice')startPractice(S.pLines,S.pTitle);else{S.side=effSide(S.line);resetUI();renderAll();}
+}));
+$('flipBtn').addEventListener('click',()=>{S.flip=!S.flip;renderBoard();renderBars();});
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;savePrefs();renderPanel();});
+$('libList').addEventListener('click',e=>{
+  const gp=e.target.closest('[data-gp]');
+  if(gp){e.preventDefault();e.stopPropagation();const [si,gi]=gp.dataset.gp.split('-').map(Number);const g=LIB[si].groups[gi];startPractice(g.lines,'Luyện cả nhóm: '+g.n);closeDrawer();return;}
+  const pr=e.target.closest('[data-pr]');
+  if(pr){e.stopPropagation();startPractice([ALL.find(l=>l.id===pr.dataset.pr)]);closeDrawer();return;}
+  const ln=e.target.closest('.ln');if(ln){openLine(ALL.find(l=>l.id===ln.dataset.id));closeDrawer();}
+});
+$('search').addEventListener('input',e=>{
+  const q=slug(e.target.value.trim());
+  document.querySelectorAll('#libList details').forEach(d=>{
+    let any=false;const gm=slug(d.querySelector('.gname').textContent).includes(q);
+    d.querySelectorAll('.ln').forEach(el=>{const ok=!q||gm||slug(el.textContent).includes(q);el.style.display=ok?'':'none';any=any||ok;});
+    d.style.display=any?'':'none';if(q&&any)d.open=true;
+  });
+});
+const closeDrawer=()=>{if(document.body.classList.contains('drawer')){document.body.classList.remove('drawer');window.scrollTo({top:0,behavior:'smooth'});}};
+$('menuBtn').addEventListener('click',()=>document.body.classList.add('drawer'));
+$('closeBtn').addEventListener('click',()=>document.body.classList.remove('drawer'));
+$('backdrop').addEventListener('click',()=>document.body.classList.remove('drawer'));
+$('revSic').addEventListener('click',()=>{review(true);closeDrawer();});
+$('revAll').addEventListener('click',()=>{review(false);closeDrawer();});
+// mở khóa âm thanh trên iOS/Android ở lần chạm đầu
+document.addEventListener('pointerdown',()=>{try{if(!soundOn)return;actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(S.mode==='study'){
+    if(k==='ArrowRight'){stopAuto();studyGo(S.idx+1);e.preventDefault();}
+    else if(k==='ArrowLeft'){stopAuto();studyGo(S.idx-1);e.preventDefault();}
+    else if(k==='Home'){stopAuto();studyGo(0);}
+    else if(k==='End'){stopAuto();studyGo(S.line.moves.length);}
+  }
+  if(k==='f'||k==='F'){S.flip=!S.flip;renderBoard();renderBars();}
+  if(k==='h'||k==='H')hint();
+  if((k==='r'||k==='R')&&S.mode==='practice')startPractice(S.pLines,S.pTitle);
+});
+
+buildLib();
+openLine(ALL[0]);
+
+// cài lên màn hình chính: lưu tệp để mở được khi không có mạng
+{const f=(()=>{try{return window.top!==window}catch(_){return true}})();if(!f&&'serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});}
+</script>
+</body>
+</html>

@@ -447,6 +447,21 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
   .page,.tl{padding-block:16px 28px}
   footer{padding-bottom:8px}
 }
+
+/* đã đọc */
+.rdchip{display:inline-flex;align-items:center;gap:6px;margin:4px 0 8px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.rdchip.on{background:var(--patina);border-color:var(--patina);color:#fff}
+.rdbar{margin:28px 0 6px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:grid;gap:14px}
+.rdbtn{justify-self:start;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--patina);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.rdbtn.on{background:var(--patina);color:#fff}
+.rdst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.rdst>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:14px}
+.rdst b{font-size:20px;font-variant-numeric:tabular-nums}
+.rdst i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.rdst u{display:block;height:100%;background:var(--patina);border-radius:4px}
+.rdst small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.item.read .tt::after{content:" ✓";color:var(--patina)}
+.item.read .tt{color:color-mix(in srgb,var(--ink) 75%,transparent)}
 </style>
 </head>
 <body>
@@ -623,7 +638,7 @@ $("#fe").innerHTML = `<option value="">Tất cả</option>` + Object.entries(EV)
 function drawRibbon() {
   $("#ribbon").innerHTML = `<button class="era" data-p="" aria-pressed="${!st.p && !st.tag}"><i style="--c:var(--bronze)"></i>Mọi thời kỳ</button>` +
     (st.realm === "tg" ? Object.entries(TAGS).map(([k, t]) => `<button class="era tagb" data-tag="${k}" aria-pressed="${st.tag === k}"><i style="--c:${t.c}"></i>${t.ten} <small>${E.filter(e => (e.tag || []).includes(k) && isW(e)).length} mục</small></button>`).join("") : "") +
-    PER_OF(st.realm).map(p => `<button class="era" data-p="${p.id}" aria-pressed="${st.p === p.id}" style="--c:${p.mau}">${PIMG[p.id] ? `<img src="img/${PIMG[p.id]}.jpg" alt="" loading="lazy">` : "<i></i>"}${esc(p.ten)} <small>${esc(p.khoang)}</small></button>`).join("");
+    PER_OF(st.realm).map(p => `<button class="era" data-p="${p.id}" aria-pressed="${st.p === p.id}" style="--c:${p.mau}">${PIMG[p.id] ? `<img src="img/${PIMG[p.id]}.jpg" alt="" loading="lazy">` : "<i></i>"}${esc(p.ten)} <small>${esc(p.khoang)} · <span class="rp">${rdPct(E.filter(e => e.p === p.id))[2]}%</span></small></button>`).join("");
   drawBanner();
 }
 function drawBanner() {
@@ -699,6 +714,7 @@ function drawList() {
       <div class="ic"><div class="yr">${esc(e.yl)}</div><div class="tt">${mark(e.t)}</div><div class="ss">${mark(e.s)}</div></div>${k ? `<img class="th" src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${IMG[k].pos || "center"}">` : ""}</button>`; }).join("")
     : `<div class="empty">Không tìm thấy mục nào. Thử bỏ bộ lọc thời kỳ, hoặc gõ từ khóa ngắn hơn.</div>`;
   if ((!st.cur || !r.some(e => e.id === st.cur)) && r[0] && !location.hash.startsWith("#muc-")) renderEntry(r[0].id);
+  refreshRead();
 }
 const MQ = window.matchMedia("(max-width:860px)");
 $("#list").addEventListener("click", ev => { const b = ev.target.closest(".item"); if (b) { st.listY = window.scrollY; location.hash = "muc-" + b.dataset.id; } });
@@ -726,6 +742,32 @@ function linkBox(e) {
     ${linked.length ? `<ul class="xl">${linked.map(([v, why]) => { const x = byId[v]; return `<li><a href="#muc-${v}">${thumb(x)}<span><b>${esc(x.t)}</b><small>${esc(x.yl)}</small></span></a>${why ? `<p>${esc(why)}</p>` : ""}</li>`; }).join("")}</ul>` : ""}
     ${same.length ? `<p class="xs">${w ? "Ở Việt Nam cùng thời" : "Trên thế giới cùng thời"}:</p><div class="rel">${same.map(x => `<a href="#muc-${x.id}">${esc(x.t)} <small>${esc(x.yl)}</small></a>`).join("")}</div>` : ""}</section>`;
 }
+/* ---- Đã đọc: đánh dấu thủ công, tự đánh dấu khi đọc tới cuối mục, hiện % hoàn thành ---- */
+let RD = {}; try { RD = JSON.parse(localStorage.getItem("bk-read") || "{}") || {}; } catch (_) { RD = {}; }
+const saveRD = () => { try { localStorage.setItem("bk-read", JSON.stringify(RD)); } catch (_) {} };
+const rdPct = arr => { const n = arr.filter(x => RD[x.id]).length; return [n, arr.length, arr.length ? Math.round(n / arr.length * 100) : 0]; };
+function refreshRead() {
+  document.querySelectorAll(".item").forEach(b => b.classList.toggle("read", !!RD[b.dataset.id]));
+  const r = results(), [n, t, pc] = rdPct(r); const c = $("#count"); if (c) c.textContent = `${t} mục · đã đọc ${n} (${pc}%)`;
+  document.querySelectorAll(".era[data-p]").forEach(b => { const q = b.querySelector(".rp"); if (q) q.textContent = rdPct(E.filter(e => e.p === b.dataset.p))[2] + "%"; });
+}
+function markUI(e) {
+  const box = $("#rdbar"), chip = $("#rdchip"); if (!box) return;
+  const toggle = () => { if (RD[e.id]) delete RD[e.id]; else RD[e.id] = Date.now(); saveRD(); draw(); refreshRead(); };
+  const draw = () => {
+    const on = !!RD[e.id], p = P[e.p], [pn, pt, pp] = rdPct(E.filter(x => x.p === e.p)), rl = realmOf(e), [an, at, ap] = rdPct(E.filter(x => realmOf(x) === rl));
+    if (chip) { chip.className = "rdchip" + (on ? " on" : ""); chip.textContent = on ? "✓ Đã đọc" : "Chưa đọc · bấm để đánh dấu"; chip.onclick = toggle; }
+    box.innerHTML = `<button class="rdbtn ${on ? "on" : ""}" type="button">${on ? "✓ Đã đọc mục này" : "Đánh dấu đã đọc"}</button>
+      <div class="rdst"><div><span>${esc(p.ten)}</span><b>${pp}%</b><i><u style="width:${pp}%"></u></i><small>${pn}/${pt} mục</small></div>
+      <div><span>${rl === "tg" ? "Lịch sử thế giới" : "Lịch sử Việt Nam"}</span><b>${ap}%</b><i><u style="width:${ap}%"></u></i><small>${an}/${at} mục</small></div></div>`;
+    box.querySelector(".rdbtn").onclick = toggle;
+  };
+  draw();
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); if (!RD[e.id] && st.cur === e.id) { RD[e.id] = Date.now(); saveRD(); draw(); refreshRead(); } } }, { threshold: .5 });
+    setTimeout(() => { if (st.cur === e.id) io.observe(box); }, 1500);
+  }
+}
 function renderEntry(id) {
   const e = byId[id]; if (!e) return;
   st.cur = id; const p = P[e.p];
@@ -733,6 +775,7 @@ function renderEntry(id) {
   $("#reader").innerHTML = `<button class="mback" id="mback" type="button">← Danh sách</button>
     <div class="meta">${isW(e) ? `<span class="chip wchip">Thế giới</span>` : ""}<span class="chip">${esc(KIND[e.k] || e.k)}</span><span class="chip" style="border-color:${p.mau}">${esc(p.ten)}</span>
       ${e.ev.map(v => `<span class="chip ev-${v}">${esc(EV[v])}</span>`).join("")}</div>
+    <button class="rdchip" id="rdchip" type="button"></button>
     <h2>${esc(e.t)}</h2>
     <div class="when">${esc(e.yl)}${e.kd ? ` · <span class="kd">Kinh đô, trung tâm: ${esc(e.kd)}</span>` : ""}</div>
     ${(() => { const k = imgKey(e); if (!k) return e.k === "nhan-vat" ? `<figure class="ph portrait solo"><img src="img/${e.id}.jpg" alt="${esc(e.t)}" onerror="this.closest('figure').remove()"><figcaption>${esc(e.t)}. Ảnh do người dùng bổ sung.</figcaption></figure>` : figure(PIMG[e.p], "Minh họa thời kỳ " + p.ten + ":");
@@ -754,8 +797,10 @@ function renderEntry(id) {
     <h3>Nguồn tham khảo</h3>
     <ol class="refs">${e.src.map(k => `<li>${srcLine(k)}</li>`).join("")}</ol>
     ${(e.rel || []).filter(r => byId[r]).length ? `<h3>Mục liên quan</h3><div class="rel">${e.rel.filter(r => byId[r]).map(r => `<a href="#muc-${r}">${esc(byId[r].t)}</a>`).join("")}</div>` : ""}
+    <div class="rdbar" id="rdbar"></div>
     <div class="tools"><button class="btn" id="cp">Sao chép trích dẫn</button><button class="btn" id="prev">← Mục trước</button><button class="btn" id="next">Mục sau →</button><span class="toast" id="toast"></span></div>`;
   const ordered = E.filter(x => realmOf(x) === realmOf(e)).sort((a, b) => a.y - b.y), i = ordered.findIndex(x => x.id === id);
+  markUI(e);
   $("#prev").disabled = i <= 0; $("#next").disabled = i >= ordered.length - 1;
   $("#prev").onclick = () => { if (i > 0) location.hash = "muc-" + ordered[i - 1].id; };
   $("#next").onclick = () => { if (i < ordered.length - 1) location.hash = "muc-" + ordered[i + 1].id; };

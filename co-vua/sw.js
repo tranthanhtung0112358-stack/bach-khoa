@@ -1,0 +1,35 @@
+/* Học Khai Cuộc — service worker: lưu toàn bộ tệp vào máy để mở được cả khi không có mạng. */
+const CACHE = "co-vua-v1";
+const CORE = ["index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+/* Trang chính luôn tải thẳng từ mạng; tệp phụ dùng bản lưu, đồng thời cập nhật khi có mạng */
+self.addEventListener("fetch", e => {
+  const req = e.request, u = new URL(req.url);
+  if (req.mode === "navigate" || req.destination === "document") {
+    /* Mở trang: lấy bản mới khi có mạng (chờ tối đa 4 giây), không có mạng thì dùng bản đã lưu */
+    e.respondWith((async () => {
+      const c = await caches.open(CACHE);
+      try {
+        const r = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
+        if (r && r.ok) { const b = await r.clone().blob(); await c.put("index.html", new Response(b, { headers: { "Content-Type": "text/html; charset=utf-8" } })); }
+        if (r && !r.redirected) return r;
+        return new Response(await r.blob(), { status: r.status, headers: r.headers });
+      } catch (_) {
+        return (await c.match("index.html")) || (await c.match(req, { ignoreSearch: true })) || new Response("Chưa có bản lưu. Hãy mở ứng dụng một lần khi có mạng.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      }
+    })());
+    return;
+  }
+  if (req.method !== "GET" || u.origin !== location.origin) return;
+  e.respondWith(caches.open(CACHE).then(async c => {
+    let hit = await c.match(req, { ignoreSearch: true });
+    if (hit && hit.redirected) { c.delete(req, { ignoreSearch: true }); hit = null; }
+    const net = fetch(req).then(r => { if (r && r.ok && !r.redirected) c.put(req, r.clone()); return r; }).catch(() => hit || new Response("", { status: 504 }));
+    return hit || net;
+  }));
+});
