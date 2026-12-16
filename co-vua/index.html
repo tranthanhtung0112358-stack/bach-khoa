@@ -294,9 +294,36 @@ html{touch-action:manipulation}
 #bhint .eye{margin-top:6px;padding:6px 10px}
 #bhint .eye span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 @media (max-width:860px){.coach{height:86px;margin-bottom:0}.bubble{padding:6px 10px}.bh{font-size:13.5px}.status{font-size:13px;line-height:1.35}.center{padding-top:6px}}
+
+/* không phóng to khi chạm, áp cho mọi phần tử; bàn cờ giữ touch-action:none để kéo quân */
+*{touch-action:manipulation}
+#board,#board *{touch-action:none}
+.ver{font-weight:500;color:var(--mute2);font-size:11.5px;margin-left:6px}
 </style>
-<script>/* chặn phóng to khi lỡ chạm đúp trên iPhone, vẫn giữ tác dụng của lần chạm thứ hai */
-(function(){var last=0;document.addEventListener('touchend',function(e){if(e.touches&&e.touches.length)return;var n=Date.now();if(n-last<350){e.preventDefault();var t=e.target,el=t&&t.closest&&t.closest('button,a,label,summary,[data-sq],[data-a],select,input');if(el&&el.matches('select,input')){el.focus();}else if(t){(el||t).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));}}last=n;},{passive:false});document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});})();</script>
+<script>/* chống phóng to trên iPhone (chỉ ứng dụng cờ vua): chặn chạm đúp, chặn chụm hai ngón, tự thu về nếu lỡ phóng to */
+(function(){
+  var last=0,lx=0,ly=0,opt={passive:false};
+  document.addEventListener('touchstart',function(e){if(e.touches.length>1)e.preventDefault();},opt);
+  document.addEventListener('touchmove',function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},opt);
+  document.addEventListener('touchend',function(e){
+    if(e.touches&&e.touches.length)return;
+    var n=Date.now(),t=e.changedTouches&&e.changedTouches[0],x=t?t.clientX:0,y=t?t.clientY:0;
+    if(n-last<500&&Math.abs(x-lx)<40&&Math.abs(y-ly)<40){
+      e.preventDefault();
+      var tg=e.target,el=tg&&tg.closest&&tg.closest('button,a,label,summary,[data-sq],[data-a],select,input');
+      if(el&&el.matches('select,input'))el.focus();
+      else if(tg)(el||tg).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));
+      last=0;
+    }else last=n;
+    lx=x;ly=y;
+  },opt);
+  ['gesturestart','gesturechange','gestureend'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();},opt);});
+  document.addEventListener('dblclick',function(e){e.preventDefault();},opt);
+  if(window.visualViewport){var vm=null,flip=false;visualViewport.addEventListener('resize',function(){
+    if(visualViewport.scale>1.01){vm=vm||document.querySelector('meta[name=viewport]');flip=!flip;
+      vm.setAttribute('content','width=device-width, initial-scale=1'+(flip?'.0':'')+', maximum-scale=1, user-scalable=no, viewport-fit=cover');}
+  });}
+})();</script>
 </head>
 <body>
 <!-- Quân cờ: bộ "Alpha" của Eric Bentzen (miễn phí cho mục đích cá nhân, phi thương mại), lấy từ kho mã nguồn mở lichess -->
@@ -310,8 +337,8 @@ html{touch-action:manipulation}
   <div class="backdrop" id="backdrop"></div>
   <aside class="lib" id="lib">
     <div class="libhead">
-      <div id="closeLib"><span>Thư viện khai cuộc</span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <h3>Thư viện</h3>
+      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 16/12/2026 · lần 10</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <h3>Thư viện <small class="ver">bản 16/12/2026 · lần 10</small></h3>
       <div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Tìm khai cuộc, biến thể…" autocomplete="off"></div>
       <div class="rev">
         <button class="btn" id="revSic" title="Luyện ngẫu nhiên một biến Sicilian chưa thuộc">Ôn Sicilian</button>
