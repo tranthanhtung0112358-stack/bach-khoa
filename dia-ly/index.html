@@ -366,11 +366,7 @@ function drawRemind() {
   [['#bnhac', enablePush], ['#bgio', enablePush], ['#bthu', testPush], ['#btat', disablePush]].forEach(([id, fn]) => { const b = $(id); if (b) b.onclick = () => fn(st); });
 }
 function remindBox() {
-  return `<section class="box2"><h3>Nhắc mỗi ngày</h3><p class="rmn">Mỗi ngày một bài địa lý ngắn, kèm ngày đáng nhớ (Ngày Nước, Ngày Trái Đất, điểm chí, mốc lịch sử khám phá…).</p>
-  ${inFrame ? `<p class="rmn">Thông báo chỉ hoạt động trong bản cài trên điện thoại: mở <b>bach-khoa-dia-ly.ach-hoa-ich-u--pp.workers.dev</b> bằng Safari rồi chọn Thêm vào MH chính.</p>`
-    : isIOS && !standalone ? `<p class="rmn"><b>iPhone:</b> bấm nút Chia sẻ của Safari, chọn <b>Thêm vào MH chính</b>, rồi mở ứng dụng "Địa lý" từ màn hình chính và bật thông báo ở đây.</p>`
-    : canPush ? `<div id="rmpush"></div>` : `<p class="rmn">Bản trên GitHub Pages chưa gửi được thông báo đẩy (cần máy chủ riêng). Mọi nội dung khác dùng bình thường.</p>`}
-  <p class="rmn" id="rmst" aria-live="polite"></p></section>`;
+  return `<section class="box2"><h3>Nhắc mỗi ngày</h3><p class="rmn">Mỗi ngày đến giờ bạn chọn, máy sẽ hiện thông báo nhắc bài tiếp theo, kể cả khi ứng dụng đang tắt.</p><button class="btn" type="button" onclick="Nhac.open()" style="margin-top:8px">🔔 Cài đặt nhắc mỗi ngày</button></section>`;
 }
 
 function today() {
@@ -439,6 +435,8 @@ route();
 }
 </script>
 <script>window.LT_CFG={theme:{bg:'#1f7fb8',ink:'#5fb3e3',bar:'#0e5a8a',bar2:'#0b4d77',foot:'#0b4d77',pat:'waves'},title:"Lộ trình Địa lý",home:"#trang-chu",token:"hinh-tuong.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("dl-read")||"{}")}catch(e){}return (window.CH||[]).map(c=>({name:"Chương "+c.n+": "+c.t,items:c.sec.map(s=>({id:s.id,t:s.t,done:!!R[s.id],href:"#"+s.id}))}))}};</script>
+<script>window.NHAC_APP="dia-ly";</script>
+<script src="nhac.js"></script>
 <script src="lo-trinh.js"></script>
 </body>
 </html>

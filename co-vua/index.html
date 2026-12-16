@@ -424,8 +424,8 @@ body.pathmode .pcoach{position:absolute;top:auto;left:0;right:0;margin-top:0}
   <div class="backdrop" id="backdrop"></div>
   <aside class="lib" id="lib">
     <div class="libhead">
-      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 16/12/2026 · lần 12</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <h3>Thư viện <small class="ver">bản 16/12/2026 · lần 12</small></h3>
+      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 16/12/2026 · lần 13</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <h3>Thư viện <small class="ver">bản 16/12/2026 · lần 13</small></h3>
       <div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Tìm khai cuộc, biến thể…" autocomplete="off"></div>
       <div class="rev">
         <button class="btn" id="revSic" title="Luyện ngẫu nhiên một biến Sicilian chưa thuộc">Ôn Sicilian</button>
@@ -468,6 +468,8 @@ body.pathmode .pcoach{position:absolute;top:auto;left:0;right:0;margin-top:0}
     <div class="kb">Phím tắt: ← → xem nước · Home/End · F lật bàn · H gợi ý · R làm lại</div>
   </aside>
 </main>
+<script>window.NHAC_APP="co-vua";</script>
+<script src="nhac.js"></script>
 <script>
 /*@@CORE*/
 // ================= CHESS ENGINE =================
@@ -1182,7 +1184,7 @@ function renderPath(){
   const cyc=[];for(let i=0;i<amp;i++)cyc.push(i);for(let i=amp;i>-amp;i--)cyc.push(i);for(let i=-amp;i<0;i++)cyc.push(i);
   const BOT=330,HT=Math.ceil((BOT+all.length*H2+260)/H2)*H2,cx=W/2;
   const pos=n=>({x:cx+cyc[n.k%cyc.length]*H2,y:HT-BOT-n.k*H2});
-  let h=`<div class="ptitle"><button class="pback" data-a="pback" aria-label="Về bàn cờ">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><h2>Lộ trình khai cuộc</h2><button class="pback" data-a="plib" aria-label="Thư viện">${ic('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/>')}</button></div><div class="phead"><span class="pst fire" title="Chuỗi ngày học">${ic('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>')}${streakDays()}</span><span class="pst gem" title="Điểm kinh nghiệm">${ic('<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/>')}${xp()} XP</span><span class="pst pz" title="Điểm câu đố">${ic('<path d="M10 3h4v3a2 2 0 1 0 0 4v1h3v4h-1a2 2 0 1 0 0 4h1v2H7v-5h1a2 2 0 1 0 0-4H7V6h3z"/>')}${PZ.rating}</span><span class="pst pct">${Math.round(done/tot*100)}%</span></div>
+  let h=`<div class="ptitle"><button class="pback" data-a="pback" aria-label="Về bàn cờ">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><h2>Lộ trình khai cuộc</h2><button class="pback" data-a="bell" aria-label="Nhắc mỗi ngày">${ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>')}</button></div><div class="phead"><span class="pst fire" title="Chuỗi ngày học">${ic('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>')}${streakDays()}</span><span class="pst gem" title="Điểm kinh nghiệm">${ic('<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/>')}${xp()} XP</span><span class="pst pz" title="Điểm câu đố">${ic('<path d="M10 3h4v3a2 2 0 1 0 0 4v1h3v4h-1a2 2 0 1 0 0 4h1v2H7v-5h1a2 2 0 1 0 0-4H7V6h3z"/>')}${PZ.rating}</span><span class="pst pct">${Math.round(done/tot*100)}%</span></div>
   <div class="pcoach"><img src="han-tin.jpg" alt="Hàn Tín"><p>${TIPS[(new Date().getDate())%TIPS.length]}</p></div>`;
   h+=`<div class="pmap" style="width:${W}px;height:${HT}px"><svg class="pbg" width="${W}" height="${HT}" aria-hidden="true"><defs><pattern id="dia" patternUnits="userSpaceOnUse" width="${T}" height="${T}" x="${cx-H2}" y="${(HT-BOT)%T-H2}"><rect width="${T}" height="${T}" fill="#2f86d2"/><path d="M${H2} 0L${T} ${H2}L${H2} ${T}L0 ${H2}z" fill="#3b93dd"/></pattern>
     <pattern id="wood" patternUnits="userSpaceOnUse" width="${T}" height="${T}" x="${cx-H2}" y="${(HT-BOT)%T-H2}"><rect width="${T}" height="${T}" fill="#b9732f"/><path d="M${H2} 0L${T} ${H2}L${H2} ${T}L0 ${H2}z" fill="#d99a52"/></pattern>
@@ -1743,6 +1745,7 @@ $('pathBtn').addEventListener('click',()=>showPath(!document.body.classList.cont
 $('path').addEventListener('click',e=>{
   if(e.target.closest('[data-a=pgo]')){const c=$('path').querySelector('.nd.cur');if(c)c.click();return;}
   if(e.target.closest('[data-a=pback]')){showPath(false);return;}
+  if(e.target.closest('[data-a=bell]')){if(window.Nhac)Nhac.open();return;}
   if(e.target.closest('[data-a=plib]')){document.body.classList.add('drawer');return;}
   const ub=e.target.closest('[data-ub]');if(ub){const u=$('path')._units[+ub.dataset.ub];showPath(false);openLine(u.g.lines[0]);return;}
   const b=e.target.closest('[data-nk]');if(!b)return;
@@ -1759,6 +1762,8 @@ $('sheet').addEventListener('click',e=>{
 {let v='path';try{v=localStorage.getItem('okc_view')||'path';}catch(e){}if(v==='path')showPath(true);}
 
 $('readBtn').addEventListener('click',()=>{if(!S.line)return;if(RT){clearInterval(RT);RT=null;}setRead(S.line,!isRead(S.line));updateLib();});
+
+window.NHAC_NEXT=()=>{for(const u of pathNodes())for(const n of u.nodes)if(!n.done&&n.type==='line')return {t:n.g.n+' – '+n.l.n,href:''};return null;};
 </script>
 </body>
 </html>

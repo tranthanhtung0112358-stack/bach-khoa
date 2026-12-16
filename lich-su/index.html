@@ -1074,10 +1074,7 @@ async function enableNotify(el) {
   } catch (e) { el.textContent = "Không bật được thông báo trên trình duyệt này."; }
 }
 function remindBox() {
-  return `<section class="box remind"><h3>Nhắc mỗi ngày</h3><p class="sub">Nhận "Nhân vật của ngày", "Ngày này năm xưa" và lời nhắc làm câu đố mỗi sáng.</p>
-    ${canNotify ? `<button class="btn" type="button" id="bnhac">${localStorage.getItem("bk-nhac") === "1" && Notification.permission === "granted" ? "Thông báo đang bật · gửi thử" : "Bật thông báo hằng ngày"}</button>` : ""}
-    ${inFrame ? `<p class="rmn">Khung xem của Claude không gửi được thông báo. Hãy dùng bản cài trên điện thoại.</p>` : ``}
-    <p class="rmn" id="rmst"></p></section>`;
+  return `<section class="box remind"><h3>Nhắc mỗi ngày</h3><p class="rmn">Mỗi ngày đến giờ bạn chọn, máy sẽ hiện thông báo nhắc bài tiếp theo, kể cả khi ứng dụng đang tắt.</p><button class="btn" type="button" onclick="Nhac.open()" style="margin-top:8px">🔔 Cài đặt nhắc mỗi ngày</button></section>`;
 }
 function readQuiz() { try { return JSON.parse(localStorage.getItem("suviet-quiz") || "{}"); } catch (_) { return {}; } }
 function drawToday() {
@@ -1142,6 +1139,8 @@ drawRibbon(); drawTimeline(); drawDynasties(); drawSources(); drawList(); drawTo
 }
 </script>
 <script>window.LT_CFG={theme:{bg:'#7a2318',bg2:'#8a2c1f',ink:'#b9773a',bar:'#5a170f',bar2:'#4b130c',foot:'#4b130c',pat:'dongson'},title:"Lộ trình Lịch sử",home:"#hom-nay",token:"hinh-tuong.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("bk-read")||"{}")||{}}catch(e){}const S=window.SU;return S.periods.map(p=>({name:p.ten,items:S.entries.filter(e=>e.p===p.id).map(e=>({id:e.id,t:e.t,done:!!R[e.id],href:"#muc-"+e.id}))}))}};</script>
+<script>window.NHAC_APP="lich-su";</script>
+<script src="nhac.js"></script>
 <script src="lo-trinh.js"></script>
 </body>
 </html>

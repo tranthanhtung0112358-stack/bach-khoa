@@ -380,11 +380,7 @@ function drawRemind() {
   [['#bnhac', enablePush], ['#bgio', enablePush], ['#bthu', testPush], ['#btat', disablePush]].forEach(([id, fn]) => { const b = $(id); if (b) b.onclick = () => fn(st); });
 }
 function remindBox() {
-  return `<section class="box2"><h3>Nhắc mỗi ngày</h3><p class="rmn">Mỗi ngày một bài thiên văn ngắn, kèm sự kiện trên bầu trời (mưa sao băng, điểm chí, ngày kỷ niệm).</p>
-  ${inFrame ? `<p class="rmn">Thông báo chỉ hoạt động trong bản cài trên điện thoại (mở bằng Safari rồi Thêm vào MH chính).</p>`
-    : isIOS && !standalone ? `<p class="rmn"><b>iPhone:</b> bấm nút Chia sẻ của Safari, chọn <b>Thêm vào MH chính</b>, rồi mở ứng dụng "Thiên văn" từ màn hình chính và bật thông báo ở đây.</p>`
-    : canPush ? `<div id="rmpush"></div>` : `<p class="rmn">Bản trên GitHub Pages chưa gửi được thông báo đẩy (cần máy chủ riêng). Mọi nội dung khác dùng bình thường.</p>`}
-  <p class="rmn" id="rmst" aria-live="polite"></p></section>`;
+  return `<section class="box2"><h3>Nhắc mỗi ngày</h3><p class="rmn">Mỗi ngày đến giờ bạn chọn, máy sẽ hiện thông báo nhắc bài tiếp theo, kể cả khi ứng dụng đang tắt.</p><button class="btn" type="button" onclick="Nhac.open()" style="margin-top:8px">🔔 Cài đặt nhắc mỗi ngày</button></section>`;
 }
 function today() {
   const d = new Date(), T = window.TODAY(d, ALL), s = T.les, k = s.img[0] || s.ch.cover;
@@ -451,6 +447,8 @@ route();
 }
 </script>
 <script>window.LT_CFG={theme:{bg:'#141a46',bar:'#0c1033',bar2:'#0a0d2a',foot:'#0a0d2a',pat:'stars'},title:"Lộ trình Thiên văn",home:"#trang-chu",token:"hinh-tuong.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("tv-read")||"{}")}catch(e){}return (window.CH||[]).map(c=>({name:"Chương "+c.n+": "+c.t,items:c.sec.map(s=>({id:s.id,t:s.t,done:!!R[s.id],href:"#"+s.id}))}))}};</script>
+<script>window.NHAC_APP="thien-van";</script>
+<script src="nhac.js"></script>
 <script src="lo-trinh.js"></script>
 </body>
 </html>

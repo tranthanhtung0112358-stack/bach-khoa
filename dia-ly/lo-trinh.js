@@ -99,7 +99,7 @@
     };
     const TS = BIG[TH.pat] ? T * 2 : T, tile = `data:image/svg+xml,${encodeURIComponent(BIG[TH.pat] ? `<svg xmlns="http://www.w3.org/2000/svg" width="${TS}" height="${TS}" viewBox="0 0 240 240"><rect width="240" height="240" fill="${TH.bg}"/>${BIG[TH.pat]}</svg>` : `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}"><rect width="${T}" height="${T}" fill="${TH.bg}"/>${PAT[TH.pat] || PAT.diamond}</svg>`)}`;
     const pct = tot ? Math.round(done / tot * 100) : 0;
-    let h = `<div class="lt-title"><button data-lt="back" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${esc(CFG.title)}</h2><span></span></div>
+    let h = `<div class="lt-title"><button data-lt="back" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${esc(CFG.title)}</h2>${window.Nhac ? `<button data-lt="bell" aria-label="Nhắc mỗi ngày"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>` : '<span></span>'}</div>
 <div class="lt-stat"><span>Đã đọc <b>${done}</b>/${tot}</span><span><i>${units.length}</i> chặng</span><span><b>${pct}%</b></span></div>
 <div class="lt-map" style="width:${W}px;height:${HT}px;${TH.img ? `background:${TH.bg} url('${TH.img}') center top/${Math.min(W, 560)}px auto repeat` : `background:url('${tile}') ${cx - H2}px ${(HT - BOT) % T - H2}px/${TS}px ${TS}px`}">`;
     units.forEach((u, gi) => {
@@ -134,6 +134,7 @@
     const nd = e.target.closest('.lt-nd'); if (nd) { sheet(all[+nd.dataset.k]); return; }
     const b = e.target.closest('[data-lt]'); if (!b) return;
     if (b.dataset.lt === 'back') go(CFG.home);
+    if (b.dataset.lt === 'bell') window.Nhac.open();
     if (b.dataset.lt === 'go') { const c = all.find(x => !x.done) || all[0]; if (c) sheet(c); }
   });
   sh.addEventListener('click', e => {

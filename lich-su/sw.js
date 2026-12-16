@@ -1,8 +1,8 @@
 /* Bách Khoa Lịch sử — service worker
    1) Lưu các tệp đã mở vào bộ nhớ đệm để dùng được khi không có mạng.
    2) Nhắc mỗi ngày bằng thông báo (Periodic Background Sync, chủ yếu Chrome/Edge trên Android khi đã cài ra màn hình chính). */
-const CACHE = "bach-khoa-lich-su-v5";
-const CORE = ["index.html", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CACHE = "bach-khoa-lich-su-v6";
+const CORE = ["index.html", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const DATA = ["data-1.js", "data-2.js", "data-3.js", "data-4.js", "data-5.js", "data-6.js", "data-7.js", "data-8.js", "data-9.js", "data-10.js", "data-11.js", "data-12.js",
   "world-1.js", "world-2.js", "world-3.js", "world-4.js", "world-5.js", "world-6.js", "world-7.js", "world-8.js", "world-9.js", "world-10.js", "world-11.js", "data-them.js"];
 
@@ -85,5 +85,13 @@ self.addEventListener("notificationclick", e => {
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
     for (const c of cs) { if ("focus" in c) { c.navigate(url).catch(() => {}); return c.focus(); } }
     return self.clients.openWindow(url);
+  }));
+});
+
+/* Nhắc học mỗi ngày: thông báo đẩy từ máy chủ bach-khoa-nhac */
+self.addEventListener("push", e => {
+  let m = {}; try { m = e.data ? e.data.json() : {}; } catch (_) { m = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(m.title || "Đến giờ học rồi!", {
+    body: m.body || "Mở ứng dụng và đọc tiếp một bài ngắn nhé.", icon: "icon-192.png", badge: "icon-192.png", tag: m.tag || "nhac", data: { url: m.url || "./" }
   }));
 });

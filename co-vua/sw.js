@@ -1,6 +1,6 @@
 /* Học Khai Cuộc — service worker: lưu toàn bộ tệp vào máy để mở được cả khi không có mạng. */
-const CACHE = "co-vua-v13";
-const CORE = ["index.html", "manifest.webmanifest", "icon-192-ma.png", "icon-512-ma.png", "apple-touch-icon-ma.png", "han-tin.jpg", "ma-3d-moi.png", "may-trang.png", "may-vang.png", "den.png", "thap.png"];
+const CACHE = "co-vua-v14";
+const CORE = ["index.html", "nhac.js", "manifest.webmanifest", "icon-192-ma.png", "icon-512-ma.png", "apple-touch-icon-ma.png", "han-tin.jpg", "ma-3d-moi.png", "may-trang.png", "may-vang.png", "den.png", "thap.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
 });
@@ -31,5 +31,21 @@ self.addEventListener("fetch", e => {
     if (hit && hit.redirected) { c.delete(req, { ignoreSearch: true }); hit = null; }
     const net = fetch(req).then(r => { if (r && r.ok && !r.redirected) c.put(req, r.clone()); return r; }).catch(() => hit || new Response("", { status: 504 }));
     return hit || net;
+  }));
+});
+
+/* Nhắc học mỗi ngày: thông báo đẩy từ máy chủ bach-khoa-nhac */
+self.addEventListener("push", e => {
+  let m = {}; try { m = e.data ? e.data.json() : {}; } catch (_) { m = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(m.title || "Đến giờ học rồi!", {
+    body: m.body || "Mở ứng dụng và đọc tiếp một bài ngắn nhé.", icon: "icon-192-ma.png", badge: "icon-192-ma.png", tag: m.tag || "nhac", data: { url: m.url || "./" }
+  }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if ("focus" in c) { c.navigate(url).catch(() => {}); return c.focus(); } }
+    return self.clients.openWindow(url);
   }));
 });
