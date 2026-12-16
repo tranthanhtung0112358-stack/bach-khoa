@@ -162,9 +162,10 @@ svg.dg .w{fill:#fff;stroke:#1f2a2e99;stroke-width:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* đã đọc */
-.rdchip{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;font-size:13px;line-height:1.2;cursor:pointer;opacity:.85}
+.rdchip{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;font-size:13px;line-height:1.2;opacity:.85}
 .rdchip.on{background:#2e8b57;border-color:#2e8b57;color:#fff;opacity:1}
 .rdbar{margin:26px 0 10px;padding:16px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);display:grid;gap:14px}
+.rdmsg{margin:0;font-size:14px;opacity:.85}
 .rdbtn{justify-self:start;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid #2e8b57;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
 .rdbtn.on{background:#2e8b57;color:#fff}
 .rdst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
@@ -244,30 +245,43 @@ function chapter(c) {
 
 /* ---- Đã đọc: đánh dấu thủ công, tự đánh dấu khi đọc tới cuối bài, hiện % hoàn thành ---- */
 const rdPct = arr => { const n = arr.filter(x => read[x.id]).length; return [n, arr.length, arr.length ? Math.round(n / arr.length * 100) : 0]; };
+/* Tự ghi nhận đã đọc: cộng dồn thời gian mục đang mở trên màn hình (bỏ qua lúc khóa máy, chuyển ứng dụng) */
+const READ_MS = 5 * 60 * 1000;
+let RT = null;
+function readTimer(isCur, done, upd) {
+  if (RT) clearInterval(RT);
+  let acc = 0, t = Date.now();
+  RT = setInterval(() => {
+    if (!isCur()) { clearInterval(RT); RT = null; return; }
+    const now = Date.now(), d = now - t; t = now;
+    if (document.visibilityState === 'visible' && d < 5000) acc += d;
+    if (upd) upd(acc);
+    if (acc >= READ_MS) { clearInterval(RT); RT = null; done(); }
+  }, 1000);
+}
+const leftMin = acc => Math.max(1, Math.ceil((READ_MS - acc) / 60000));
 function markUI(s) {
   const box = app.querySelector('#rdbar'), chip = app.querySelector('#rdchip'); if (!box) return;
-  const toggle = () => { if (read[s.id]) delete read[s.id]; else read[s.id] = 1; saveRead(); draw(); };
-  const draw = () => {
+  const draw = acc => {
     const on = !!read[s.id], [cn, ct, cp] = rdPct(s.ch.sec), [an, at, ap] = rdPct(ALL);
-    if (chip) { chip.className = 'rdchip' + (on ? ' on' : ''); chip.textContent = on ? '✓ Đã đọc' : 'Chưa đọc · bấm để đánh dấu'; chip.onclick = toggle; }
-    box.innerHTML = `<button class="rdbtn ${on ? 'on' : ''}" type="button">${on ? '✓ Đã đọc mục này' : 'Đánh dấu đã đọc'}</button>
+    const msg = on ? '✓ Đã đọc' : `Đang đọc · còn khoảng ${leftMin(acc || 0)} phút`;
+    if (chip) { chip.className = 'rdchip' + (on ? ' on' : ''); chip.textContent = msg; }
+    box.innerHTML = `<p class="rdmsg">${on ? '✓ Mục này đã được ghi nhận là đã đọc.' : `Ở lại mục này khoảng 5 phút, ứng dụng sẽ tự ghi nhận là đã đọc (còn khoảng ${leftMin(acc || 0)} phút).`}</p>
       <div class="rdst"><div><span>Chương ${s.ch.n}</span><b>${cp}%</b><i><u style="width:${cp}%"></u></i><small>${cn}/${ct} mục</small></div>
       <div><span>Toàn bộ</span><b>${ap}%</b><i><u style="width:${ap}%"></u></i><small>${an}/${at} mục</small></div></div>`;
-    box.querySelector('.rdbtn').onclick = toggle;
     const t = app.querySelector('.toc a.on'); if (t) t.classList.toggle('done', on);
     const tp = t && t.closest('details') && t.closest('details').querySelector('.tpc'); if (tp) tp.textContent = cp + '%';
   };
-  draw();
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!read[s.id]) { read[s.id] = 1; saveRead(); draw(); } } }, { threshold: .5 });
-    setTimeout(() => io.observe(box), 1500);
-  }
+  draw(0);
+  if (read[s.id]) { if (RT) { clearInterval(RT); RT = null; } return; }
+  let lastMin = leftMin(0);
+  readTimer(() => document.contains(box), () => { read[s.id] = 1; saveRead(); draw(); }, acc => { const m = leftMin(acc); if (m !== lastMin) { lastMin = m; draw(acc); } });
 }
 
 function section(s) {
   const c = s.ch, i = ALL.indexOf(s), pv = ALL[i - 1], nx = ALL[i + 1], k = c.sec.indexOf(s) + 1, q = s.q;
   app.innerHTML = `<div class="reader"><nav class="toc" id="toc">${tocHtml(s)}</nav><article>
-  <div class="mast scn${redc(chScene(c))}">${scn(chScene(c), 1200, 300)}<a class="crumb" href="#${c.id}">Chương ${c.n} · ${esc(c.t)}</a><span><span class="lvl lv${lvOf(c)}">${LVN[lvOf(c)]}</span></span><button class="rdchip" id="rdchip" type="button"></button><h2>${c.n}.${k} ${esc(s.t)}</h2></div><p class="lead">${s.lead}</p>
+  <div class="mast scn${redc(chScene(c))}">${scn(chScene(c), 1200, 300)}<a class="crumb" href="#${c.id}">Chương ${c.n} · ${esc(c.t)}</a><span><span class="lvl lv${lvOf(c)}">${LVN[lvOf(c)]}</span></span><span class="rdchip" id="rdchip"></span><h2>${c.n}.${k} ${esc(s.t)}</h2></div><p class="lead">${s.lead}</p>
   ${photos(s.img)}
   ${dg(s.fig, 'Đồ thị minh họa')}
   <div class="body">${s.body.map(p => `<p>${p}</p>`).join('')}</div>

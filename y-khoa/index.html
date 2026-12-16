@@ -591,6 +591,23 @@ function renderDoc(id){
  spy=new IntersectionObserver(en=>{en.forEach(x=>{if(x.isIntersecting){document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('on',a.dataset.sec===x.target.id.slice(2)))}})},{rootMargin:'-90px 0px -65% 0px'});
  document.querySelectorAll('#art .sec,#s-check,#s-mcq,#s-rel').forEach(s=>spy.observe(s));
  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ autoLearn(id);
+}
+/* Tự ghi nhận đã học: cộng dồn thời gian bài đang mở trên màn hình (bỏ qua lúc khóa máy, chuyển ứng dụng) */
+const READ_MS=5*60*1000;let RT=null;
+function autoLearn(id){
+ if(RT){clearInterval(RT);RT=null}
+ const btn=()=>document.querySelector('#art [data-act="learn"]');
+ const left=a=>Math.max(1,Math.ceil((READ_MS-a)/60000));
+ const show=a=>{const b=btn();if(b&&!learned.has(id))b.innerHTML=ico('check')+'Đang đọc · còn khoảng '+left(a)+' phút'};
+ if(learned.has(id))return;
+ let acc=0,t=Date.now(),lm=0;show(0);
+ RT=setInterval(()=>{
+  if(st.cur!==id||!btn()){clearInterval(RT);RT=null;return}
+  const now=Date.now(),d=now-t;t=now;if(document.visibilityState==='visible'&&d<5000)acc+=d;
+  if(acc>=READ_MS){clearInterval(RT);RT=null;learned.add(id);LS.set('yk-learn',[...learned]);const b=btn();if(b){b.classList.add('on');b.innerHTML=ico('check')+'Đã học'}renderTree();return}
+  const m=left(acc);if(m!==lm){lm=m;show(acc)}
+ },1000);
 }
 
 /* ---- trang chủ ---- */

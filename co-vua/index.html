@@ -199,7 +199,6 @@ summary:hover{background:var(--surf2)}
 .plan h4::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--amber);transform:rotate(45deg)}
 .kb{font-size:12px;color:var(--mute)}
 .rbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--mute)}
-.rbtn:hover{border-color:var(--acc);color:var(--acc-ink)}
 .rbtn.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
 .ln.read .nm{color:var(--mute)}
 .badge.m0.rd{background:var(--user)}
@@ -286,7 +285,7 @@ details.grp.full .gname::after{content:"✓";margin-left:6px;color:var(--acc-ink
 
   <aside class="panel">
     <div class="ttl"><div id="crumb"></div><h2 id="title"></h2></div>
-    <button class="rbtn" id="readBtn" type="button"></button>
+    <span class="rbtn" id="readBtn"></span>
     <button class="card" id="card" type="button"></button>
     <div class="tabs"><button data-mode="study">Học</button><button data-mode="practice">Luyện tập</button></div>
     <div class="siderow">Tôi cầm quân:
@@ -807,6 +806,19 @@ let RD={};try{RD=JSON.parse(localStorage.getItem('okc_read_v1')||'{}')||{};}catc
 const saveRD=()=>{try{localStorage.setItem('okc_read_v1',JSON.stringify(RD));}catch(e){}};
 const isRead=l=>!!RD[l.id]||mastery(l)>0;
 function setRead(l,on){if(on)RD[l.id]=Date.now();else delete RD[l.id];saveRD();}
+// Tự ghi nhận đã đọc: cộng dồn thời gian biến đang mở trên màn hình (bỏ qua lúc khóa máy, chuyển ứng dụng)
+const READ_MS=5*60*1000;let RT=null,RACC=0;
+const leftMin=a=>Math.max(1,Math.ceil((READ_MS-a)/60000));
+function startReadTimer(){
+  if(RT){clearInterval(RT);RT=null;}RACC=0;const l=S.line;if(!l||isRead(l))return;
+  let t=Date.now(),lm=leftMin(0);
+  RT=setInterval(()=>{
+    if(S.line!==l){clearInterval(RT);RT=null;return;}
+    const now=Date.now(),d=now-t;t=now;if(document.visibilityState==='visible'&&d<5000)RACC+=d;
+    if(RACC>=READ_MS){clearInterval(RT);RT=null;setRead(l,true);updateLib();return;}
+    const m=leftMin(RACC);if(m!==lm){lm=m;updateLib();}
+  },1000);
+}
 let sideOverride=null,soundOn=true;
 try{const st=JSON.parse(localStorage.getItem('okc_prefs')||'{}');sideOverride=st.side||null;if(st.sound===false)soundOn=false;}catch(e){}
 const savePrefs=()=>{try{localStorage.setItem('okc_prefs',JSON.stringify({side:sideOverride,sound:soundOn}));}catch(e){}};
@@ -995,7 +1007,7 @@ function updateLib(){
   const m=ALL.filter(l=>mastery(l)===2).length,sic=ALL.filter(l=>l.sic),ms=sic.filter(l=>mastery(l)===2).length;
   const rr=ALL.filter(isRead).length,rp=ALL.length?Math.round(rr/ALL.length*100):0;
   $('stats').innerHTML=`<span class="pill">Đã đọc <b>${rp}%</b><span class="meter"><i style="width:${rp}%"></i></span></span><span class="pill">Đã thuộc <b>${m}/${ALL.length}</b><span class="meter"><i style="width:${ALL.length?m/ALL.length*100:0}%"></i></span></span>`;
-  const rb=$('readBtn');if(rb&&S.line){const on=isRead(S.line);rb.classList.toggle('on',on);rb.innerHTML=on?IC.check+' Đã đọc':IC.check+' Đánh dấu đã đọc';rb.setAttribute('aria-pressed',on);}
+  const rb=$('readBtn');if(rb&&S.line){const on=isRead(S.line);rb.classList.toggle('on',on);rb.innerHTML=on?IC.check+' Đã đọc':'Đang đọc · còn khoảng '+leftMin(RACC)+' phút';}
 }
 
 // ---------- modes ----------
@@ -1003,6 +1015,7 @@ function resetUI(){S.sel=null;S.targets=[];S.arrows=[];S.hintSq=null;S.flash=nul
 function stopAuto(){if(S.auto){clearInterval(S.auto);S.auto=null;}}
 function openLine(l,idx){
   stopAuto();S.token++;S.mode='study';S.line=l;S.side=effSide(l);S.idx=idx||0;S.done=false;resetUI();
+  startReadTimer();
   setStatus('info',`<b>Chế độ Học</b> – bạn cầm quân <b>${sideName(S.side)}</b>. Bấm ▶ (hoặc phím →) để xem từng nước, hoặc tự đi quân trên bàn cờ để đoán nước tiếp theo.`);
   renderAll();
 }
@@ -1015,7 +1028,7 @@ function studyGo(i,anim){
   if(n>0){const m=S.line.moves[n-1],col=(n-1)%2?'b':'w';
     setStatus(col===S.side?'your':'opp',`Bước ${n}/${S.line.moves.length}: <b>${col===S.side?'Bạn':'Đối thủ'}</b> (${sideName(col)}) đi <b>${fmtPly(n-1,m.san)}</b> – ${descMove(m)}.`+(n===S.line.moves.length?'<br>Hết biến. Hãy bấm <b>Luyện biến này</b> để kiểm tra trí nhớ!':''));}
   else setStatus('info','Vị trí ban đầu. Bấm ▶ để xem nước đầu tiên.');
-  if(n>=S.line.moves.length){stopAuto();if(!RD[S.line.id])setRead(S.line,true);}
+  if(n>=S.line.moves.length)stopAuto();
   renderAll();
 }
 function toggleAuto(){
@@ -1027,6 +1040,7 @@ function startPractice(lines,title){
   stopAuto();S.token++;S.mode='practice';S.pLines=lines;S.pTitle=title||lines[0].n;S.line=lines[0];
   S.positions=[startPos()];S.moves=[];S.hist=[];S.mistakes=0;S.usedHint=false;S.done=false;S.busy=false;S.lastOpp=null;
   S.side=effSide(lines[0]);resetUI();
+  startReadTimer();
   step();
 }
 function pCands(){const h=S.hist.length;return S.pLines.filter(l=>l.sans.length>h&&S.hist.every((s,i)=>l.sans[i]===s));}
@@ -1193,7 +1207,6 @@ $('moves').addEventListener('click',e=>{
   stopAuto();S.idx=+c.dataset.i;studyGo(+c.dataset.i+1,false);
 });
 $('hideFuture').addEventListener('change',renderMoves);
-$('readBtn').addEventListener('click',()=>{const l=S.line;if(mastery(l)>0&&isRead(l))return;setRead(l,!RD[l.id]);updateLib();});
 $('card').addEventListener('click',()=>{const k=+$('card').dataset.k||0;if(S.mode!=='study')openLine(S.line,k);else{stopAuto();S.idx=Math.max(0,k-1);studyGo(k,false);}if(innerWidth<=860)$('board').scrollIntoView({behavior:'smooth',block:'center'});});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.mode===S.mode)return;
