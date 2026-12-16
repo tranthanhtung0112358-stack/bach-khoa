@@ -888,7 +888,7 @@ route();
 }
 </script>
 <script>{const f=(()=>{try{return window.top!==window}catch(_){return true}})();if(!f&&"serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});}</script>
-<script>window.LT_CFG={title:"Lộ trình Y khoa",home:"",token:"apple-touch-icon.png",units(){let L=[];try{L=JSON.parse(localStorage.getItem("yk-learn"))||[]}catch(e){}const S=new Set(L),D=(window.YK_D||[]).filter(e=>!e.plan);return [["gp","Giải phẫu"],["sl","Sinh lý"],["slb","Sinh lý bệnh"],["ncs","Nội cơ sở"],["noi","Nội khoa"],["ngoai","Ngoại khoa"],["san","Sản phụ khoa"],["nhi","Nhi khoa"],["td","Thang điểm"]].map(([c,n])=>({name:n,items:D.filter(e=>e.c===c).map(e=>({id:e.id,t:e.t,done:S.has(e.id),href:"#"+e.id}))}))}};</script>
+<script>window.LT_CFG={title:"Lộ trình Y khoa",home:"",token:"ong-nghe.png",units(){let L=[];try{L=JSON.parse(localStorage.getItem("yk-learn"))||[]}catch(e){}const S=new Set(L),D=(window.YK_D||[]).filter(e=>!e.plan);return [["gp","Giải phẫu"],["sl","Sinh lý"],["slb","Sinh lý bệnh"],["ncs","Nội cơ sở"],["noi","Nội khoa"],["ngoai","Ngoại khoa"],["san","Sản phụ khoa"],["nhi","Nhi khoa"],["td","Thang điểm"]].map(([c,n])=>({name:n,items:D.filter(e=>e.c===c).map(e=>({id:e.id,t:e.t,done:S.has(e.id),href:"#"+e.id}))}))}};</script>
 <script src="lo-trinh.js"></script>
 </body>
 </html>

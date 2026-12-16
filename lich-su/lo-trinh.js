@@ -27,6 +27,8 @@
 .lt-tok span{position:absolute;inset:0 0 14px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 6px 0 rgba(10,40,80,.28)}
 .lt-tok span img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .lt-tok::after{content:"";position:absolute;left:50%;bottom:2px;transform:translateX(-50%);border:12px solid transparent;border-top:16px solid #fff;border-bottom:0}
+.lt-tok3{position:absolute;left:50%;bottom:30%;width:120px;height:100px;transform:translateX(-50%);z-index:4;pointer-events:none;animation:lthop 1.4s ease-in-out infinite;display:flex;align-items:flex-end;justify-content:center}
+.lt-tok3 img{max-width:100%;max-height:100%;filter:drop-shadow(0 8px 5px rgba(8,40,80,.35))}
 @keyframes lthop{50%{transform:translate(-50%,-7px)}}
 .lt-sign{position:absolute;z-index:2;width:var(--sw);background:#fff;border-radius:12px;padding:8px 10px 10px;border:2px solid var(--c);box-shadow:0 4px 0 var(--cd);font-family:inherit}
 .lt-sign small{display:block;font-weight:900;font-size:11px;color:var(--cd);letter-spacing:.03em}
@@ -84,12 +86,12 @@
     });
     all.forEach(n => {
       const p = pos(n), isCur = n === cur;
-      h += `<div class="lt-nw" style="left:${p.x}px;top:${p.y}px;width:${T * .86}px;height:${T * .72}px;${isCur ? 'z-index:8' : ''}">${isCur ? `<span class="lt-tok"><span><img src="${CFG.token}" alt=""></span></span>` : ''}<button class="lt-nd${n.done ? ' done' : ''}" data-k="${n.k}" aria-label="Bài ${n.k + 1}: ${esc(n.t)}${n.done ? ' – đã đọc' : ''}"><img src="${n.done ? 'may-vang.png' : 'may-trang.png'}" alt="" loading="lazy">${isCur ? '' : `<b>${n.done ? '✓' : n.k + 1}</b>`}</button></div>`;
+      h += `<div class="lt-nw" style="left:${p.x}px;top:${p.y}px;width:${T * .86}px;height:${T * .72}px;${isCur ? 'z-index:8' : ''}">${isCur ? `<span class="lt-tok3"><img src="${CFG.token}" alt=""></span>` : ''}<button class="lt-nd${n.done ? ' done' : ''}" data-k="${n.k}" aria-label="Bài ${n.k + 1}: ${esc(n.t)}${n.done ? ' – đã đọc' : ''}"><img src="${n.done ? 'may-vang.png' : 'may-trang.png'}" alt="" loading="lazy">${isCur ? '' : `<b>${n.done ? '✓' : n.k + 1}</b>`}</button></div>`;
     });
     h += `<div class="lt-end" style="top:${HT - BOT - tot * H2 - 200}px"><span>🏆</span>Đọc hết mọi chặng để hoàn thành ${esc(CFG.title.toLowerCase())}!</div></div>
 <div class="lt-foot"><div><div class="lt-bar"><b>${pct}%</b><i><u style="width:${pct}%"></u></i><span>${done}/${tot}</span></div><button class="lt-go" data-lt="go">${done ? 'Đọc tiếp' : 'Bắt đầu đọc'}</button></div></div>`;
     box.innerHTML = h;
-    const c = box.querySelector('.lt-tok');
+    const c = box.querySelector('.lt-tok3');
     requestAnimationFrame(() => { if (c) { const r = c.closest('.lt-nw'); box.scrollTop = r.offsetTop - box.clientHeight / 2; } else box.scrollTop = box.scrollHeight; });
   }
   function sheet(n) {

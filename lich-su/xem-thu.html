@@ -1133,7 +1133,7 @@ window.addEventListener("hashchange", route);
 drawRibbon(); drawTimeline(); drawDynasties(); drawSources(); drawList(); drawToday(); route();
 }
 </script>
-<script>window.LT_CFG={title:"Lộ trình Lịch sử",home:"#hom-nay",token:"icon-192.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("bk-read")||"{}")||{}}catch(e){}const S=window.SU;return S.periods.map(p=>({name:p.ten,items:S.entries.filter(e=>e.p===p.id).map(e=>({id:e.id,t:e.t,done:!!R[e.id],href:"#muc-"+e.id}))}))}};</script>
+<script>window.LT_CFG={title:"Lộ trình Lịch sử",home:"#hom-nay",token:"trong-dong.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("bk-read")||"{}")||{}}catch(e){}const S=window.SU;return S.periods.map(p=>({name:p.ten,items:S.entries.filter(e=>e.p===p.id).map(e=>({id:e.id,t:e.t,done:!!R[e.id],href:"#muc-"+e.id}))}))}};</script>
 <script src="lo-trinh.js"></script>
 </body>
 </html>
