@@ -285,6 +285,15 @@ details.grp.full .gname::after{content:"✓";margin-left:6px;color:var(--acc-ink
 /* chống tự phóng to trên iPhone: ô nhập đủ 16px, tắt phóng to khi chạm đúp */
 html{touch-action:manipulation}
 @media (max-width:1024px){input,select,textarea{font-size:16px!important}}
+
+/* bàn cờ đứng yên: ô lời thoại cao cố định, câu dài thì gọn lại */
+.coach{height:112px;min-height:0;align-items:center}
+.bubble{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.status{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.bubble:has(#bhint:not(:empty)) .status{-webkit-line-clamp:1}
+#bhint .eye{margin-top:6px;padding:6px 10px}
+#bhint .eye span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media (max-width:860px){.coach{height:86px;margin-bottom:0}.bubble{padding:6px 10px}.bh{font-size:13.5px}.status{font-size:13px;line-height:1.35}.center{padding-top:6px}}
 </style>
 <script>/* chặn phóng to khi lỡ chạm đúp trên iPhone, vẫn giữ tác dụng của lần chạm thứ hai */
 (function(){var last=0;document.addEventListener('touchend',function(e){if(e.touches&&e.touches.length)return;var n=Date.now();if(n-last<350){e.preventDefault();var t=e.target,el=t&&t.closest&&t.closest('button,a,label,summary,[data-sq],[data-a],select,input');if(el&&el.matches('select,input')){el.focus();}else if(t){(el||t).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));}}last=n;},{passive:false});document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});})();</script>
