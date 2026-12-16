@@ -126,7 +126,7 @@
     requestAnimationFrame(() => { if (c) { const r = c.closest('.lt-nw'); box.scrollTop = r.offsetTop - box.clientHeight / 2; } else box.scrollTop = box.scrollHeight; });
   }
   function sheet(n) {
-    sh.innerHTML = `<div><small>Chặng ${n.gi + 1} · ${esc(n.u.name)}</small><h3>${n.k + 1}. ${esc(n.t)}</h3><p>${n.done ? 'Bạn đã đọc bài này. Đọc lại để ôn nhé.' : 'Mở bài và đọc khoảng 5 phút, ứng dụng sẽ tự ghi nhận đã đọc.'}</p><button class="lt-go" data-lt="read">${n.done ? 'Đọc lại' : 'Đọc bài'}</button><button class="lt-x" data-lt="x" aria-label="Đóng">×</button></div>`;
+    sh.innerHTML = `<div><small>Chặng ${n.gi + 1} · ${esc(n.u.name)}</small><h3>${n.k + 1}. ${esc(n.t)}</h3><p>${n.done ? 'Bạn đã đọc bài này. Đọc lại để ôn nhé.' : 'Mở bài và đọc khoảng 2 phút (hoặc bấm “Đánh dấu đã đọc”), ứng dụng sẽ ghi nhận đã đọc.'}</p><button class="lt-go" data-lt="read">${n.done ? 'Đọc lại' : 'Đọc bài'}</button><button class="lt-x" data-lt="x" aria-label="Đóng">×</button></div>`;
     sh.hidden = false; sh._n = n;
   }
   const go = href => { sh.hidden = true; location.hash = href; };

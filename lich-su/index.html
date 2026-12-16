@@ -449,6 +449,9 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 }
 
 /* đã đọc */
+.rdbtn{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px 8px;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:13px;line-height:1.2;background:#2e8b57;color:#fff;cursor:pointer}
+.rdbtn.on{background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 30%,transparent);opacity:.8}
+.rdbar .rdbtn{margin:10px 0 0;padding:10px 18px;font-size:14.5px}
 .rdchip{display:inline-flex;align-items:center;gap:6px;margin:4px 0 8px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;font-size:13px}
 .rdchip.on{background:var(--patina);border-color:var(--patina);color:#fff}
 .rdbar{margin:28px 0 6px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:grid;gap:14px}
@@ -755,7 +758,7 @@ function refreshRead() {
   document.querySelectorAll(".era[data-p]").forEach(b => { const q = b.querySelector(".rp"); if (q) q.textContent = rdPct(E.filter(e => e.p === b.dataset.p))[2] + "%"; });
 }
 /* Tự ghi nhận đã đọc: cộng dồn thời gian mục đang mở trên màn hình (bỏ qua lúc khóa máy, chuyển ứng dụng) */
-const READ_MS = 5 * 60 * 1000;
+const READ_MS = 2 * 60 * 1000;
 let RT = null;
 function readTimer(isCur, done, upd) {
   if (RT) clearInterval(RT);
@@ -773,11 +776,16 @@ function markUI(e) {
   const box = $("#rdbar"), chip = $("#rdchip"); if (!box) return;
   const draw = acc => {
     const on = !!RD[e.id], p = P[e.p], [pn, pt, pp] = rdPct(E.filter(x => x.p === e.p)), rl = realmOf(e), [an, at, ap] = rdPct(E.filter(x => realmOf(x) === rl));
+    let tb = chip && chip.nextElementSibling && chip.nextElementSibling.classList.contains('rdbtn') ? chip.nextElementSibling : null;
+    if (chip && !tb) { tb = document.createElement('button'); tb.type = 'button'; chip.after(tb); tb.onclick = () => tog(); }
+    if (tb) { tb.className = 'rdbtn' + (on ? ' on' : ''); tb.textContent = on ? 'Bỏ đánh dấu' : '✓ Đánh dấu đã đọc'; }
     if (chip) { chip.className = "rdchip" + (on ? " on" : ""); chip.textContent = on ? "✓ Đã đọc" : `Đang đọc · còn khoảng ${leftMin(acc || 0)} phút`; }
-    box.innerHTML = `<p class="rdmsg">${on ? "✓ Mục này đã được ghi nhận là đã đọc." : `Ở lại mục này khoảng 5 phút, ứng dụng sẽ tự ghi nhận là đã đọc (còn khoảng ${leftMin(acc || 0)} phút).`}</p>
+    box.innerHTML = `<p class="rdmsg">${on ? "✓ Mục này đã được ghi nhận là đã đọc." : `Ở lại mục này khoảng 2 phút, ứng dụng sẽ tự ghi nhận là đã đọc, hoặc bấm nút bên dưới (còn khoảng ${leftMin(acc || 0)} phút).`}</p>
       <div class="rdst"><div><span>${esc(p.ten)}</span><b>${pp}%</b><i><u style="width:${pp}%"></u></i><small>${pn}/${pt} mục</small></div>
-      <div><span>${rl === "tg" ? "Lịch sử thế giới" : "Lịch sử Việt Nam"}</span><b>${ap}%</b><i><u style="width:${ap}%"></u></i><small>${an}/${at} mục</small></div></div>`;
+      <div><span>${rl === "tg" ? "Lịch sử thế giới" : "Lịch sử Việt Nam"}</span><b>${ap}%</b><i><u style="width:${ap}%"></u></i><small>${an}/${at} mục</small></div></div><button type="button" class="rdbtn${on ? ' on' : ''}">${on ? 'Bỏ đánh dấu đã đọc' : '✓ Đánh dấu đã đọc'}</button>`;
   };
+  function tog() { if (RT) { clearInterval(RT); RT = null; } if (RD[e.id]) delete RD[e.id]; else RD[e.id] = Date.now(); saveRD(); refreshRead(); draw(); }
+  box.onclick = ev => { if (ev.target.closest('.rdbtn')) tog(); };
   draw(0);
   if (RD[e.id]) { if (RT) { clearInterval(RT); RT = null; } return; }
   let lastMin = leftMin(0);

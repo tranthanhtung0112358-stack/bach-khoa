@@ -160,7 +160,7 @@ details.grp.full .gname::after{content:"✓";margin-left:6px;color:var(--acc-ink
 .panel>*{flex-shrink:0}
 #crumb{font-size:12.5px;color:var(--mute)}
 #title{margin:3px 0 0;font-size:22px;line-height:1.2;font-weight:800}
-.rbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--surf3);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--mute)}
+.rbtn{border:0;font-family:inherit;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--surf3);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--mute)}
 .rbtn.on{background:var(--acc-soft);color:var(--acc-ink)}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;padding:10px 4px 12px;font-weight:800;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:4px;border-bottom:3px solid transparent;font-size:13.5px}
@@ -424,8 +424,8 @@ body.pathmode .pcoach{position:absolute;top:auto;left:0;right:0;margin-top:0}
   <div class="backdrop" id="backdrop"></div>
   <aside class="lib" id="lib">
     <div class="libhead">
-      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 16/12/2026 · lần 11</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <h3>Thư viện <small class="ver">bản 16/12/2026 · lần 11</small></h3>
+      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 16/12/2026 · lần 12</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <h3>Thư viện <small class="ver">bản 16/12/2026 · lần 12</small></h3>
       <div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Tìm khai cuộc, biến thể…" autocomplete="off"></div>
       <div class="rev">
         <button class="btn" id="revSic" title="Luyện ngẫu nhiên một biến Sicilian chưa thuộc">Ôn Sicilian</button>
@@ -447,7 +447,7 @@ body.pathmode .pcoach{position:absolute;top:auto;left:0;right:0;margin-top:0}
 
   <aside class="panel">
     <div class="ttl"><div id="crumb"></div><h2 id="title"></h2></div>
-    <span class="rbtn" id="readBtn"></span>
+    <button type="button" class="rbtn" id="readBtn"></button>
     <div class="tabs"><button data-mode="study"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Học</button><button data-mode="practice"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>Luyện tập</button><button data-mode="bot"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg>Đấu máy</button><button data-mode="puzzle"><svg class="i" viewBox="0 0 24 24"><path d="M10 3h4v3a2 2 0 1 0 0 4v1h3v4h-1a2 2 0 1 0 0 4h1v2H7v-5h1a2 2 0 1 0 0-4H7V6h3z"/></svg>Câu đố</button></div>
     <div id="cta"></div>
     <button class="card" id="card" type="button"></button>
@@ -1255,7 +1255,7 @@ const saveRD=()=>{try{localStorage.setItem('okc_read_v1',JSON.stringify(RD));}ca
 const isRead=l=>!!RD[l.id]||mastery(l)>0;
 function setRead(l,on){if(on)RD[l.id]=Date.now();else delete RD[l.id];saveRD();}
 // Tự ghi nhận đã đọc: cộng dồn thời gian biến đang mở trên màn hình (bỏ qua lúc khóa máy, chuyển ứng dụng)
-const READ_MS=5*60*1000;let RT=null,RACC=0;
+const READ_MS=2*60*1000;let RT=null,RACC=0;
 const leftMin=a=>Math.max(1,Math.ceil((READ_MS-a)/60000));
 function startReadTimer(){
   if(RT){clearInterval(RT);RT=null;}RACC=0;const l=S.line;if(!l||isRead(l))return;
@@ -1463,7 +1463,7 @@ function updateLib(){
   const m=ALL.filter(l=>mastery(l)===2).length,sic=ALL.filter(l=>l.sic),ms=sic.filter(l=>mastery(l)===2).length;
   const rr=ALL.filter(isRead).length,rp=ALL.length?Math.round(rr/ALL.length*100):0;
   $('stats').innerHTML=`<span class="pill">Đã đọc <b>${rp}%</b><span class="meter"><i style="width:${rp}%"></i></span></span><span class="pill">Đã thuộc <b>${m}/${ALL.length}</b><span class="meter"><i style="width:${ALL.length?m/ALL.length*100:0}%"></i></span></span><span class="pill">Câu đố <b>${PZ.rating}</b></span>`;
-  const rb=$('readBtn');if(rb&&S.line){const on=isRead(S.line);rb.classList.toggle('on',on);rb.innerHTML=on?IC.check+' Đã đọc':'Đang đọc · còn khoảng '+leftMin(RACC)+' phút';}
+  const rb=$('readBtn');if(rb&&S.line){const on=isRead(S.line);rb.classList.toggle('on',on);rb.innerHTML=on?IC.check+' Đã đọc · bấm để bỏ':IC.check+' Đánh dấu đã đọc · tự ghi nhận sau ~'+leftMin(RACC)+' phút';}
 }
 
 // ---------- modes ----------
@@ -1757,6 +1757,8 @@ $('sheet').addEventListener('click',e=>{
   scrollTo(0,0);
 });
 {let v='path';try{v=localStorage.getItem('okc_view')||'path';}catch(e){}if(v==='path')showPath(true);}
+
+$('readBtn').addEventListener('click',()=>{if(!S.line)return;if(RT){clearInterval(RT);RT=null;}setRead(S.line,!isRead(S.line));updateLib();});
 </script>
 </body>
 </html>

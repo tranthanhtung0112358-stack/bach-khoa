@@ -595,12 +595,12 @@ function renderDoc(id){
  autoLearn(id);
 }
 /* Tự ghi nhận đã học: cộng dồn thời gian bài đang mở trên màn hình (bỏ qua lúc khóa máy, chuyển ứng dụng) */
-const READ_MS=5*60*1000;let RT=null;
+const READ_MS=2*60*1000;let RT=null;
 function autoLearn(id){
  if(RT){clearInterval(RT);RT=null}
  const btn=()=>document.querySelector('#art [data-act="learn"]');
  const left=a=>Math.max(1,Math.ceil((READ_MS-a)/60000));
- const show=a=>{const b=btn();if(b&&!learned.has(id))b.innerHTML=ico('check')+'Đang đọc · còn khoảng '+left(a)+' phút'};
+ const show=a=>{const b=btn();if(b&&!learned.has(id))b.innerHTML=ico('check')+'Đánh dấu đã học · tự ghi nhận sau ~'+left(a)+' phút'};
  if(learned.has(id))return;
  let acc=0,t=Date.now(),lm=0;show(0);
  RT=setInterval(()=>{
