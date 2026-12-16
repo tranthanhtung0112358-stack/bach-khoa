@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#262421">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -286,6 +286,8 @@ details.grp.full .gname::after{content:"✓";margin-left:6px;color:var(--acc-ink
 html{touch-action:manipulation}
 @media (max-width:1024px){input,select,textarea{font-size:16px!important}}
 </style>
+<script>/* chặn phóng to khi lỡ chạm đúp trên iPhone, vẫn giữ tác dụng của lần chạm thứ hai */
+(function(){var last=0;document.addEventListener('touchend',function(e){if(e.touches&&e.touches.length)return;var n=Date.now();if(n-last<350){e.preventDefault();var t=e.target,el=t&&t.closest&&t.closest('button,a,label,summary,[data-sq],[data-a],select,input');if(el&&el.matches('select,input')){el.focus();}else if(t){(el||t).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));}}last=n;},{passive:false});document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});})();</script>
 </head>
 <body>
 <!-- Quân cờ: bộ "Alpha" của Eric Bentzen (miễn phí cho mục đích cá nhân, phi thương mại), lấy từ kho mã nguồn mở lichess -->
