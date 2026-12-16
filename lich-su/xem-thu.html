@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143630">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bách Khoa Lịch sử">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Bách Khoa Lịch sử</title>
+<meta name="claude:search" content="Bách khoa thư tra cứu lịch sử Việt Nam từ tiền sử đến nay, kèm phần lịch sử thế giới cổ, trung, cận, hiện đại đối chiếu với các mốc Việt Nam. Người đọc tìm kiếm không dấu, lọc theo thời kỳ, đọc diễn biến theo ngày tháng, nguồn phân tầng và ảnh tư liệu; có trang Hôm nay với sự kiện, ngày này năm xưa và câu đố. Giao diện nền men ngọc, hoa văn trống đồng; giống một cuốn từ điển lịch sử hay niên biểu.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;500;600&display=swap&subset=vietnamese">
+<style>
+/* VOICE: học thuật, điềm tĩnh, như một bộ bách khoa thư in đẹp.
+   IDEA: mặt trống đồng Đông Sơn — ngôi sao 14 cánh làm tâm, các vành thời đại xoay quanh.
+   PICTURE: biểu tượng mặt trống vẽ bằng SVG + dải 12 thời kỳ như những vành hoa văn.
+   COLOUR: nền men ngọc (celadon) Lý–Trần, chữ mực đen lục, nhấn màu đồng thau, đỏ son cho truyền thuyết.
+   TYPE: Alegreya (tiêu đề), Literata (bài viết), Inter (giao diện). LAYOUT: danh mục trái, trang đọc phải; xếp chồng dưới 860px. */
+:root{color-scheme:light;
+  --bg:#e6ede7;--paper:#f4f7f3;--ink:#1b2824;--muted:#55665f;--line:#c4d1c8;
+  --bronze:#94571f;--bronze-2:#b87a3e;--patina:#2c6a5f;--seal:#a8302a;--hl:#f1d9a6;
+  --display:"Alegreya",Georgia,"Times New Roman",serif;
+  --text:"Literata",Georgia,"Times New Roman",serif;
+  --ui:"Inter","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#111816;--paper:#18211e;--ink:#e3ebe6;--muted:#9fb0a8;--line:#2e3b37;
+  --bronze:#d9985a;--bronze-2:#c98a4e;--patina:#6fb3a5;--seal:#e57a6e;--hl:#5a4320}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#111816;--paper:#18211e;--ink:#e3ebe6;--muted:#9fb0a8;--line:#2e3b37;
+  --bronze:#d9985a;--bronze-2:#c98a4e;--patina:#6fb3a5;--seal:#e57a6e;--hl:#5a4320}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--patina)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+
+/* Hero */
+.hero{padding-block:30px 26px;color:#efe7d4;background:radial-gradient(ellipse at 12% 45%,#2a5d51 0%,#143630 50%,#0b221e 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,#b8742f,#e2b06a,#b8742f)}
+.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;position:relative;z-index:1}
+.hero h1{color:#fff4dc}
+.hero .lede{color:#c6d5ce}
+.hero .search input{border-color:transparent;background:#fbf8f0;color:#1b2824}
+.hero .btn{background:rgba(255,255,255,.08);color:#f3ead6;border-color:rgba(255,255,255,.28)}
+.hero .btn:hover{border-color:#e2b06a;background:rgba(226,176,106,.15)}
+.hero .hint{color:#a8bdb4}.hero .hint b{color:#f3d9a8}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center;font-size:13px;color:#a8bdb4}
+.qchips button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#f3ead6;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13.5px;min-height:34px}
+.qchips button:hover{background:rgba(226,176,106,.2);border-color:#e2b06a}
+.drum{width:clamp(120px,18vw,200px);aspect-ratio:1;color:#dca765;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.drum img{width:100%;height:100%;display:block}
+.hero-bg{position:absolute;right:-180px;top:50%;width:min(820px,95vw);aspect-ratio:1;transform:translateY(-50%);opacity:.13;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:no-preference){.hero-bg{animation:spinc 600s linear infinite}}
+@keyframes spinc{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(-360deg)}}
+@media (prefers-reduced-motion:no-preference){.drum img{animation:spin 240s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font:800 clamp(32px,4.6vw,50px)/1.05 var(--display);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+.lede{margin:0 0 16px;color:var(--muted);max-width:62ch;font-size:16px}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1 1 280px;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);min-height:48px}
+.search input:focus{border-color:var(--bronze);outline:none}
+.btn{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;min-height:48px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--bronze)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.hint b{font-weight:600;color:var(--ink)}
+
+/* Nav */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;padding:14px 14px 12px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-color:var(--bronze)}
+
+/* Dải thời kỳ */
+.ribbon{display:flex;gap:6px;overflow-x:auto;padding-block:14px 6px;scroll-snap-type:x proximity}
+.era{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:center;min-height:40px}
+.era i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.era small{color:var(--muted);font-size:12px}
+.era[aria-pressed="true"]{border-color:var(--bronze);background:color-mix(in srgb,var(--bronze) 12%,var(--paper))}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:6px 14px;font-size:14px}
+.filters select{padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);min-height:40px;font-size:15px}
+.count{color:var(--muted);margin-left:auto;font-size:14px}
+
+/* Hai cột */
+.main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding-bottom:48px;align-items:start}
+.list{display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 120px);overflow-y:auto;position:sticky;top:64px;padding-right:4px}
+.item{display:block;text-align:left;width:100%;border:0;background:transparent;border-radius:10px;padding:10px 12px;cursor:pointer;border-left:3px solid transparent}
+.item:hover{background:var(--paper)}
+.item[aria-current="true"]{background:var(--paper);border-left-color:var(--bronze)}
+.item .yr{font:600 13px/1.3 var(--ui);color:var(--bronze);font-variant-numeric:tabular-nums}
+.item .tt{font:700 17px/1.25 var(--display);margin:2px 0}
+.item .ss{font-size:13.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:var(--hl);color:inherit;border-radius:2px;padding:0 1px}
+.empty{padding:20px 12px;color:var(--muted)}
+
+article.reader{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,44px);min-height:60vh}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:13px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:var(--bg);white-space:nowrap}
+.chip.ev-truyen-thuyet{color:var(--seal);border-color:color-mix(in srgb,var(--seal) 45%,transparent)}
+.chip.ev-tranh-luan{color:var(--bronze);border-color:color-mix(in srgb,var(--bronze) 45%,transparent)}
+.chip.ev-khao-co,.chip.ev-su-lieu{color:var(--patina);border-color:color-mix(in srgb,var(--patina) 40%,transparent)}
+.reader h2{font:800 clamp(28px,3.4vw,42px)/1.08 var(--display);margin:0 0 6px;text-wrap:balance}
+.reader .when{font:600 15px var(--ui);color:var(--bronze);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.reader .sum{font:italic 400 18px/1.55 var(--text);color:var(--ink);border-left:3px solid var(--bronze);padding-left:14px;margin:0 0 22px;max-width:68ch}
+.reader .body p{font:400 17px/1.75 var(--text);max-width:68ch;margin:0 0 1em}
+.note{margin:22px 0;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--bronze) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--bronze) 35%,transparent);max-width:68ch}
+.note h4{margin:0 0 4px;font:600 14px var(--ui);color:var(--bronze)}
+.note p{margin:0;font:400 15.5px/1.6 var(--text)}
+.reader h3{font:700 20px var(--display);margin:28px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+ol.refs{margin:0;padding-left:22px;font-size:14.5px;line-height:1.55}
+ol.refs li{margin-bottom:8px}
+ol.refs em{font-family:var(--text);font-style:italic}
+.tier{display:inline-block;font:600 11px var(--ui);padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
+.tier-A{color:var(--patina)}.tier-B{color:var(--bronze)}.tier-C{color:var(--seal)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--ink);background:var(--bg);font-size:14px}
+.rel a:hover{border-color:var(--bronze)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+ol.db{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);max-width:72ch}
+ol.db li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;padding:7px 0 7px 16px;position:relative;font:400 15.5px/1.6 var(--text)}
+ol.db li::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--bronze)}
+ol.db .dt{font:600 13.5px/1.6 var(--ui);color:var(--bronze);font-variant-numeric:tabular-nums}
+table.kings{font-size:14px}
+table.kings td.kn{font:700 15px var(--display);white-space:nowrap}
+details.kd{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+details.kd summary{cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;list-style-position:inside}
+details.kd summary span{font:700 19px var(--display)}
+details.kd summary small{color:var(--muted);font-size:13px}
+details.kd table{border-radius:0;border-left:0;border-right:0}
+details.kd .kl{margin:0;padding:10px 16px;font-size:14px}
+@media (max-width:600px){ol.db li{grid-template-columns:minmax(0,1fr);gap:0}table.kings td.kn{white-space:normal}}
+.tools .btn{min-height:40px;font-size:14px;padding:8px 12px}
+.toast{font-size:13px;color:var(--patina);align-self:center}
+
+/* Niên biểu */
+.tl{padding-block:20px 56px}
+.tl section{margin-bottom:28px}
+.tl h3{font:800 26px/1.1 var(--display);margin:0 0 2px;display:flex;gap:10px;align-items:center}
+.tl h3 i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.tl .rng{color:var(--muted);font-size:14px;margin:0 0 12px}
+.tl ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.tl li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;padding:8px 0 8px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--bronze)}
+.tl .ty{font:600 14px var(--ui);color:var(--bronze);font-variant-numeric:tabular-nums}
+.tl a{font:700 17px var(--display);color:var(--ink);text-decoration:none}
+.tl a:hover{color:var(--bronze)}
+.tl .tsum{display:block;font-size:14px;color:var(--muted)}
+
+/* Triều đại & nguồn */
+.page{padding-block:20px 56px}
+.page h2{font:800 clamp(28px,3.4vw,40px)/1.1 var(--display);margin:0 0 8px}
+.page .intro{color:var(--muted);max-width:70ch;margin:0 0 20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--ui);color:var(--muted);background:var(--bg)}
+td.nm a{font:700 16px var(--display);color:var(--ink)}
+td.yy{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--bronze);font-weight:600}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.src{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.src h4{margin:0 0 4px;font:700 18px/1.25 var(--display)}
+.src .by{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+.src p{margin:0;font-size:14.5px}
+.src .used{font-size:13px;color:var(--muted);margin-top:8px}
+.tierbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 26px}
+.tierbox div{border-top:3px solid currentColor;padding-top:8px}
+.tierbox b{display:block;font:700 17px var(--display)}
+.tierbox span{color:var(--ink);font-size:14.5px}
+.disclaim{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;max-width:80ch;margin-top:26px}
+/* Hôm nay */
+.today{padding-block:22px 56px;display:flex;flex-direction:column;gap:26px}
+.dayhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.dayhead h2{font:800 clamp(26px,3.2vw,38px)/1.1 var(--display);margin:0}
+.dayhead .dt{color:var(--bronze);font:600 15px var(--ui);margin-top:4px}
+.daynav{display:flex;gap:6px;flex-wrap:wrap}
+.daynav .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feat{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,50,44,.45);transition:transform .2s ease,box-shadow .2s ease}
+@media (prefers-reduced-motion:no-preference){.feat:hover{transform:translateY(-3px);box-shadow:0 16px 34px -16px rgba(20,50,44,.55)}}
+.feat .fimg{display:block;position:relative;aspect-ratio:16/9;max-height:300px;width:100%;overflow:hidden;background:#1a2e29}
+.feat .fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.feat .kick{position:absolute;left:12px;top:12px;background:var(--bronze);color:#fff8ec;font:600 12.5px var(--ui);padding:5px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.feat .kick.per{background:var(--patina)}
+.feat .fb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.feat h3{font:800 clamp(22px,2.3vw,28px)/1.15 var(--display);margin:0;text-wrap:balance}
+.feat h3 a{color:var(--ink);text-decoration:none}
+.feat .fy{color:var(--bronze);font:600 14px var(--ui)}
+.feat p{margin:0;font:400 15.5px/1.6 var(--text)}
+.feat ul{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.feat ul li{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:10px;border-top:1px dashed var(--line);padding-top:4px}
+.feat ul b{color:var(--bronze);font-weight:600}
+.fdrum{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,#2a5d51,#0b221e)}
+.fdrum img{position:absolute;width:78%;aspect-ratio:1;height:auto;object-fit:contain;opacity:.35}
+.fdrum b{position:relative;font:800 clamp(22px,3vw,32px)/1.15 var(--display);color:#fff4dc;text-align:center;padding:0 24px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.feat ul.nbl li{display:block;padding-left:18px;position:relative}
+.feat ul.nbl li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--bronze);transform:rotate(45deg)}
+.poem{margin:0 0 18px;max-width:640px;padding:22px 26px;border-radius:14px;background:color-mix(in srgb,var(--bronze) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--bronze) 30%,transparent);position:relative}
+.poem figcaption{font:600 14px var(--ui);color:var(--bronze);margin-bottom:12px}
+.poem figcaption b{font:700 18px var(--display);color:var(--ink)}
+.poem blockquote{margin:0;padding-left:16px;border-left:3px solid var(--bronze);display:flex;flex-direction:column;gap:2px;font:italic 400 17px/1.75 var(--text)}
+.poem .pn{margin:14px 0 0;font-size:14px;color:var(--muted);line-height:1.55}
+.poem dl.pg{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 12px;font-size:13.5px}
+.poem dl.pg dt{font-weight:600;font-style:italic}.poem dl.pg dd{margin:0;color:var(--muted)}
+@media (max-width:600px){.poem{padding:16px}.poem dl.pg{grid-template-columns:minmax(0,1fr)}.poem dl.pg dd{margin-bottom:6px}}
+.nb{margin:0 0 22px;padding:16px 18px 14px;border-radius:14px;max-width:72ch;background:linear-gradient(135deg,color-mix(in srgb,var(--patina) 12%,var(--paper)),var(--paper));border:1px solid color-mix(in srgb,var(--patina) 35%,transparent)}
+.nb h4{margin:0 0 8px;font:700 17px var(--display);color:var(--patina)}
+.nb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.nb li{position:relative;padding-left:22px;font:400 15.5px/1.55 var(--text)}
+.nb li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;background:var(--bronze);transform:rotate(45deg);border-radius:1px}
+.feat .go{margin-top:auto;align-self:flex-start;font-weight:600;text-decoration:none;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px}
+.feat .go:hover{border-color:var(--bronze)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box h3{font:800 22px/1.2 var(--display);margin:0 0 4px}
+.box .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.ann{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ann li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.ann .yb{background:var(--bronze);color:#fff8ec;border-radius:10px;text-align:center;font:700 16px/1.1 var(--display);padding:8px 4px}
+.ann .yb small{display:block;font:500 11px var(--ui);opacity:.85;margin-top:2px}
+.ann a{font-weight:600;color:var(--ink);text-decoration:none}
+.ann a:hover{color:var(--bronze)}
+.ann span{display:block;font-size:14px;color:var(--muted)}
+.quiz .q{font:700 19px/1.35 var(--display);margin:4px 0 12px}
+.quiz .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quiz .opts button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:700 18px var(--display);cursor:pointer;font-variant-numeric:tabular-nums}
+.quiz .opts button:hover:not(:disabled){border-color:var(--bronze)}
+.quiz .opts button.ok{background:color-mix(in srgb,var(--patina) 22%,var(--paper));border-color:var(--patina)}
+.quiz .opts button.no{background:color-mix(in srgb,var(--seal) 18%,var(--paper));border-color:var(--seal)}
+.quiz .fb{margin-top:12px;font-size:14.5px;min-height:1.5em}
+.quiz .streak{float:right;font:600 13px var(--ui);color:var(--bronze)}
+.eras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.ecard{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:#1a2e29;text-align:left;color:#fff;box-shadow:0 8px 20px -14px rgba(0,0,0,.6)}
+.ecard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+@media (prefers-reduced-motion:no-preference){.ecard:hover img{transform:scale(1.06)}}
+.ecard span{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(5,15,12,.88));display:flex;flex-direction:column}
+.ecard b{font:700 16px/1.2 var(--display)}
+.ecard small{font-size:12px;opacity:.85}
+.ecard i{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.5);border-radius:999px;font:600 11.5px var(--ui);font-style:normal;padding:3px 8px}
+.sec-h{font:800 24px/1.2 var(--display);margin:0 0 12px}
+@media (max-width:760px){.feats,.duo{grid-template-columns:minmax(0,1fr)}}
+/* Ảnh nhỏ trong danh sách, hiệu ứng trang đọc */
+.item{display:flex;gap:10px;align-items:flex-start}
+.item .ic{flex:1;min-width:0}
+.item .th{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;margin-top:3px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){#reader>*{animation:rise .35s ease both}#reader>*:nth-child(n+4){animation-delay:.06s}}
+/* Hoạt ảnh: ảnh chân dung, ảnh tư liệu chuyển động chậm kiểu phim tài liệu (Ken Burns) */
+@media (prefers-reduced-motion:no-preference){
+  .feat .fimg img,.ph img{animation:kb 22s ease-in-out infinite alternate;transform-origin:50% 30%}
+  .ph-row .ph:nth-child(2) img{animation-delay:-7s}.ph-row .ph:nth-child(3) img{animation-delay:-14s}
+  .feat .kick{animation:glow 3.2s ease-in-out infinite}
+  .fdrum img{animation:spin 160s linear infinite}
+}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+@keyframes glow{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 4px rgba(226,176,106,.35),0 2px 10px rgba(0,0,0,.3)}}
+@keyframes rise{from{transform:translateY(8px)}to{transform:none}}
+/* Ảnh minh họa */
+.ph{margin:0 0 22px;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.ph img{display:block;width:100%;height:clamp(200px,34vw,380px);object-fit:cover}
+.ph.contain img{object-fit:contain;background:#2a2622}
+.ph-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:22px}
+.ph-row .ph{margin:0}
+.ph.portrait img{height:clamp(260px,32vw,360px);object-position:center 20%}
+.ph.solo{max-width:360px}
+.ph figcaption{padding:8px 12px;font-size:13px;color:var(--muted);line-height:1.45}
+.ph figcaption b{color:var(--ink);font-weight:500}
+.ph figcaption a{color:var(--muted)}
+.era img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+.banner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.banner img{width:100%;height:100%;min-height:190px;max-height:260px;object-fit:cover;display:block}
+.banner .bt{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.banner h3{font:800 clamp(24px,2.6vw,32px)/1.1 var(--display);margin:0}
+.banner p{margin:0;color:var(--muted);font-size:14.5px}
+.banner small{font-size:12px;color:var(--muted)}
+.tl .ph img{height:clamp(160px,24vw,260px)}
+.credits{width:100%;font-size:14px}
+.credits td:first-child{width:96px}
+.credits img{width:84px;height:56px;object-fit:cover;border-radius:6px;display:block}
+@media (max-width:700px){.banner{grid-template-columns:minmax(0,1fr)}.banner img{max-height:200px}}
+/* Phần Thế giới */
+:root{--globe:#2f6690}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--globe:#7fb2db}}
+:root[data-theme="dark"]{--globe:#7fb2db}
+.realm{display:flex;flex-wrap:wrap;gap:6px;padding-top:14px;align-items:center}
+.realm button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;min-height:42px;cursor:pointer;font:600 14.5px var(--ui)}
+.realm button small{font-weight:500;color:var(--muted);margin-left:4px}
+.realm button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.realm button[aria-pressed="true"] small{color:inherit;opacity:.75}
+.realm button[data-r="tg"][aria-pressed="true"],.realm button[data-tl="tg"][aria-pressed="true"]{background:var(--globe);border-color:var(--globe);color:#fff}
+.realm .other{border-style:dashed;color:var(--globe);background:transparent;font-weight:500}
+.tlrealm{padding:4px 0 12px}
+.chip.wchip{background:var(--globe);color:#fff;border-color:var(--globe)}
+.reader .when .kd{color:var(--muted);font-weight:500}
+.wban .bt h3{color:var(--globe)}
+.xlink{margin:26px 0 6px;padding:4px 18px 16px;border-radius:14px;max-width:76ch;border:1px solid color-mix(in srgb,var(--globe) 35%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--globe) 9%,var(--paper)),var(--paper))}
+.xlink h3{border-top:0;margin-top:12px;padding-top:0;color:var(--globe)}
+.xlink.to-tg h3{color:var(--globe)}
+.xl{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:10px}
+.xl li{border-left:3px solid var(--globe);padding-left:12px}
+.xl a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}
+.xl a img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.xl a .dot{width:12px;height:12px;border-radius:50%;background:var(--globe);flex:none;margin:0 4px}
+.xl a span{display:flex;flex-direction:column}
+.xl a b{font:700 17px/1.25 var(--display)}
+.xl a small{color:var(--bronze);font:600 12.5px var(--ui)}
+.xl a:hover b{color:var(--globe)}
+.xl p{margin:4px 0 0;font:400 15px/1.55 var(--text)}
+.xlink .xs{margin:8px 0 6px;font:600 13.5px var(--ui);color:var(--muted)}
+.xlink .rel a small{color:var(--muted)}
+.feat.wfeat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-color:color-mix(in srgb,var(--globe) 40%,var(--line))}
+.feat.wfeat .fimg{aspect-ratio:auto;max-height:none;min-height:260px;height:100%}
+.feat .kick.wk{background:var(--globe)}
+.feat .wvn{font-size:14.5px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--globe) 10%,var(--paper))}
+.feat .wvn b{color:var(--globe)}
+.tgb{font:600 11px var(--ui);font-style:normal;background:var(--globe);color:#fff;border-radius:4px;padding:1px 6px;vertical-align:2px}
+.ann li.w .yb{background:var(--globe)}
+.era.tagb{border-style:dashed;font-weight:600}
+/* Câu đố, ôn tập, nhắc hằng ngày */
+.qz .qtop{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.qtype{font:600 12px var(--ui);color:#fff;background:var(--patina);border-radius:999px;padding:3px 10px}
+.qn{font:600 12.5px var(--ui);color:var(--muted)}
+.quiz .q small{display:block;font:500 13px var(--ui);color:var(--muted);margin-top:4px}
+.quiz .q .qdt{display:inline-block;font:600 13px var(--ui);color:var(--bronze);margin-right:4px}
+.quiz .opts.long{grid-template-columns:minmax(0,1fr)}
+.quiz .opts.long button{font:600 15px/1.35 var(--ui);text-align:left;padding:10px 14px}
+.quiz .fb .memo{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--bronze) 10%,var(--paper));font-size:14px}
+.qnext{margin-top:12px;min-height:44px}
+.qprog{display:flex;gap:6px;margin:0 0 12px}
+.qprog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.qprog i.cur{background:var(--bronze)}.qprog i.ok{background:var(--patina)}.qprog i.no{background:var(--seal)}
+.qdone{font:400 17px var(--text);margin:6px 0 8px}.qdone b{font:800 26px var(--display);color:var(--patina)}
+.qrev{margin:0 0 12px;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.qrev li.ok::marker{color:var(--patina)}.qrev li.no::marker{color:var(--seal)}.qrev span{font-weight:600}
+.qmore{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.ontap .otbar{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.ontap .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ontap .chips button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;min-height:40px;cursor:pointer;font:500 14px var(--ui)}
+.ontap .chips button[aria-pressed="true"]{background:var(--patina);border-color:var(--patina);color:#fff}
+.ontap .chips button.fix{border-style:dashed;color:var(--seal)}
+.ontap .chips button.fix[aria-pressed="true"]{background:var(--seal);border-color:var(--seal);color:#fff}
+.ontap .chips button:disabled{opacity:.45;cursor:default}
+.otstat{font-size:14px;color:var(--muted);margin:4px 0 12px}
+.ontap .quiz{max-width:760px}
+.remind{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.remind .btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.remind .rmn{margin:0;font-size:14px;color:var(--muted);max-width:70ch}
+.bio{margin:0 0 18px;padding:14px 18px;border-radius:14px;max-width:76ch;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--patina)}
+.bio h4{margin:0 0 8px;font:700 17px var(--display);color:var(--patina)}
+.bio dl{margin:0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 14px}
+.bio dt{font:600 13.5px/1.6 var(--ui);color:var(--muted)}
+.bio dd{margin:0;font:400 15.5px/1.6 var(--text)}
+.ttbb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;max-width:80ch}
+.ttbb>div{padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+.ttbb h4{margin:0 0 6px;font:700 16px var(--display)}
+.ttbb .tt{border-top:3px solid var(--patina)}.ttbb .tt h4{color:var(--patina)}
+.ttbb .bb{border-top:3px solid var(--seal)}.ttbb .bb h4{color:var(--seal)}
+.ttbb ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font:400 15px/1.55 var(--text)}
+@media (max-width:600px){.bio dl{grid-template-columns:minmax(0,1fr);gap:2px}.bio dd{margin-bottom:8px}}
+.era.tagb[aria-pressed="true"]{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--paper))}
+.ctx{margin:0 0 18px;padding:14px 18px;border-radius:14px;max-width:72ch;background:color-mix(in srgb,var(--bronze) 7%,var(--paper));border-left:4px solid var(--bronze)}
+.ctx h4{margin:0 0 6px;font:700 17px var(--display);color:var(--bronze)}
+.ctx p{margin:0;font:400 15.5px/1.65 var(--text)}
+.ahg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;max-width:76ch}
+.ahg>div{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+.ahg h4{margin:0 0 6px;font:700 16px var(--display)}
+.ahq{border-top:3px solid var(--seal)!important}.ahq h4{color:var(--seal)}
+.aht{border-top:3px solid var(--globe)!important}.aht h4{color:var(--globe)}
+.ahg p{margin:0;font:400 15px/1.6 var(--text)}
+@media (max-width:760px){.feat.wfeat{grid-template-columns:minmax(0,1fr)}.feat.wfeat .fimg{aspect-ratio:16/9;min-height:0;max-height:240px}}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .list{position:static;max-height:none;overflow:visible}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .drum{width:110px;position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:18px;opacity:.9}
+  .hero{position:relative}
+  h1{padding-right:110px}
+}
+@media (max-width:600px){
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .lede{padding-right:0}
+  table{font-size:14px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-size:12.5px}
+}
+/* ===== Điện thoại: thanh điều hướng dưới, đầu trang gọn, danh sách và bài đọc tách màn hình ===== */
+.bnav{display:none}
+.mback{display:none}
+#rand .sm{display:none}
+@media (max-width:860px){
+  nav.tabs{display:none}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0f2a26;border-top:2px solid #b8742f;padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));box-shadow:0 -6px 18px rgba(0,0,0,.25)}
+  .realm{padding-top:10px}.realm button{flex:1 1 40%;padding:8px 8px;font-size:14px}.realm .other{flex-basis:100%}
+  .bnav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:6px 0;color:#a8bdb4;text-decoration:none;font:500 10.5px/1.1 var(--ui);white-space:nowrap;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
+  .bnav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .bnav a[aria-current="page"]{color:#f3d9a8}
+  .bnav a[aria-current="page"] svg{stroke:#e2b06a}
+  .hero{padding-block:14px 12px;position:relative}
+  .hero .wrap{display:block}
+  .hero .lede,.hero .hint{display:none}
+  .hero h1{font-size:26px;margin:4px 0 16px;padding-right:62px}
+  #rand .lg{display:none}#rand .sm{display:inline}
+  .feat ul li{grid-template-columns:minmax(0,84px) minmax(0,1fr);gap:8px}
+  .drum{position:absolute;width:52px;top:10px;right:max(14px,env(safe-area-inset-right,0px))}
+  .hero-bg{width:520px;right:-200px;opacity:.1}
+  .search{flex-wrap:nowrap}
+  .search input{flex:1 1 auto;min-height:44px;font-size:16px;padding:10px 12px}
+  .search .btn{min-height:44px;padding:8px 10px;font-size:14px;white-space:nowrap}
+  .qchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -14px 0;padding:0 14px;font-size:0}
+  .qchips::-webkit-scrollbar{display:none}
+  .qchips button{flex:none;font-size:13.5px}
+  .today{padding-block:16px 28px;gap:20px}
+  .dayhead h2{font-size:24px}
+  .daynav{width:100%}.daynav .btn{flex:1}
+  .feat h3{font-size:22px}
+  .feat .fimg{max-height:240px}
+  .box{padding:16px}
+  .ribbon{padding-block:10px 4px}
+  .filters{gap:6px}.filters select{flex:1;min-width:0}.count{width:100%;margin:0}
+  .main{gap:12px;padding-bottom:20px}
+  .list{gap:0}
+  .item{padding:11px 6px;border-radius:0;border-left:0;border-bottom:1px solid var(--line)}
+  .item .tt{font-size:16.5px}
+  body.m-read #v-tra-cuu .realm,body.m-read #v-tra-cuu .ribbon,body.m-read #v-tra-cuu .filters,body.m-read #banner,body.m-read #list{display:none}
+  body:not(.m-read) #reader{display:none}
+  article.reader{padding:12px 14px 18px;border-radius:12px;min-height:0}
+  .mback{display:inline-flex;align-items:center;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:6;margin:0 0 12px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--ui);box-shadow:0 4px 12px rgba(0,0,0,.12);cursor:pointer}
+  .reader h2{font-size:27px}
+  .reader .sum{font-size:16.5px}
+  .reader .body p{font-size:16.5px;line-height:1.7}
+  .ph img{height:clamp(200px,58vw,300px)}
+  .ph.portrait img{height:clamp(240px,80vw,360px)}
+  .ph.solo{max-width:none}
+  .tools{gap:6px}.tools .btn{flex:1 1 30%;padding:8px 6px;font-size:13.5px}
+  .tl li{padding-left:14px}
+  .page,.tl{padding-block:16px 28px}
+  footer{padding-bottom:8px}
+}
+
+/* đã đọc */
+.rdchip{display:inline-flex;align-items:center;gap:6px;margin:4px 0 8px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;font-size:13px}
+.rdchip.on{background:var(--patina);border-color:var(--patina);color:#fff}
+.rdbar{margin:28px 0 6px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:grid;gap:14px}
+.rdmsg{margin:0;font-size:14px;color:var(--muted)}
+.rdbtn{justify-self:start;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--patina);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.rdbtn.on{background:var(--patina);color:#fff}
+.rdst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.rdst>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:14px}
+.rdst b{font-size:20px;font-variant-numeric:tabular-nums}
+.rdst i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.rdst u{display:block;height:100%;background:var(--patina);border-radius:4px}
+.rdst small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.item.read .tt::after{content:" ✓";color:var(--patina)}
+.item.read .tt{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="hero-bg" src="img/trong-dong.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="drum" aria-hidden="true"><img src="img/trong-dong.webp" alt=""></div>
+    <div>
+      <h1>Bách Khoa Lịch sử</h1>
+      <p class="lede">Bách khoa thư tóm lược lịch sử Việt Nam từ thời tiền sử đến nay và lịch sử thế giới đối chiếu với các mốc của Việt Nam, kèm các đời tổng thống Hoa Kỳ và lãnh đạo Trung Quốc cận hiện đại. Mỗi mục ghi rõ nguồn: chính sử, bộ Lịch sử Việt Nam 15 tập của Viện Sử học, các công trình khảo cổ và văn kiện gốc, kèm mức độ chứng cứ.</p>
+      <form class="search" id="sf" role="search">
+        <input id="q" type="search" placeholder="Tìm: Bạch Đằng, Lê Lợi, 1288, chu nom…" autocomplete="off" aria-label="Tìm trong bách khoa thư">
+        <button class="btn" type="button" id="rand" aria-label="Mục ngẫu nhiên"><span class="lg">Mục ngẫu nhiên</span><span class="sm">Ngẫu nhiên</span></button>
+      </form>
+      <div class="hint">Gõ không dấu vẫn tìm được. Gõ một năm (ví dụ <b>938</b> hoặc <b>179 TCN</b>) để xem các sự kiện bao trùm năm đó.</div>
+      <div class="qchips" id="qchips">Tìm nhanh:
+        <button type="button">Bạch Đằng</button><button type="button">Quang Trung</button><button type="button">Lê Lợi</button><button type="button">Cần Vương</button><button type="button">Điện Biên Phủ</button><button type="button">1945</button><button type="button">Hồ Chí Minh</button><button type="button">Đổi Mới</button><button type="button" data-r="tg">Hốt Tất Liệt</button><button type="button" data-r="tg">Cách mạng Pháp</button><button type="button" data-r="tg">Chiến tranh Lạnh</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Các mục chính">
+  <div class="wrap">
+    <a href="#lo-trinh" data-v="lo-trinh">Lộ trình</a>
+    <a href="#hom-nay" data-v="hom-nay">Hôm nay</a>
+    <a href="#tra-cuu" data-v="tra-cuu">Tra cứu</a>
+    <a href="#the-gioi" data-v="the-gioi">Thế giới</a>
+    <a href="#on-tap" data-v="on-tap">Ôn tập</a>
+    <a href="#nien-bieu" data-v="nien-bieu">Niên biểu</a>
+    <a href="#trieu-dai" data-v="trieu-dai">Triều đại</a>
+    <a href="#nguon" data-v="nguon">Nguồn tham khảo</a>
+  </div>
+</nav>
+
+<main>
+  <div id="v-hom-nay" class="wrap today"></div>
+  <div id="v-tra-cuu" class="wrap" hidden>
+    <div class="realm" id="realm" aria-label="Chọn lịch sử Việt Nam hoặc thế giới"></div>
+    <div class="ribbon" id="ribbon" aria-label="Lọc theo thời kỳ"></div>
+    <div class="filters">
+      <label for="fk">Loại mục</label>
+      <select id="fk"></select>
+      <label for="fe">Chứng cứ</label>
+      <select id="fe"></select>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="banner"></div>
+    <div class="main">
+      <div class="list" id="list" aria-label="Danh sách mục từ"></div>
+      <article class="reader" id="reader" aria-live="polite"></article>
+    </div>
+  </div>
+  <div id="v-on-tap" class="wrap page ontap" hidden></div>
+  <div id="v-nien-bieu" class="wrap tl" hidden></div>
+  <div id="v-trieu-dai" class="wrap page" hidden></div>
+  <div id="v-nguon" class="wrap page" hidden></div>
+</main>
+
+<nav class="bnav" aria-label="Điều hướng nhanh">
+  <a href="#lo-trinh" data-v="lo-trinh"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Lộ trình</a>
+  <a href="#hom-nay" data-v="hom-nay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Hôm nay</a>
+  <a href="#tra-cuu" data-v="tra-cuu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Tra cứu</a>
+  <a href="#the-gioi" data-v="the-gioi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>Thế giới</a>
+  <a href="#on-tap" data-v="on-tap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.5"/><circle cx="12" cy="17" r=".6"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Ôn tập</a>
+  <a href="#nien-bieu" data-v="nien-bieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="6" r="2"/><circle cx="6" cy="13" r="2"/><circle cx="6" cy="19.5" r="1.5"/><path d="M10 6h10M10 13h8M10 19.5h6"/></svg>Niên biểu</a>
+  <a href="#trieu-dai" data-v="trieu-dai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11"/></svg>Triều đại</a>
+  <a href="#nguon" data-v="nguon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5zM20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Nguồn</a>
+</nav>
+
+<footer><div class="wrap">Nội dung do Claude biên soạn tóm lược từ các nguồn được dẫn ở từng mục. Khi trích dẫn học thuật, hãy đối chiếu nguyên văn và số trang trong ấn bản gốc.</div></footer>
+
+<script src="data-1.js"></script>
+<script src="data-2.js"></script>
+<script src="data-3.js"></script>
+<script src="data-4.js"></script>
+<script src="images.js"></script>
+<script src="data-5.js"></script>
+<script src="data-6.js"></script>
+<script src="data-7.js"></script>
+<script src="data-8.js"></script>
+<script src="data-9.js"></script>
+<script src="data-10.js"></script>
+<script src="data-11.js"></script>
+<script src="data-12.js"></script>
+<script src="images-2.js"></script>
+<script src="images-3.js"></script>
+<script src="images-4.js"></script>
+<script src="images-5.js"></script>
+<script src="images-6.js"></script>
+<script src="world-1.js"></script>
+<script src="world-2.js"></script>
+<script src="world-3.js"></script>
+<script src="world-4.js"></script>
+<script src="world-images.js"></script>
+<script src="world-5.js"></script>
+<script src="world-6.js"></script>
+<script src="world-7.js"></script>
+<script src="world-8.js"></script>
+<script src="world-images-2.js"></script>
+<script src="world-9.js"></script>
+<script src="world-10.js"></script>
+<script src="world-11.js"></script>
+<script src="world-images-3.js"></script>
+<script src="kings.js"></script>
+<script src="data-them.js"></script>
+<script>
+{
+const S = window.SU || { entries: [], periods: [], sources: {}, dynasties: [] };
+const E = S.entries;
+const P = Object.fromEntries(S.periods.map(p => [p.id, p]));
+/* Bảo vệ trước mục tự thêm bị thiếu ô: bỏ mục hỏng, điền giá trị mặc định cho ô trống */
+for (let i = E.length - 1; i >= 0; i--) {
+  const e = E[i];
+  if (!e || !e.id || !e.t || !P[e.p]) { console.warn("Bỏ qua mục không hợp lệ:", e); E.splice(i, 1); continue; }
+  e.b = [].concat(e.b || []); e.ev = [].concat(e.ev || []); e.src = [].concat(e.src || []);
+  e.s = e.s || ""; e.k = e.k || "su-kien"; if (typeof e.y !== "number") e.y = 0; e.yl = e.yl || String(e.y);
+}
+const byId = Object.fromEntries(E.map(e => [e.id, e]));
+/* Hai "miền": vn = lịch sử Việt Nam, tg = lịch sử thế giới (thời kỳ có tg: true) */
+const isW = e => !!(P[e.p] && P[e.p].tg);
+const realmOf = e => isW(e) ? "tg" : "vn";
+const PER_OF = r => S.periods.filter(p => !!p.tg === (r === "tg"));
+const RN = { vn: "Việt Nam", tg: "Thế giới" };
+/* Liên hệ chéo: mục thế giới ghi vn: [[id, giải thích]]; mục Việt Nam nhận lại danh sách ngược */
+const WLINK = {};
+E.forEach(e => { if (isW(e)) e.vn = (e.vn || []).map(x => [].concat(x)).filter(x => byId[x[0]]); (e.vn || []).forEach(([v, why]) => (WLINK[v] = WLINK[v] || []).push([e.id, why || ""])); });
+const KIND = { "su-kien": "Sự kiện", "nhan-vat": "Nhân vật", "trieu-dai": "Triều đại – nhà nước", "van-hoa": "Văn hóa", "khao-co": "Khảo cổ học", "dia-danh": "Di tích – địa danh", "van-ban": "Văn bản – luật", "chuyen-de": "Chuyên đề" };
+const EV = { "su-lieu": "Sử liệu thành văn", "khao-co": "Chứng cứ khảo cổ", "truyen-thuyet": "Có yếu tố truyền thuyết", "tranh-luan": "Còn tranh luận" };
+const TIER = { A: "Nguồn gốc", B: "Nghiên cứu", C: "Truyền thuyết" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fold = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+const foldChar = c => fold(c).slice(0, 1) || c;
+const IMG = S.images || {}, PIMG = S.periodImg || {}, EIMG = S.entryImg || {};
+const imgKey = e => e.img || EIMG[e.id] || null;
+const firstImg = e => { const k = imgKey(e); const f = k ? [].concat(k).find(x => IMG[x]) : null; return f || null; };
+function figure(key, prefix, cls) {
+  const m = IMG[key]; if (!m) return "";
+  const fit = m.fit === "contain" ? " contain" : "";
+  return `<figure class="ph${fit} ${cls || ""}"><img src="img/${key}.jpg" alt="${esc(m.cap)}" loading="lazy" style="object-position:${m.pos || "center"}"><figcaption>${prefix ? `<b>${esc(prefix)}</b> ` : ""}${esc(m.cap)}. ${m.page ? `Ảnh: ${esc(m.by)}, ${esc(m.lic)}, <a href="${esc(m.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>.` : `Ảnh: ${esc(m.by)}.`}</figcaption></figure>`;
+}
+const fy = y =>y < 0 ? (-y).toLocaleString("vi-VN") + " TCN" : String(y);
+
+const XT = S.extra || {}, KG = S.kings || {}, KF = S.kingsFor || {};
+E.forEach(e => { if (XT[e.id]) Object.assign(e, XT[e.id]); });
+function kingTable(k) {
+  const g = KG[k]; if (!g) return "";
+  return `<div class="scroll"><table class="kings stack"><thead><tr><th>Miếu hiệu / tôn hiệu</th><th>Tên húy</th><th>Niên hiệu</th><th>Trị vì</th><th>Ghi chú</th></tr></thead><tbody>${g.ds.map(r => `<tr><td class="kn" data-l="Hiệu">${esc(r[0])}</td><td data-l="Tên húy">${esc(r[1])}</td><td data-l="Niên hiệu">${esc(r[2])}</td><td class="yy" data-l="Trị vì">${esc(r[3])}</td><td data-l="Ghi chú">${esc(r[4])}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const kingText = k => KG[k] ? KG[k].ds.map(r => r.join(" ")).join(" ") : "";
+E.forEach(e => { e._h = fold([e.t, e.s, (e.nb || []).join(" "), (e.tho || []).map(t => t.tieude + " " + t.loi.join(" ")).join(" "), e.b.join(" "), e.yl, e.note || "", e.yn || "", e.kd || "", e.bc || "", e.ah ? (e.ah.qg || "") + " " + (e.ah.tg || "") : "", (e.tt || []).join(" "), (e.bb || []).join(" "), e.ts ? Object.values(e.ts).join(" ") : "", (e.cq || []).map(d => d.join(" ")).join(" "), (e.db || []).map(d => d.join(" ")).join(" "), kingText(KF[e.id])].join(" ")); e._t = fold(e.t); e._s = fold(e.s); });
+
+const st = { q: "", p: "", k: "", ev: "", cur: null, realm: "vn", tlr: "vn", tag: "" };
+try { const saved = JSON.parse(localStorage.getItem("suviet") || "{}"); if (saved.p && P[saved.p]) { st.p = saved.p; st.realm = P[saved.p].tg ? "tg" : "vn"; } } catch (_) {}
+/* Chuyên đề trong phần Thế giới */
+const TAGS = {
+  tc1: { ten: "Chuyên đề: Thế chiến I", c: "#7a5c3a", img: "w2-somme", mota: "Từ khủng hoảng 1914, các trận Marne, Gallipoli, Verdun, Somme đến đình chiến 1918, đại dịch cúm và lính thợ Việt Nam ở Pháp." },
+  tc2: { ten: "Chuyên đề: Thế chiến II", c: "#8a2f2f", img: "w2-yalta", mota: "Từ Munich 1938 tới Hiroshima, Nuremberg: các chiến dịch then chốt, Holocaust, các hội nghị Đồng minh, các nhà lãnh đạo và tác động tới Đông Dương." },
+  my: { ten: "Tổng thống Hoa Kỳ", c: "#2a4a8a", img: "w4-tong-thong", mota: "Bảng 47 nhiệm kỳ từ Washington đến nay và các mục chi tiết về những tổng thống tiêu biểu, đặc biệt các đời gắn với chiến tranh và hòa giải Việt – Mỹ: xuất thân, học vấn, thành tựu, bê bối, ảnh hưởng." },
+  tq: { ten: "Lãnh đạo Trung Quốc", c: "#a8302a", img: "w4-lanh-dao-tq", mota: "Từ Từ Hy Thái hậu, Lý Hồng Chương đến Tập Cận Bình: các Tổng Bí thư, Chủ tịch nước, Thủ tướng và những nhân vật then chốt, kèm quan hệ với Việt Nam." },
+  dd: { ten: "Thế giới đương đại", c: "#1d7874", img: "w2-bien-doi-khi-hau", mota: "Từ khi Chiến tranh Lạnh kết thúc đến nay: xung đột, khủng hoảng, toàn cầu hóa, biến đổi khí hậu, trí tuệ nhân tạo." }
+};
+function setRealm(r) {
+  if (st.realm === r) return false;
+  st.realm = r; st.cur = null; st.tag = "";
+  if (st.p && !!P[st.p].tg !== (r === "tg")) st.p = "";
+  drawRibbon(); return true;
+}
+
+
+
+/* Bộ lọc */
+$("#fk").innerHTML = `<option value="">Tất cả</option>` + Object.entries(KIND).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+$("#fe").innerHTML = `<option value="">Tất cả</option>` + Object.entries(EV).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+function drawRibbon() {
+  $("#ribbon").innerHTML = `<button class="era" data-p="" aria-pressed="${!st.p && !st.tag}"><i style="--c:var(--bronze)"></i>Mọi thời kỳ</button>` +
+    (st.realm === "tg" ? Object.entries(TAGS).map(([k, t]) => `<button class="era tagb" data-tag="${k}" aria-pressed="${st.tag === k}"><i style="--c:${t.c}"></i>${t.ten} <small>${E.filter(e => (e.tag || []).includes(k) && isW(e)).length} mục</small></button>`).join("") : "") +
+    PER_OF(st.realm).map(p => `<button class="era" data-p="${p.id}" aria-pressed="${st.p === p.id}" style="--c:${p.mau}">${PIMG[p.id] ? `<img src="img/${PIMG[p.id]}.jpg" alt="" loading="lazy">` : "<i></i>"}${esc(p.ten)} <small>${esc(p.khoang)} · <span class="rp">${rdPct(E.filter(e => e.p === p.id))[2]}%</span></small></button>`).join("");
+  drawBanner();
+}
+function drawBanner() {
+  const p = P[st.p], el = $("#banner");
+  if (st.tag && TAGS[st.tag]) {
+    const t = TAGS[st.tag], k = t.img, m = IMG[k], n = E.filter(e => (e.tag || []).includes(st.tag) && isW(e)).length;
+    el.innerHTML = `<div class="banner wban">${m ? `<img src="img/${k}.jpg" alt="${esc(m.cap)}">` : ""}<div class="bt"><h3>${t.ten}</h3><p>${n} mục · ${esc(t.mota)}</p>${m ? `<small>${esc(m.cap)}. Ảnh: ${esc(m.by)}, ${esc(m.lic)}.</small>` : ""}</div></div>`;
+    return;
+  }
+  if (!p && st.realm === "tg") {
+    const ws = E.filter(isW), n = ws.filter(e => imgKey(e)).length, k = "w-de-quoc-la-ma", m = IMG[k];
+    el.innerHTML = `<div class="banner wban">${m ? `<img src="img/${k}.jpg" alt="${esc(m.cap)}">` : ""}<div class="bt"><h3>Lịch sử thế giới</h3><p>${ws.length} mục trong ${PER_OF("tg").length} thời kỳ: cổ đại, trung đại, cận đại, hiện đại. Mỗi mục có khung <b>Liên hệ với lịch sử Việt Nam</b> chỉ ra các sự kiện cùng thời hoặc chịu ảnh hưởng ở nước ta.</p><small>Phân kỳ theo giáo trình Lịch sử thế giới của các trường Đại học Sư phạm. ${n} mục có ảnh minh họa.</small></div></div>`;
+    return;
+  }
+  if (!p) { el.innerHTML = ""; return; }
+  const k = PIMG[p.id], m = IMG[k], n = E.filter(e => e.p === p.id).length;
+  el.innerHTML = `<div class="banner">${m ? `<img src="img/${k}.jpg" alt="${esc(m.cap)}" style="object-position:${m.pos || "center"}${m.fit === "contain" ? ";object-fit:contain;background:#2a2622" : ""}">` : ""}
+    <div class="bt"><h3>${esc(p.ten)}</h3><p>${esc(p.khoang)} · ${n} mục</p>${m ? `<small>${esc(m.cap)}. Ảnh: ${esc(m.by)}, ${esc(m.lic)}.</small>` : ""}</div></div>`;
+}
+$("#ribbon").addEventListener("click", ev => {
+  const b = ev.target.closest(".era"); if (!b) return;
+  if (b.dataset.tag) { st.tag = st.tag === b.dataset.tag ? "" : b.dataset.tag; st.p = ""; st.cur = null; drawRibbon(); drawList(); return; }
+  st.tag = "";
+  st.p = b.dataset.p; try { localStorage.setItem("suviet", JSON.stringify({ p: st.p })); } catch (_) {}
+  drawRibbon(); drawList();
+});
+$("#fk").addEventListener("change", e => { st.k = e.target.value; drawList(); });
+$("#fe").addEventListener("change", e => { st.ev = e.target.value; drawList(); });
+const realmHash = () => st.realm === "tg" ? "the-gioi" : "tra-cuu";
+$("#q").addEventListener("input", e => { st.q = e.target.value; if (!results().length && results(otherRealm()).length) setRealm(otherRealm()); drawList(); if ($("#v-tra-cuu").hidden) { st.cur = null; drawList(); show(realmHash()); location.hash = realmHash(); } });
+$("#qchips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; $("#q").value = st.q = b.textContent; setRealm(b.dataset.r || "vn"); st.p = ""; drawRibbon(); st.cur = null; drawList(); const r = results(); if (r[0]) location.hash = "muc-" + r[0].id; });
+$("#realm").addEventListener("click", ev => { const b = ev.target.closest("button[data-r]"); if (!b) return; st.cur = null; location.hash = b.dataset.r === "tg" ? "the-gioi" : "tra-cuu"; });
+const otherRealm = () => st.realm === "tg" ? "vn" : "tg";
+function drawRealm() {
+  const o = otherRealm(), n = st.q.trim() ? results(o).length : 0;
+  $("#realm").innerHTML = ["vn", "tg"].map(r => `<button type="button" data-r="${r}" aria-pressed="${st.realm === r}">${r === "vn" ? "Lịch sử Việt Nam" : "Lịch sử thế giới"} <small>${E.filter(e => realmOf(e) === r).length}</small></button>`).join("") +
+    (n ? `<button type="button" class="other" data-r="${o}">Có ${n} kết quả bên ${RN[o]} →</button>` : "");
+}
+$("#sf").addEventListener("submit", e => { e.preventDefault(); const r = results(); if (r[0]) openEntry(r[0].id, true); });
+$("#rand").addEventListener("click", () => { const e = E[Math.floor(Math.random() * E.length)]; location.hash = "muc-" + e.id; });
+
+function parseYear(q) {
+  const m = fold(q).trim().match(/^(\d{1,4})\s*(tcn|trcn|bc)?$/);
+  return m ? (m[2] ? -Number(m[1]) : Number(m[1])) : null;
+}
+function results(realm) {
+  const q = st.q.trim(), yr = parseYear(q), toks = fold(q).split(/\s+/).filter(Boolean), R = realm || st.realm;
+  let r = E.filter(e => realmOf(e) === R && (realm || !st.p || e.p === st.p) && (realm || !st.tag || (e.tag || []).includes(st.tag)) && (!st.k || e.k === st.k) && (!st.ev || e.ev.includes(st.ev)));
+  if (yr !== null) {
+    r = r.filter(e => { const a = e.y, b = e.y2 ?? e.y; return (yr >= a && yr <= b) || e._h.includes(String(Math.abs(yr))); });
+    r.sort((a, b) => ((b.y2 ?? b.y) - b.y < 300 ? 1 : 0) - ((a.y2 ?? a.y) - a.y < 300 ? 1 : 0) || a.y - b.y);
+  } else if (toks.length) {
+    r = r.filter(e => toks.every(t => e._h.includes(t)));
+    r.forEach(e => e._sc = toks.reduce((s, t) => s + (e._t.includes(t) ? 10 : 0) + (e._s.includes(t) ? 3 : 0) + 1, 0) + (e._t.startsWith(toks[0]) ? 5 : 0));
+    r.sort((a, b) => b._sc - a._sc || a.y - b.y);
+  } else r.sort((a, b) => a.y - b.y || (a.y2 ?? a.y) - (b.y2 ?? b.y));
+  return r;
+}
+function mark(text) {
+  const toks = fold(st.q).split(/\s+/).filter(t => t.length > 1 && !/^\d+$/.test(t));
+  if (!toks.length) return esc(text);
+  const f = Array.from(text).map(foldChar).join(""), chars = Array.from(text), on = new Array(chars.length).fill(false);
+  toks.forEach(t => { let i = f.indexOf(t); while (i > -1) { for (let j = i; j < i + t.length; j++) on[j] = true; i = f.indexOf(t, i + t.length); } });
+  let out = "", open = false;
+  chars.forEach((c, i) => { if (on[i] && !open) { out += "<mark>"; open = true; } if (!on[i] && open) { out += "</mark>"; open = false; } out += esc(c); });
+  return out + (open ? "</mark>" : "");
+}
+function drawList() {
+  const r = results();
+  drawRealm();
+  $("#count").textContent = r.length + " mục";
+  $("#list").innerHTML = r.length ? r.map(e => { const k = firstImg(e); return `<button class="item" data-id="${e.id}" aria-current="${st.cur === e.id}">
+      <div class="ic"><div class="yr">${esc(e.yl)}</div><div class="tt">${mark(e.t)}</div><div class="ss">${mark(e.s)}</div></div>${k ? `<img class="th" src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${IMG[k].pos || "center"}">` : ""}</button>`; }).join("")
+    : `<div class="empty">Không tìm thấy mục nào. Thử bỏ bộ lọc thời kỳ, hoặc gõ từ khóa ngắn hơn.</div>`;
+  if ((!st.cur || !r.some(e => e.id === st.cur)) && r[0] && !location.hash.startsWith("#muc-")) renderEntry(r[0].id);
+  refreshRead();
+}
+const MQ = window.matchMedia("(max-width:860px)");
+$("#list").addEventListener("click", ev => { const b = ev.target.closest(".item"); if (b) { st.listY = window.scrollY; location.hash = "muc-" + b.dataset.id; } });
+$("#reader").addEventListener("click", ev => { if (ev.target.closest("#mback")) location.hash = realmHash(); });
+
+function srcLine(key) {
+  const [k, tap] = key.split(":"), s = S.sources[k]; if (!s) return esc(key);
+  const vol = tap && s.tap ? ", " + esc(s.tap[tap]) : (tap ? ", tập " + esc(tap) : "");
+  const link = s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, ""))}</a>` : "";
+  return `${esc(s.tacgia)}. <em>${esc(s.ten)}</em>${vol}. ${esc(s.xb)}.${link}<span class="tier tier-${s.tier}" title="${esc(TIER[s.tier])}">${s.tier}</span>`;
+}
+function citeText(e) {
+  return `"${e.t}". Bách Khoa Lịch sử (tóm lược). Nguồn chính: ` + e.src.map(k => { const [kk, tap] = k.split(":"), s = S.sources[kk]; return s ? s.ten + (tap ? (s.tap ? ", " + s.tap[tap] : ", tập " + tap) : "") : k; }).join("; ") + ".";
+}
+/* Khung liên hệ chéo Việt Nam ↔ thế giới: liên kết có giải thích + các mục cùng thời (tự động) */
+const overlap = (a, b) => a.y <= (b.y2 ?? b.y) && b.y <= (a.y2 ?? a.y);
+function linkBox(e) {
+  const w = isW(e), linked = w ? e.vn || [] : WLINK[e.id] || [], ids = new Set(linked.map(x => x[0]).concat(e.id));
+  const span = (e.y2 ?? e.y) - e.y;
+  const same = span > 400 ? [] : E.filter(x => realmOf(x) !== realmOf(e) && !ids.has(x.id) && ["su-kien", "trieu-dai", "van-ban"].includes(x.k) && ((x.y2 ?? x.y) - x.y) <= 400 && overlap(x, e))
+    .sort((a, b) => Math.abs(a.y - e.y) - Math.abs(b.y - e.y)).slice(0, 5).sort((a, b) => a.y - b.y);
+  if (!linked.length && !same.length) return "";
+  const thumb = x => { const k = firstImg(x); return k ? `<img src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${IMG[k].pos || "center"}">` : `<i class="dot"></i>`; };
+  return `<section class="xlink ${w ? "to-vn" : "to-tg"}"><h3>${w ? "Liên hệ với lịch sử Việt Nam" : "Thế giới cùng thời và liên quan"}</h3>
+    ${linked.length ? `<ul class="xl">${linked.map(([v, why]) => { const x = byId[v]; return `<li><a href="#muc-${v}">${thumb(x)}<span><b>${esc(x.t)}</b><small>${esc(x.yl)}</small></span></a>${why ? `<p>${esc(why)}</p>` : ""}</li>`; }).join("")}</ul>` : ""}
+    ${same.length ? `<p class="xs">${w ? "Ở Việt Nam cùng thời" : "Trên thế giới cùng thời"}:</p><div class="rel">${same.map(x => `<a href="#muc-${x.id}">${esc(x.t)} <small>${esc(x.yl)}</small></a>`).join("")}</div>` : ""}</section>`;
+}
+/* ---- Đã đọc: đánh dấu thủ công, tự đánh dấu khi đọc tới cuối mục, hiện % hoàn thành ---- */
+let RD = {}; try { RD = JSON.parse(localStorage.getItem("bk-read") || "{}") || {}; } catch (_) { RD = {}; }
+const saveRD = () => { try { localStorage.setItem("bk-read", JSON.stringify(RD)); } catch (_) {} };
+const rdPct = arr => { const n = arr.filter(x => RD[x.id]).length; return [n, arr.length, arr.length ? Math.round(n / arr.length * 100) : 0]; };
+function refreshRead() {
+  document.querySelectorAll(".item").forEach(b => b.classList.toggle("read", !!RD[b.dataset.id]));
+  const r = results(), [n, t, pc] = rdPct(r); const c = $("#count"); if (c) c.textContent = `${t} mục · đã đọc ${n} (${pc}%)`;
+  document.querySelectorAll(".era[data-p]").forEach(b => { const q = b.querySelector(".rp"); if (q) q.textContent = rdPct(E.filter(e => e.p === b.dataset.p))[2] + "%"; });
+}
+/* Tự ghi nhận đã đọc: cộng dồn thời gian mục đang mở trên màn hình (bỏ qua lúc khóa máy, chuyển ứng dụng) */
+const READ_MS = 5 * 60 * 1000;
+let RT = null;
+function readTimer(isCur, done, upd) {
+  if (RT) clearInterval(RT);
+  let acc = 0, t = Date.now();
+  RT = setInterval(() => {
+    if (!isCur()) { clearInterval(RT); RT = null; return; }
+    const now = Date.now(), d = now - t; t = now;
+    if (document.visibilityState === "visible" && d < 5000) acc += d;
+    if (upd) upd(acc);
+    if (acc >= READ_MS) { clearInterval(RT); RT = null; done(); }
+  }, 1000);
+}
+const leftMin = acc => Math.max(1, Math.ceil((READ_MS - acc) / 60000));
+function markUI(e) {
+  const box = $("#rdbar"), chip = $("#rdchip"); if (!box) return;
+  const draw = acc => {
+    const on = !!RD[e.id], p = P[e.p], [pn, pt, pp] = rdPct(E.filter(x => x.p === e.p)), rl = realmOf(e), [an, at, ap] = rdPct(E.filter(x => realmOf(x) === rl));
+    if (chip) { chip.className = "rdchip" + (on ? " on" : ""); chip.textContent = on ? "✓ Đã đọc" : `Đang đọc · còn khoảng ${leftMin(acc || 0)} phút`; }
+    box.innerHTML = `<p class="rdmsg">${on ? "✓ Mục này đã được ghi nhận là đã đọc." : `Ở lại mục này khoảng 5 phút, ứng dụng sẽ tự ghi nhận là đã đọc (còn khoảng ${leftMin(acc || 0)} phút).`}</p>
+      <div class="rdst"><div><span>${esc(p.ten)}</span><b>${pp}%</b><i><u style="width:${pp}%"></u></i><small>${pn}/${pt} mục</small></div>
+      <div><span>${rl === "tg" ? "Lịch sử thế giới" : "Lịch sử Việt Nam"}</span><b>${ap}%</b><i><u style="width:${ap}%"></u></i><small>${an}/${at} mục</small></div></div>`;
+  };
+  draw(0);
+  if (RD[e.id]) { if (RT) { clearInterval(RT); RT = null; } return; }
+  let lastMin = leftMin(0);
+  readTimer(() => st.cur === e.id && document.contains(box), () => { RD[e.id] = Date.now(); saveRD(); draw(); refreshRead(); }, acc => { const m = leftMin(acc); if (m !== lastMin) { lastMin = m; draw(acc); } });
+}
+function renderEntry(id) {
+  const e = byId[id]; if (!e) return;
+  st.cur = id; const p = P[e.p];
+  document.querySelectorAll(".item").forEach(b => b.setAttribute("aria-current", b.dataset.id === id));
+  $("#reader").innerHTML = `<button class="mback" id="mback" type="button">← Danh sách</button>
+    <div class="meta">${isW(e) ? `<span class="chip wchip">Thế giới</span>` : ""}<span class="chip">${esc(KIND[e.k] || e.k)}</span><span class="chip" style="border-color:${p.mau}">${esc(p.ten)}</span>
+      ${e.ev.map(v => `<span class="chip ev-${v}">${esc(EV[v])}</span>`).join("")}</div>
+    <span class="rdchip" id="rdchip"></span>
+    <h2>${esc(e.t)}</h2>
+    <div class="when">${esc(e.yl)}${e.kd ? ` · <span class="kd">Kinh đô, trung tâm: ${esc(e.kd)}</span>` : ""}</div>
+    ${(() => { const k = imgKey(e); if (!k) return e.k === "nhan-vat" ? `<figure class="ph portrait solo"><img src="img/${e.id}.jpg" alt="${esc(e.t)}" onerror="this.closest('figure').remove()"><figcaption>${esc(e.t)}. Ảnh do người dùng bổ sung.</figcaption></figure>` : figure(PIMG[e.p], "Minh họa thời kỳ " + p.ten + ":");
+       const ks = [].concat(k).filter(x => IMG[x]); return ks.length > 1 ? `<div class="ph-row">${ks.map(x => figure(x, "", "portrait")).join("")}</div>` : figure(ks[0], "", IMG[ks[0]] && IMG[ks[0]].portrait ? "portrait solo" : ""); })()}
+    <p class="sum">${esc(e.s)}</p>
+    ${e.ts ? `<div class="bio"><h4>Xuất thân, học vấn và sự nghiệp</h4><dl>${[["xt", "Xuất thân"], ["hv", "Học vấn"], ["sn", "Con đường sự nghiệp"], ["ht", e.y2 >= 2026 ? "Hiện nay" : "Những năm cuối đời"]].filter(([k]) => e.ts[k]).map(([k, l]) => `<dt>${l}</dt><dd>${esc(e.ts[k])}</dd>`).join("")}</dl></div>` : ""}
+    ${e.bc ? `<div class="ctx"><h4>Bối cảnh thời đại</h4><p>${esc(e.bc)}</p></div>` : ""}
+    ${e.nb ? `<div class="nb"><h4>Những nét nổi bật</h4><ul>${e.nb.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    <div class="body">${e.b.map(x => `<p>${esc(x)}</p>`).join("")}</div>
+    ${e.tho ? `<h3>Thơ văn tiêu biểu</h3>${e.tho.map(t => `<figure class="poem"><figcaption><b>${esc(t.tieude)}</b>${t.nam ? ` · ${esc(t.nam)}` : ""}${t.the ? ` · thể ${esc(t.the)}` : ""}</figcaption><blockquote>${t.loi.map(l => `<span>${esc(l)}</span>`).join("")}</blockquote>${t.chu ? `<p class="pn">${esc(t.chu)}</p>` : ""}${t.giai ? `<dl class="pg">${t.giai.map(g => `<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("")}</dl>` : ""}</figure>`).join("")}` : ""}
+    ${e.db ? `<h3>Diễn biến chính</h3><ol class="db">${e.db.map(d => `<li><span class="dt">${esc(d[0])}</span><span>${esc(d[1])}</span></li>`).join("")}</ol>` : ""}
+    ${e.tt || e.bb ? `<h3>Thành tựu và bê bối</h3><div class="ttbb">${e.tt ? `<div class="tt"><h4>Thành tựu nổi bật</h4><ul>${e.tt.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${e.bb ? `<div class="bb"><h4>Bê bối, sai lầm và tranh cãi</h4><ul>${e.bb.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}
+    ${e.ah ? `<h3>Ảnh hưởng đến quốc gia và thế giới</h3><div class="ahg">${e.ah.qg ? `<div class="ahq"><h4>Đối với quốc gia</h4><p>${esc(e.ah.qg)}</p></div>` : ""}${e.ah.tg ? `<div class="aht"><h4>Đối với thế giới</h4><p>${esc(e.ah.tg)}</p></div>` : ""}</div>` : ""}
+    ${e.yn ? `<h3>Ý nghĩa lịch sử</h3><div class="body"><p>${esc(e.yn)}</p></div>` : ""}
+    ${KF[e.id] ? `<h3>${esc(KG[KF[e.id]].ten)}: các đời vua, chúa</h3>${kingTable(KF[e.id])}` : ""}
+    ${e.cq ? `<h3>Người cầm quyền, nhân vật tiêu biểu</h3><div class="scroll"><table class="kings stack"><thead><tr><th>Tên</th><th>Thời gian</th><th>Ghi chú</th></tr></thead><tbody>${e.cq.map(r => `<tr><td class="kn" data-l="Tên">${esc(r[0])}</td><td class="yy" data-l="Thời gian">${esc(r[1])}</td><td data-l="Ghi chú">${esc(r[2] || "")}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${linkBox(e)}
+    ${e.note ? `<div class="note"><h4>Lưu ý sử học</h4><p>${esc(e.note)}</p></div>` : ""}
+    <h3>Nguồn tham khảo</h3>
+    <ol class="refs">${e.src.map(k => `<li>${srcLine(k)}</li>`).join("")}</ol>
+    ${(e.rel || []).filter(r => byId[r]).length ? `<h3>Mục liên quan</h3><div class="rel">${e.rel.filter(r => byId[r]).map(r => `<a href="#muc-${r}">${esc(byId[r].t)}</a>`).join("")}</div>` : ""}
+    <div class="rdbar" id="rdbar"></div>
+    <div class="tools"><button class="btn" id="cp">Sao chép trích dẫn</button><button class="btn" id="prev">← Mục trước</button><button class="btn" id="next">Mục sau →</button><span class="toast" id="toast"></span></div>`;
+  const ordered = E.filter(x => realmOf(x) === realmOf(e)).sort((a, b) => a.y - b.y), i = ordered.findIndex(x => x.id === id);
+  markUI(e);
+  $("#prev").disabled = i <= 0; $("#next").disabled = i >= ordered.length - 1;
+  $("#prev").onclick = () => { if (i > 0) location.hash = "muc-" + ordered[i - 1].id; };
+  $("#next").onclick = () => { if (i < ordered.length - 1) location.hash = "muc-" + ordered[i + 1].id; };
+  $("#cp").onclick = () => {
+    const t = citeText(e);
+    navigator.clipboard.writeText(t).then(() => $("#toast").textContent = "Đã sao chép trích dẫn.", () => $("#toast").textContent = t);
+  };
+}
+function openEntry(id, scroll) {
+  renderEntry(id); show(realmOf(byId[id]) === "tg" ? "the-gioi" : "tra-cuu");
+  if (MQ.matches) window.scrollTo(0, Math.max(0, $("#v-tra-cuu").offsetTop - 6));
+}
+
+/* Niên biểu */
+function drawTimeline() {
+  const R = st.tlr, ps = PER_OF(R), n = E.filter(e => realmOf(e) === R).length;
+  $("#v-nien-bieu").innerHTML = `<div class="page" style="padding-bottom:0"><h2>Niên biểu ${R === "tg" ? "lịch sử thế giới" : "lịch sử Việt Nam"}</h2><div class="realm tlrealm">${["vn", "tg"].map(r => `<button type="button" data-tl="${r}" aria-pressed="${R === r}">${r === "vn" ? "Việt Nam" : "Thế giới"}</button>`).join("")}</div><p class="intro">${n} mục xếp theo thời gian, chia theo ${ps.length} thời kỳ lớn. Bấm vào tên mục để đọc chi tiết.</p></div>` +
+    ps.map(p => {
+      const es = E.filter(e => e.p === p.id).sort((a, b) => a.y - b.y); if (!es.length) return "";
+      return `<section style="--c:${p.mau}"><h3><i></i>${esc(p.ten)}</h3><p class="rng">${esc(p.khoang)} · ${es.length} mục</p>${figure(PIMG[p.id])}<ul>${es.map(e => `<li><span class="ty">${esc(e.yl)}</span><span><a href="#muc-${e.id}">${esc(e.t)}</a><span class="tsum">${esc(e.s)}</span></span></li>`).join("")}</ul></section>`;
+    }).join("");
+  document.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => { st.tlr = b.dataset.tl; drawTimeline(); });
+}
+/* Triều đại */
+function drawDynasties() {
+  $("#v-trieu-dai").innerHTML = `<h2>Các triều đại và nhà nước</h2>
+    <p class="intro">Bảng tóm tắt các vương triều độc lập theo cách phân kỳ của chính sử và bộ Lịch sử Việt Nam 15 tập. Niên đại các triều trước thế kỷ X mang tính ước định.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Triều đại</th><th>Niên đại</th><th>Người sáng lập</th><th>Quốc hiệu</th><th>Kinh đô</th><th>Chứng cứ</th></tr></thead><tbody>
+    ${S.dynasties.map(d => `<tr><td class="nm" data-l="Triều đại"><a href="#muc-${d.id}">${esc(d.ten)}</a></td><td class="yy" data-l="Niên đại">${esc(d.nam)}</td><td data-l="Sáng lập">${esc(d.sangLap)}</td><td data-l="Quốc hiệu">${esc(d.quochieu)}</td><td data-l="Kinh đô">${esc(d.kinhdo)}</td><td data-l="Chứng cứ"><span class="chip ev-${d.ev}">${esc(EV[d.ev])}</span></td></tr>`).join("")}
+    </tbody></table></div>
+    <h2 style="margin-top:36px">Các đời vua, chúa</h2>
+    <p class="intro">Miếu hiệu, tên húy, niên hiệu và năm trị vì theo Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục và Đại Nam thực lục. Bấm vào từng triều để mở.</p>
+    ${Object.entries(KG).map(([k, g], i) => `<details class="kd"${i === 0 ? " open" : ""}><summary><span>${esc(g.ten)}</span><small>${g.ds.length} đời · ${esc(g.ds[0][3].split(" – ")[0])} – ${esc(g.ds[g.ds.length - 1][3].split(" – ").pop())}</small></summary>${kingTable(k)}<p class="kl"><a href="#muc-${g.entry}">Đọc mục ${esc(byId[g.entry] ? byId[g.entry].t : g.ten)} →</a></p></details>`).join("")}
+    <h2 style="margin-top:36px">Đế quốc, triều đại và tổ chức trên thế giới</h2>
+    <p class="intro">Các nhà nước, triều đại lớn trong phần Lịch sử thế giới, xếp theo thời gian. Trong từng mục có bảng người cầm quyền tiêu biểu và khung liên hệ với lịch sử Việt Nam.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Tên</th><th>Niên đại</th><th>Kinh đô, trung tâm</th><th>Người cầm quyền tiêu biểu</th><th>Liên hệ Việt Nam</th></tr></thead><tbody>
+    ${E.filter(e => isW(e) && e.k === "trieu-dai").sort((a, b) => a.y - b.y).map(e => `<tr><td class="nm" data-l="Tên"><a href="#muc-${e.id}">${esc(e.t)}</a></td><td class="yy" data-l="Niên đại">${esc(e.yl)}</td><td data-l="Kinh đô">${esc(e.kd || "")}</td><td data-l="Cầm quyền">${esc((e.cq || []).slice(0, 3).map(r => r[0]).join("; "))}</td><td data-l="Liên hệ VN">${(e.vn || []).map(([v]) => `<a href="#muc-${v}">${esc(byId[v].t)}</a>`).join(", ")}</td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+/* Nguồn */
+function drawSources() {
+  const used = {}; E.forEach(e => e.src.forEach(k => { const kk = k.split(":")[0]; used[kk] = (used[kk] || 0) + 1; }));
+  const groups = ["A", "B", "C"].map(t => [t, Object.entries(S.sources).filter(([, s]) => s.tier === t)]);
+  const head = { A: "Tầng A — Nguồn gốc: chính sử, văn kiện, hồ sơ di sản", B: "Tầng B — Công trình nghiên cứu có thẩm định", C: "Tầng C — Truyền thuyết, dã sử" };
+  $("#v-nguon").innerHTML = `<h2>Nguồn tham khảo và cách đánh giá</h2>
+    <p class="intro">Mỗi mục từ dẫn tới các nguồn dưới đây. Nguồn được chia ba tầng theo độ tin cậy để người đọc biết thông tin đến từ đâu.</p>
+    <div class="tierbox"><div class="tier-A"><b>A · Nguồn gốc</b><span>Văn bản do triều đình, nhà nước hoặc tổ chức quốc tế ban hành; chính sử biên soạn gần sự kiện.</span></div>
+    <div class="tier-B"><b>B · Nghiên cứu</b><span>Công trình của Viện Sử học, Viện Khảo cổ học, giáo trình đại học, các bộ sử Cambridge, Oxford và bách khoa thư uy tín, đã đối chiếu nhiều nguồn.</span></div>
+    <div class="tier-C"><b>C · Truyền thuyết</b><span>Có giá trị văn hóa, giúp hiểu tâm thức dân tộc, nhưng không dùng làm bằng chứng sự kiện.</span></div></div>
+    ${groups.map(([t, list]) => `<h3 style="font:700 22px var(--display);margin:26px 0 12px">${head[t]}</h3><div class="src-grid">${list.map(([k, s]) => `<div class="src"><h4>${esc(s.ten)}<span class="tier tier-${s.tier}">${s.tier}</span></h4><p class="by">${esc(s.tacgia)} · ${esc(s.xb)}</p><p>${esc(s.mota)}</p>${s.tap ? `<p class="used">Gồm: ${Object.values(s.tap).map(esc).join("; ")}.</p>` : ""}<p class="used">Được dẫn ở ${used[k] || 0} mục${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">Trang chính thức</a>` : ""}</p></div>`).join("")}</div>`).join("")}
+    <h3 style="font:700 22px var(--display);margin:30px 0 8px">Nguồn ảnh minh họa</h3>
+    <p class="intro">Toàn bộ ảnh lấy từ Wikimedia Commons, kho ảnh tự do của Wikipedia, với giấy phép cho phép sử dụng lại (phạm vi công cộng, CC0, CC BY, CC BY-SA). Ảnh từ kết quả tìm kiếm Google phần lớn thuộc bản quyền của báo chí, bảo tàng hoặc cá nhân nên không được dùng.</p>
+    <div class="scroll"><table class="credits stack"><thead><tr><th>Ảnh</th><th>Nội dung</th><th>Tác giả</th><th>Giấy phép</th></tr></thead><tbody>
+    ${Object.entries(IMG).map(([k, m]) => `<tr><td data-l="Ảnh"><img src="img/${k}.jpg" alt="" loading="lazy"></td><td data-l="Nội dung"><a href="${esc(m.page)}" target="_blank" rel="noopener">${esc(m.cap)}</a></td><td data-l="Tác giả">${esc(m.by)}</td><td data-l="Giấy phép">${esc(m.lic)}</td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="disclaim"><b>Về độ chính xác.</b> Các mục là bản tóm lược do Claude biên soạn, dựa trên hiểu biết về những công trình nêu trên; ứng dụng không trích số trang và không thay thế bản gốc. Khi viết luận văn, bài giảng hay bài báo, hãy tra nguyên văn trong các ấn bản đã dẫn, ưu tiên bộ <em>Lịch sử Việt Nam</em> 15 tập (NXB Khoa học xã hội, 2017) và bản dịch <em>Đại Việt sử ký toàn thư</em> của NXB Khoa học xã hội. Những điểm sử học còn bàn cãi được ghi trong khung "Lưu ý sử học" ở từng mục.</div>`;
+}
+
+/* Hôm nay: mỗi ngày một sự kiện, một nhân vật, ngày này năm xưa, câu đố */
+const DOW = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
+let dayOff = 0;
+const byIdSort = (a, b) => a.id < b.id ? -1 : 1;
+const POOL_EV = E.filter(e => !isW(e) && e.k === "su-kien" && e.y > -800).sort(byIdSort);
+const POOL_PER = E.filter(e => !isW(e) && e.k === "nhan-vat").sort(byIdSort);
+const POOL_W = E.filter(isW).sort(byIdSort);
+const QUIZ = E.filter(e => e.y > 0 && (e.y2 == null || e.y2 === e.y) && !["nhan-vat", "khao-co", "chuyen-de"].includes(e.k)).sort(byIdSort);
+const ANN = [];
+E.forEach(e => {
+  const seen = new Set();
+  const scan = (txt, label) => { for (const m of String(txt).matchAll(/(?:^|[^\d\/])(\d{1,2})\/(\d{1,2})\/(\d{3,4})/g)) { const d = +m[1], mo = +m[2], y = +m[3]; const key = d + "/" + mo + "/" + y; if (d < 1 || d > 31 || mo < 1 || mo > 12 || seen.has(key)) continue; seen.add(key); ANN.push({ d, m: mo, y, id: e.id, label }); } };
+  scan(e.yl, e.t); (e.db || []).forEach(x => scan(x[0], x[1]));
+});
+const pick = (pool, n, salt) => pool[(((n * 7919 + salt) % pool.length) + pool.length) % pool.length];
+function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function featCard(e, label, cls) {
+  const k = firstImg(e) || (e.k === "nhan-vat" ? null : PIMG[e.p]), m = IMG[k];
+  return `<article class="feat"><a class="fimg" href="#muc-${e.id}">${m ? `<img src="img/${k}.jpg" alt="${esc(m.cap)}" style="object-position:${m.pos || "center"}${m.fit === "contain" ? ";object-fit:contain" : ""}">` : `<span class="fdrum"><img src="img/trong-dong.webp" alt=""><b>${esc(e.t)}</b></span>`}<span class="kick ${cls}">${label}</span></a>
+    <div class="fb"><h3><a href="#muc-${e.id}">${esc(e.t)}</a></h3><div class="fy">${esc(e.yl)} · ${esc(P[e.p].ten)}</div><p>${esc(e.s)}</p>
+    ${e.nb ? `<ul class="nbl">${e.nb.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : e.db ? `<ul>${e.db.slice(0, 3).map(d => `<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join("")}</ul>` : `<p>${esc(e.b[0].length > 240 ? e.b[0].slice(0, 240).replace(/\s\S*$/, "") + "…" : e.b[0])}</p>`}
+    <a class="go" href="#muc-${e.id}">Đọc toàn bộ →</a></div></article>`;
+}
+function wCard(e, onDay) {
+  if (!e) return "";
+  const k = firstImg(e) || PIMG[e.p], m = IMG[k], v = (e.vn || [])[0];
+  return `<article class="feat wfeat"><a class="fimg" href="#muc-${e.id}">${m ? `<img src="img/${k}.jpg" alt="${esc(m.cap)}" style="object-position:${m.pos || "center"}${m.fit === "contain" ? ";object-fit:contain" : ""}">` : ""}<span class="kick wk">${onDay ? "Thế giới: ngày này năm xưa" : "Thế giới hôm nay"}</span></a>
+    <div class="fb"><h3><a href="#muc-${e.id}">${esc(e.t)}</a></h3><div class="fy">${esc(e.yl)} · ${esc(P[e.p].ten)}</div><p>${esc(e.s)}</p>
+    ${e.db ? `<ul>${e.db.slice(0, 3).map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul>` : ""}
+    ${v ? `<p class="wvn"><b>Liên hệ Việt Nam:</b> <a href="#muc-${v[0]}">${esc(byId[v[0]].t)}</a>. ${esc(v[1] || "")}</p>` : ""}
+    <a class="go" href="#muc-${e.id}">Đọc toàn bộ →</a></div></article>`;
+}
+/* ===== CÂU ĐỐ LIÊN HỆ KIẾN THỨC: 6 dạng câu sinh từ dữ liệu, kèm mẹo nhớ ===== */
+const QT = { nam: "Năm nào?", thuoc: "Mốc này thuộc mục nào?", lienhe: "Liên hệ Việt Nam – Thế giới", truoc: "Cái nào trước, cái nào sau?", nhanvat: "Đoán nhân vật", cungthoi: "Cùng thời điểm" };
+const DBQ = [];
+E.forEach(e => (e.db || []).forEach(([t, x]) => {
+  if (/TCN|thế kỷ|khoảng/i.test(t)) return;
+  const ys = (String(t).match(/\d{3,4}/g) || []).filter(v => +v >= 100);
+  if (ys.length !== 1 || +ys[0] > 2026) return;
+  DBQ.push({ id: e.id, t, x, y: +ys[0] });
+}));
+const LINKS = []; E.forEach(w => { if (isW(w)) (w.vn || []).forEach(([v, why]) => LINKS.push({ w: w.id, v, why: why || "" })); });
+const SHORT = E.filter(e => e.y > 0 && e.k !== "nhan-vat" && e.k !== "chuyen-de" && ((e.y2 ?? e.y) - e.y) <= 3);
+const PAIRS = []; SHORT.filter(e => !isW(e)).forEach(a => SHORT.filter(b => isW(b) && Math.abs(b.y - a.y) <= 1).forEach(b => PAIRS.push([a.id, b.id])));
+const PERS = E.filter(e => e.k === "nhan-vat" && (e.nb || e.ts));
+const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pickR = (a, r) => a[Math.floor(r() * a.length)];
+const inR = (e, R) => !R || R === "all" || realmOf(e) === R;
+function memo(e) {
+  if (!e || e.y <= 0) return "";
+  const o = E.filter(x => realmOf(x) !== realmOf(e) && x.k !== "nhan-vat" && x.k !== "chuyen-de" && ((x.y2 ?? x.y) - x.y) <= 5 && Math.abs(x.y - e.y) <= 1).sort((a, b) => Math.abs(a.y - e.y) - Math.abs(b.y - e.y))[0];
+  return o ? `<span class="memo"><b>Mẹo nhớ:</b> khoảng năm ${e.y}, ${isW(o) ? "trên thế giới" : "ở Việt Nam"} có «<a href="#muc-${o.id}">${esc(o.t)}</a>» (${esc(o.yl)}).</span>` : "";
+}
+function distract(e, n, r, pool) {
+  const near = pool.filter(x => x.id !== e.id && Math.abs(x.y - e.y) < 400);
+  return shuf(near.length >= n ? near : pool.filter(x => x.id !== e.id), r).slice(0, n);
+}
+function mkOpts(right, wrong, r) { const all = shuf([right, ...wrong], r); return { opts: all.map(x => x.t), ans: all.indexOf(right) }; }
+const GEN = {
+  nam(r, R, F) {
+    const pool = DBQ.filter(d => inR(byId[d.id], R) && (!F || F.has(d.id))); if (!pool.length) return null;
+    const d = pickR(pool, r), e = byId[d.id], s = new Set([d.y]); let g = 0;
+    while (s.size < 4 && g++ < 300) { const span = d.y > 1800 ? 12 : d.y > 1000 ? 40 : 80; const off = Math.round((r() * 2 - 1) * span); const v = d.y + (Math.abs(off) < 2 ? off + 3 : off); if (v > 0 && v <= 2026) s.add(v); }
+    const opts = [...s].sort((a, b) => a - b), txt = String(d.x).split(String(d.y)).join("…");
+    return { type: "nam", q: `«${esc(txt)}» gắn với năm nào?<small>Trong mục: ${esc(e.t)}</small>`, opts: opts.map(String), ans: opts.indexOf(d.y), hint: `${esc(d.t)}. ${memo({ ...e, y: d.y })}`, read: e.id, ids: [e.id] };
+  },
+  thuoc(r, R, F) {
+    const pool = DBQ.filter(d => inR(byId[d.id], R) && (!F || F.has(d.id))); if (!pool.length) return null;
+    const d = pickR(pool, r), e = byId[d.id];
+    const o = mkOpts(e, distract(e, 3, r, E.filter(x => realmOf(x) === realmOf(e) && x.k !== "chuyen-de")), r);
+    return { type: "thuoc", q: `<span class="qdt">${esc(d.t)}</span> «${esc(d.x)}» — mốc này thuộc mục nào?`, ...o, long: true, hint: `${esc(e.s)} ${memo({ ...e, y: d.y })}`, read: e.id, ids: [e.id] };
+  },
+  lienhe(r, R, F) {
+    const pool = LINKS.filter(l => !F || F.has(l.w) || F.has(l.v)); if (!pool.length) return null;
+    const l = pickR(pool, r), w = byId[l.w], v = byId[l.v], toVN = r() < 0.6, right = toVN ? v : w;
+    const linked = new Set(LINKS.filter(x => toVN ? x.w === w.id : x.v === v.id).map(x => toVN ? x.v : x.w));
+    const o = mkOpts(right, distract(right, 3, r, E.filter(x => realmOf(x) === realmOf(right) && !linked.has(x.id) && x.k !== "chuyen-de")), r);
+    return { type: "lienhe", q: toVN ? `Điều gì ở Việt Nam liên quan đến «${esc(w.t)}» (${esc(w.yl)})?` : `Sự kiện hay nhân vật thế giới nào liên quan đến «${esc(v.t)}» (${esc(v.yl)})?`, ...o, long: true, hint: esc(l.why), read: right.id, ids: [w.id, v.id] };
+  },
+  truoc(r, R, F) {
+    const pool = SHORT.filter(e => inR(e, R)); if (pool.length < 8) return null;
+    const pk = [], base = F ? SHORT.filter(e => F.has(e.id)) : []; let g = 0;
+    if (base.length) pk.push(pickR(base, r));
+    while (pk.length < 4 && g++ < 400) { const c = pickR(pool, r); if (pk.every(x => x.id !== c.id && Math.abs(x.y - c.y) >= 8)) pk.push(c); }
+    if (pk.length < 4) return null;
+    const late = r() < 0.4, right = pk.slice().sort((a, b) => late ? b.y - a.y : a.y - b.y)[0];
+    const o = mkOpts(right, pk.filter(x => x !== right), r);
+    return { type: "truoc", q: `Sự kiện nào diễn ra <b>${late ? "muộn nhất" : "sớm nhất"}</b>?`, ...o, long: true, hint: "Thứ tự thời gian: " + pk.slice().sort((a, b) => a.y - b.y).map(x => `${esc(x.t)} (${esc(x.yl)})`).join(" → "), read: right.id, ids: pk.map(x => x.id) };
+  },
+  nhanvat(r, R, F) {
+    const pool = PERS.filter(e => inR(e, R) && (!F || F.has(e.id))); if (!pool.length) return null;
+    const e = pickR(pool, r), clues = [...(e.nb || []), ...(e.ts ? [e.ts.xt, e.ts.hv].filter(Boolean) : [])];
+    let c = pickR(clues, r); e.t.split(/[\s(),–-]+/).filter(w => w.length > 2).forEach(w => { c = c.split(w).join("…"); });
+    const o = mkOpts(e, distract(e, 3, r, PERS.filter(x => realmOf(x) === realmOf(e))), r);
+    return { type: "nhanvat", q: `Ai là người: «${esc(c)}»?`, ...o, long: true, hint: `${esc(e.t)} (${esc(e.yl)}). ${esc(e.s)}`, read: e.id, ids: [e.id] };
+  },
+  cungthoi(r, R, F) {
+    const pool = PAIRS.filter(p => !F || F.has(p[0]) || F.has(p[1])); if (!pool.length) return null;
+    const p = pickR(pool, r), toW = r() < 0.5, a = byId[toW ? p[0] : p[1]], b = byId[toW ? p[1] : p[0]];
+    const o = mkOpts(b, shuf(SHORT.filter(x => realmOf(x) === realmOf(b) && Math.abs(x.y - a.y) > 40), r).slice(0, 3), r);
+    return { type: "cungthoi", q: `Năm ${a.y}, ${isW(a) ? "trên thế giới" : "ở Việt Nam"} có «${esc(a.t)}». Cùng thời điểm đó, ${isW(b) ? "trên thế giới" : "ở Việt Nam"} diễn ra sự kiện nào?`, ...o, long: true, hint: `«${esc(b.t)}» (${esc(b.yl)}). Ghi nhớ hai sự kiện thành cặp giúp định vị thời gian dễ hơn.`, read: b.id, ids: [a.id, b.id] };
+  }
+};
+function makeQ(type, r, R, F) {
+  const types = type && type !== "mix" ? [type] : shuf(Object.keys(GEN), r);
+  for (let k = 0; k < 6; k++) for (const t of types) { const q = GEN[t](r, R, F); if (q && q.ans >= 0 && q.opts.length === 4 && new Set(q.opts).size === 4) return q; }
+  return null;
+}
+function rdS() { try { return JSON.parse(localStorage.getItem("bk-ontap") || "{}"); } catch (_) { return {}; } }
+function record(q, ok) {
+  const s = rdS(); s.done = (s.done || 0) + 1; s.ok = (s.ok || 0) + (ok ? 1 : 0); s.sai = s.sai || {};
+  q.ids.forEach(id => { if (ok) { if (s.sai[id] && --s.sai[id] <= 0) delete s.sai[id]; } else s.sai[id] = (s.sai[id] || 0) + 1; });
+  try { localStorage.setItem("bk-ontap", JSON.stringify(s)); } catch (_) {} return s;
+}
+function qCard(q, lbl) { return `<div class="qz"><div class="qtop"><span class="qtype">${QT[q.type]}</span>${lbl || ""}</div><div class="q">${q.q}</div><div class="opts${q.long ? " long" : ""}">${q.opts.map((o, j) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`; }
+function revealQ(root, q, j) {
+  root.querySelectorAll(".opts button").forEach((x, k) => { x.disabled = true; if (k === q.ans) x.classList.add("ok"); else if (k === j) x.classList.add("no"); });
+  const ok = j === q.ans;
+  root.querySelector(".fb").innerHTML = (ok ? "<b>Chính xác!</b> " : `<b>Chưa đúng.</b> Đáp án: ${esc(q.opts[q.ans])}. `) + q.hint + (q.read ? ` <a href="#muc-${q.read}">Đọc mục →</a>` : "");
+  return ok;
+}
+function nextBtn(root, label, fn) { const b = document.createElement("button"); b.className = "btn qnext"; b.type = "button"; b.textContent = label; b.onclick = fn; root.appendChild(b); }
+/* Câu đố của ngày: 5 câu cố định theo ngày */
+const DTYPES = ["lienhe", "nam", "cungthoi", "nhanvat", "truoc"];
+function dailyQs(n) { const r = rng(n * 97 + 13); return DTYPES.map(t => makeQ(t, r, "all")).filter(Boolean); }
+function rdD() { try { return JSON.parse(localStorage.getItem("bk-daily") || "{}"); } catch (_) { return {}; } }
+function drawDaily(n, isToday) {
+  const box = $("#dq"), qs = dailyQs(n), D0 = rdD(), old = readQuiz();
+  const sv = D0.day === n ? D0 : { day: n, a: [], streak: D0.streak ?? old.streak ?? 0, last: D0.last ?? old.lastOk };
+  const ans = isToday ? (sv.a || []).slice() : [];
+  const head = () => `<span class="streak">${sv.streak ? `Chuỗi: ${sv.streak} ngày` : ""}</span><h3>Câu đố của ngày</h3><p class="sub">5 câu liên hệ kiến thức, đổi mới mỗi ngày.</p>`;
+  const render = () => {
+    if (ans.length >= qs.length) {
+      const ok = ans.filter((j, k) => j === qs[k].ans).length;
+      box.innerHTML = head() + `<div class="qdone"><b>${ok}/${qs.length}</b> câu đúng${isToday ? " hôm nay" : ""}.</div><ol class="qrev">${qs.map((q, k) => `<li class="${ans[k] === q.ans ? "ok" : "no"}">${QT[q.type]}: <span>${esc(q.opts[q.ans])}</span></li>`).join("")}</ol><a class="btn qmore" href="#on-tap">Luyện thêm ở mục Ôn tập →</a>`;
+      return;
+    }
+    const i = ans.length, q = qs[i];
+    box.innerHTML = head() + `<div class="qprog">${qs.map((_, k) => `<i class="${k < ans.length ? (ans[k] === qs[k].ans ? "ok" : "no") : k === i ? "cur" : ""}"></i>`).join("")}</div>` + qCard(q, `<span class="qn">Câu ${i + 1}/${qs.length}</span>`);
+    const root = box.querySelector(".qz");
+    root.querySelectorAll(".opts button").forEach(b => b.onclick = () => {
+      const j = +b.dataset.j; record(q, revealQ(root, q, j)); ans.push(j);
+      if (isToday) { sv.a = ans.slice(); if (ans.length === qs.length && sv.done !== n) { sv.streak = (sv.last === n - 1 ? sv.streak || 0 : 0) + 1; sv.last = n; sv.done = n; } try { localStorage.setItem("bk-daily", JSON.stringify(sv)); } catch (_) {} }
+      nextBtn(root, ans.length < qs.length ? "Câu tiếp theo →" : "Xem kết quả", render);
+    });
+  };
+  render();
+}
+/* Mục Ôn tập */
+const OT = { mode: "mix", scope: "all", fix: false, n: 0, ok: 0 };
+const otStat = s => `Phiên này: <b>${OT.ok}/${OT.n}</b> đúng · Tổng cộng: ${s.ok || 0}/${s.done || 0} câu · Đang cần ôn lại: ${Object.keys(s.sai || {}).filter(id => byId[id]).length} mục`;
+function drawOnTap() {
+  const s = rdS(), nsai = Object.keys(s.sai || {}).filter(id => byId[id]).length;
+  $("#v-on-tap").innerHTML = `<h2>Ôn tập</h2><p class="intro">Câu đố sinh từ chính các mục trong bách khoa: năm của từng mốc, liên hệ Việt Nam – thế giới, sự kiện cùng thời, thứ tự trước sau, đoán nhân vật qua xuất thân và nét nổi bật. Sau mỗi câu có <b>mẹo nhớ</b> gắn sự kiện với một mốc cùng thời; câu trả lời sai được ghi lại để ôn lại sau.</p>
+    <div class="otbar"><div class="chips" id="otm">${[["mix", "Hỗn hợp"], ...Object.entries(QT)].map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${OT.mode === k && !OT.fix}">${v}</button>`).join("")}<button type="button" data-m="fix" class="fix" aria-pressed="${OT.fix}"${nsai ? "" : " disabled"}>Ôn câu sai (${nsai})</button></div>
+    <div class="chips" id="ots">${[["all", "Việt Nam và thế giới"], ["vn", "Chỉ Việt Nam"], ["tg", "Chỉ thế giới"]].map(([k, v]) => `<button type="button" data-s="${k}" aria-pressed="${OT.scope === k}">${v}</button>`).join("")}</div></div>
+    <div class="otstat">${otStat(s)}</div><section class="box quiz" id="otq"></section>`;
+  $("#otm").onclick = ev => { const b = ev.target.closest("button[data-m]"); if (!b) return; if (b.dataset.m === "fix") OT.fix = !OT.fix; else { OT.mode = b.dataset.m; OT.fix = false; } drawOnTap(); };
+  $("#ots").onclick = ev => { const b = ev.target.closest("button[data-s]"); if (!b) return; OT.scope = b.dataset.s; drawOnTap(); };
+  nextOT();
+}
+function nextOT() {
+  const s = rdS(), F = OT.fix ? new Set(Object.keys(s.sai || {}).filter(id => byId[id])) : null, seed = (Date.now() % 2147483647) + OT.n * 7919;
+  const q = makeQ(OT.fix ? "mix" : OT.mode, rng(seed), OT.fix ? "all" : OT.scope, F && F.size ? F : null) || makeQ("mix", rng(seed + 1), "all");
+  const box = $("#otq"); if (!q) { box.innerHTML = "<p>Chưa tạo được câu hỏi, hãy đổi dạng câu.</p>"; return; }
+  box.innerHTML = qCard(q, `<span class="qn">Câu ${OT.n + 1}</span>`); const root = box.querySelector(".qz");
+  root.querySelectorAll(".opts button").forEach(b => b.onclick = () => {
+    const ok = revealQ(root, q, +b.dataset.j); const s2 = record(q, ok); OT.n++; if (ok) OT.ok++;
+    $(".otstat").innerHTML = otStat(s2);
+    nextBtn(root, "Câu tiếp theo →", () => { nextOT(); box.scrollIntoView({ block: "nearest" }); });
+  });
+}
+/* Nhắc hằng ngày: thông báo (bản cài trên điện thoại qua https) và lịch nhắc .ics */
+const inFrame = (() => { try { return window.top !== window; } catch (_) { return true; } })();
+const canNotify = !inFrame && "Notification" in window && "serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:";
+if (!inFrame && "serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").then(r => r.update()).catch(() => {});
+function dayMsg(d) {
+  const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), per = pick(POOL_PER, n, 11);
+  const a = ANN.filter(x => x.d === d.getDate() && x.m === d.getMonth() + 1).sort((x, y) => x.y - y.y)[0];
+  return { title: `Lịch sử ngày ${d.getDate()}/${d.getMonth() + 1}`, body: `Nhân vật của ngày: ${per.t}.` + (a ? ` Ngày này năm ${a.y}: ${byId[a.id].t}.` : "") + " Mở để làm 5 câu đố của ngày." };
+}
+async function enableNotify(el) {
+  try {
+    const p = await Notification.requestPermission();
+    if (p !== "granted") { el.textContent = "Bạn chưa cho phép thông báo. Có thể bật lại trong phần cài đặt của trình duyệt."; return; }
+    const reg = await navigator.serviceWorker.ready; localStorage.setItem("bk-nhac", "1");
+    let per = false; try { if ("periodicSync" in reg) { await reg.periodicSync.register("bk-daily", { minInterval: 12 * 3600e3 }); per = true; } } catch (_) {}
+    const m = dayMsg(new Date()); await reg.showNotification(m.title, { body: m.body, icon: "icon-192.png", tag: "bk-daily", data: { url: "./#hom-nay" } });
+    el.textContent = per ? "Đã bật. Điện thoại sẽ hiện thông báo mỗi ngày (cần đã cài ứng dụng ra màn hình chính)." : "Đã bật thông báo thử. Trình duyệt này không hỗ trợ tự nhắc khi ứng dụng đóng; hãy dùng thêm lịch nhắc 365 ngày bên cạnh.";
+  } catch (e) { el.textContent = "Không bật được thông báo trên trình duyệt này."; }
+}
+function remindBox() {
+  return `<section class="box remind"><h3>Nhắc mỗi ngày</h3><p class="sub">Nhận "Nhân vật của ngày", "Ngày này năm xưa" và lời nhắc làm câu đố mỗi sáng.</p>
+    ${canNotify ? `<button class="btn" type="button" id="bnhac">${localStorage.getItem("bk-nhac") === "1" && Notification.permission === "granted" ? "Thông báo đang bật · gửi thử" : "Bật thông báo hằng ngày"}</button>` : ""}
+    ${inFrame ? `<p class="rmn">Khung xem của Claude không gửi được thông báo. Hãy dùng bản cài trên điện thoại.</p>` : ``}
+    <p class="rmn" id="rmst"></p></section>`;
+}
+function readQuiz() { try { return JSON.parse(localStorage.getItem("suviet-quiz") || "{}"); } catch (_) { return {}; } }
+function drawToday() {
+  const now = new Date(), d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOff);
+  const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const D = d.getDate(), M = d.getMonth() + 1;
+  const ev = pick(POOL_EV, n, 3), per = pick(POOL_PER, n, 11);
+  /* Thế giới hôm nay: ưu tiên mục thế giới có mốc trùng ngày, nếu không thì chọn theo ngày */
+  const wToday = ANN.filter(a => a.d === d.getDate() && a.m === d.getMonth() + 1 && isW(byId[a.id])).map(a => byId[a.id]);
+  const wf = wToday.length ? wToday[((n % wToday.length) + wToday.length) % wToday.length] : pick(POOL_W, n, 17);
+  let ann = ANN.filter(a => a.d === D && a.m === M).sort((a, b) => a.y - b.y), annTitle = "Ngày này năm xưa", annSub = `Những sự kiện xảy ra vào ngày ${D}/${M} trong lịch sử.`;
+  if (!ann.length) {
+    const ahead = a => { let t = new Date(d.getFullYear(), a.m - 1, a.d); if (t < d) t = new Date(d.getFullYear() + 1, a.m - 1, a.d); return (t - d) / 864e5; };
+    ann = ANN.slice().sort((a, b) => ahead(a) - ahead(b)).slice(0, 5);
+    annTitle = "Sắp đến ngày kỷ niệm"; annSub = `Không có mốc nào trùng ngày ${D}/${M}; đây là những ngày kỷ niệm gần nhất.`;
+  }
+  const isToday = dayOff === 0;
+  const label = dayOff === 0 ? "Hôm nay" : dayOff === -1 ? "Hôm qua" : dayOff === 1 ? "Ngày mai" : (dayOff > 0 ? `${dayOff} ngày nữa` : `${-dayOff} ngày trước`);
+  $("#v-hom-nay").innerHTML = `
+    <div class="dayhead"><div><h2>${label} trong lịch sử</h2><div class="dt">${DOW[d.getDay()]}, ngày ${D} tháng ${M} năm ${d.getFullYear()}</div></div>
+      <div class="daynav"><button class="btn" data-off="-1">← Ngày trước</button>${dayOff ? `<button class="btn" data-off="0">Về hôm nay</button>` : ""}<button class="btn" data-off="1">Ngày sau →</button></div></div>
+    <div class="feats">${featCard(ev, "Sự kiện của ngày", "")}${featCard(per, "Nhân vật của ngày", "per")}</div>
+    ${wCard(wf, wToday.includes(wf))}
+    <div class="duo">
+      <section class="box"><h3>${annTitle}</h3><p class="sub">${annSub}</p><ul class="ann">${ann.map(a => { const w = isW(byId[a.id]); return `<li${w ? ` class="w"` : ""}><div class="yb">${a.y}<small>${a.d}/${a.m}</small></div><div><a href="#muc-${a.id}">${w ? `<em class="tgb">Thế giới</em> ` : ""}${esc(byId[a.id].t)}</a><span>${esc(a.label)}</span></div></li>`; }).join("")}</ul></section>
+      <section class="box quiz" id="dq"></section>
+    </div>
+    ${remindBox()}
+    ${["vn", "tg"].map(R => `<section><h3 class="sec-h">${R === "vn" ? "Khám phá lịch sử Việt Nam theo thời kỳ" : "Khám phá lịch sử thế giới"}</h3><div class="eras">${PER_OF(R).map(p => { const k = PIMG[p.id], m = IMG[k]; return `<button class="ecard" data-p="${p.id}">${m ? `<img src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${m.pos || "center"}">` : ""}<i>${E.filter(e => e.p === p.id).length} mục</i><span><b>${esc(p.ten)}</b><small>${esc(p.khoang)}</small></span></button>`; }).join("")}</div></section>`).join("")}`;
+  drawDaily(n, isToday);
+  const bn = $("#bnhac"); if (bn) bn.onclick = () => enableNotify($("#rmst"));
+  document.querySelectorAll(".daynav .btn").forEach(b => b.onclick = () => { const o = +b.dataset.off; dayOff = o === 0 ? 0 : dayOff + o; drawToday(); });
+  document.querySelectorAll(".ecard").forEach(b => b.onclick = () => { const tg = !!P[b.dataset.p].tg; setRealm(tg ? "tg" : "vn"); st.p = b.dataset.p; st.cur = null; drawRibbon(); drawList(); const h = tg ? "the-gioi" : "tra-cuu"; show(h); location.hash = h; window.scrollTo({ top: document.querySelector("nav.tabs").offsetTop }); });
+}
+
+/* Điều hướng theo hash; "the-gioi" dùng chung khung Tra cứu nhưng với miền Thế giới */
+function show(v) {
+  const view = v === "the-gioi" ? "tra-cuu" : v;
+  ["hom-nay", "tra-cuu", "on-tap", "nien-bieu", "trieu-dai", "nguon"].forEach(x => $("#v-" + x).hidden = x !== view);
+  document.querySelectorAll("nav.tabs a, nav.bnav a").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+}
+function route() {
+  const h = location.hash.slice(1);
+  document.body.classList.toggle("m-read", h.startsWith("muc-"));
+  if (h === "tra-cuu" || h === "the-gioi") { if (setRealm(h === "the-gioi" ? "tg" : "vn")) drawList(); }
+  if ((h === "tra-cuu" || h === "the-gioi") && MQ.matches) { show(h); if (!st.cur) drawList(); requestAnimationFrame(() => window.scrollTo(0, st.listY || 0)); return; }
+  if (MQ.matches && !h.startsWith("muc-")) window.scrollTo(0, 0);
+  if (h.startsWith("muc-") && byId[h.slice(4)]) {
+    const id = h.slice(4), e = byId[id];
+    setRealm(realmOf(e));
+    if ((st.p && e.p !== st.p) || (st.tag && !(e.tag || []).includes(st.tag))) { st.p = ""; st.tag = ""; drawRibbon(); }
+    st.cur = id; drawList(); openEntry(id, true);
+    const it = document.querySelector(`.item[data-id="${id}"]`); if (it && !window.matchMedia("(max-width:860px)").matches) it.scrollIntoView({ block: "nearest" });
+  } else if (h === "on-tap") { show(h); if (!$("#otq")) drawOnTap(); window.scrollTo({ top: MQ.matches ? 0 : document.querySelector("nav.tabs").offsetTop, behavior: "auto" }); }
+  else if (["nien-bieu", "trieu-dai", "nguon"].includes(h)) { show(h); window.scrollTo({ top: document.querySelector("nav.tabs").offsetTop, behavior: "auto" }); }
+  else if (h === "tra-cuu" || h === "the-gioi") { show(h); if (!st.cur) drawList(); }
+  else show("hom-nay");
+}
+window.addEventListener("hashchange", route);
+
+drawRibbon(); drawTimeline(); drawDynasties(); drawSources(); drawList(); drawToday(); route();
+}
+</script>
+<script>window.LT_CFG={title:"Lộ trình Lịch sử",home:"#hom-nay",token:"icon-192.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("bk-read")||"{}")||{}}catch(e){}const S=window.SU;return S.periods.map(p=>({name:p.ten,items:S.entries.filter(e=>e.p===p.id).map(e=>({id:e.id,t:e.t,done:!!R[e.id],href:"#muc-"+e.id}))}))}};</script>
+<script src="lo-trinh.js"></script>
+</body>
+</html>
