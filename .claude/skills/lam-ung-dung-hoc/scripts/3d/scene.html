@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+const P=new URLSearchParams(location.search),K=P.get('k')||'cloud',W=+(P.get('w')||600),H=+(P.get('h')||500);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+sc.add(new THREE.HemisphereLight(0xffffff,0x6aa8e0,1.1));
+const key=new THREE.DirectionalLight(0xffffff,2.0);key.position.set(-300,600,400);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-500,right:500,top:500,bottom:-500,near:10,far:2000});key.shadow.radius=4;sc.add(key);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:0},o));
+const white=M(0xf7f9fc,{roughness:.45}),gold=M(0xffc93c,{metalness:.85,roughness:.28}),cloudW=M(0xf3f8ff,{roughness:.95}),cloudG=M(0xffbf1f,{roughness:.45,metalness:.25}),dark=M(0x5f7d96,{roughness:.6}),sky=M(0xdcecf9,{roughness:.9});
+function cloud(mat,rx=160,rz=120,n=22,seed=3){const g=[];let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const t=i/n*Math.PI*2;const x=Math.cos(t)*rx*(.75+rnd()*.2),z=Math.sin(t)*rz*(.75+rnd()*.2);const R=34+rnd()*22;const sg=new THREE.SphereGeometry(R,24,16);sg.scale(1,.62,1);sg.translate(x,R*.25,z);g.push(sg);}
+  for(let i=0;i<9;i++){const R=50+rnd()*25,sg=new THREE.SphereGeometry(R,24,16);sg.scale(1,.55,1);sg.translate((rnd()-.5)*rx,R*.3,(rnd()-.5)*rz);g.push(sg);}
+  const m=new THREE.Mesh(mergeGeometries(g),mat);m.castShadow=true;m.receiveShadow=true;return m;}
+const root=new THREE.Group();sc.add(root);
+if(K==='cloud'||K==='gold'){root.add(cloud(K==='gold'?cloudG:cloudW,150,105,20,K==='gold'?5:3));root.rotation.y=Math.PI/4;}
+if(K==='temple'){
+  root.add(cloud(cloudW,210,160,26,7));
+  const base=new THREE.Mesh(new THREE.BoxGeometry(220,24,120),white);base.position.y=50;root.add(base);
+  const step=new THREE.Mesh(new THREE.BoxGeometry(240,12,140),white);step.position.y=34;root.add(step);
+  for(const x of [-80,-27,27,80]){const c=new THREE.Mesh(new THREE.CylinderGeometry(11,13,150,20),white);c.position.set(x,137,30);c.castShadow=true;root.add(c);
+    const c2=c.clone();c2.position.z=-30;root.add(c2);}
+  const top=new THREE.Mesh(new THREE.BoxGeometry(220,22,120),white);top.position.y=222;top.castShadow=true;root.add(top);
+  const arch=new THREE.Mesh(new THREE.TorusGeometry(54,12,16,40,Math.PI),white);arch.position.set(0,233,0);root.add(arch);
+  const sun=new THREE.Group();const disc=new THREE.Mesh(new THREE.CylinderGeometry(46,46,14,40),gold);disc.rotation.x=Math.PI/2;sun.add(disc);
+  for(let i=0;i<14;i++){const ray=new THREE.Mesh(new THREE.ConeGeometry(11,40,4),gold);const a=i/14*Math.PI*2;ray.position.set(Math.cos(a)*62,Math.sin(a)*62,0);ray.rotation.z=a-Math.PI/2;sun.add(ray);}
+  sun.position.set(0,310,10);root.add(sun);
+  const c3=cloud(cloudW,90,60,14,11);c3.scale.set(.7,.7,.7);c3.position.set(150,150,-40);root.add(c3);
+  root.rotation.y=.62;
+}
+if(K==='tower'){
+  root.add(cloud(cloudW,200,160,26,9));
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(62,70,230,40),white);body.position.y=160;body.castShadow=true;root.add(body);
+  for(const y of [90,180]){const ring=new THREE.Mesh(new THREE.TorusGeometry(68,6,12,40),white);ring.rotation.x=Math.PI/2;ring.position.y=y;root.add(ring);}
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2-0.6;const w=new THREE.Mesh(new THREE.BoxGeometry(18,46,8),dark);w.position.set(Math.cos(a)*64,210,Math.sin(a)*64);w.lookAt(0,210,0);root.add(w);}
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(64,40,20,0,Math.PI*2,0,Math.PI/2),gold);dome.position.y=275;dome.castShadow=true;root.add(dome);
+  const lan=new THREE.Mesh(new THREE.CylinderGeometry(14,16,30,20),white);lan.position.y=350;root.add(lan);
+  const sp=new THREE.Mesh(new THREE.ConeGeometry(10,46,20),gold);sp.position.y=388;root.add(sp);
+  for(let i=0;i<22;i++){const a=i/22*Math.PI*1.6-1.0,y=50+i*9;const s=new THREE.Mesh(new THREE.BoxGeometry(44,7,18),white);s.position.set(Math.cos(a)*100,y,Math.sin(a)*100);s.rotation.y=-a;s.castShadow=true;root.add(s);}
+  const rail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length:23},(_,i)=>{const a=i/22*Math.PI*1.6-1.0;return new THREE.Vector3(Math.cos(a)*122,62+i*9,Math.sin(a)*122);})),80,3,8),white);root.add(rail);
+  root.rotation.y=.4;
+}
+const box=new THREE.Box3().setFromObject(root),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+const asp=W/H,span=Math.max(sz.x,sz.z,sz.y*asp*0.95)*0.62;
+const cam=new THREE.OrthographicCamera(-span,span,span/asp,-span/asp,1,5000);
+cam.position.set(c.x+600,c.y+520,c.z+600);cam.lookAt(c);
+r.render(sc,cam);window.DONE=r.domElement.toDataURL('image/png');
+</script></body></html>

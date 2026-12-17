@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const P=new URLSearchParams(location.search),K=P.get('k'),W=+(P.get('w')||480),H=+(P.get('h')||560);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+sc.add(new THREE.HemisphereLight(0xffffff,0x8899aa,.9));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-300,500,500);sc.add(key);
+const rim=new THREE.DirectionalLight(0xbfe0ff,1.0);rim.position.set(400,200,-300);sc.add(rim);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:0},o));
+const root=new THREE.Group();sc.add(root);
+const lathe=(pts,mat,seg=96)=>new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x,y])=>new THREE.Vector2(x,y)),seg),mat);
+const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
+let camDir=new THREE.Vector3(0.45,0.42,1);
+if(K==='drum'){ // trống đồng Đông Sơn
+  const bronze=M(0xa8793a,{metalness:.85,roughness:.38});
+  const prof=[[0,0],[118,0],[122,6],[112,14],[96,40],[86,80],[84,112],[92,134],[110,160],[124,190],[128,212],[122,224],[0,224]];
+  root.add(lathe(prof,bronze));
+  for(const y of [40,80,112,160,190]){const t=new THREE.Mesh(new THREE.TorusGeometry(prof.find(p=>p[1]===y)[0]+1,1.6,8,96),bronze);t.rotation.x=Math.PI/2;t.position.y=y;root.add(t);}
+  const face=canvasTex(1024,1024,(g,w)=>{g.fillStyle='#b88a45';g.fillRect(0,0,w,w);const c=w/2;g.translate(c,c);
+    const ring=(r,col,lw)=>{g.beginPath();g.arc(0,0,r,0,7);g.strokeStyle=col;g.lineWidth=lw;g.stroke();};
+    g.fillStyle='#e8c477';g.beginPath();for(let i=0;i<28;i++){const a=i/28*Math.PI*2,R=i%2?62:150;g.lineTo(Math.cos(a)*R,Math.sin(a)*R);}g.fill();
+    g.fillStyle='#6b4a1f';for(let i=0;i<14;i++){g.save();g.rotate((i+.5)/14*Math.PI*2);g.beginPath();g.moveTo(70,0);g.lineTo(140,-16);g.lineTo(140,16);g.closePath();g.globalAlpha=.55;g.fill();g.restore();}g.globalAlpha=1;
+    [[170,'#6b4a1f',6],[200,'#6b4a1f',3],[260,'#6b4a1f',3],[300,'#6b4a1f',6],[360,'#6b4a1f',3],[430,'#6b4a1f',6],[500,'#6b4a1f',8]].forEach(a=>ring(...a));
+    g.fillStyle='#6b4a1f';for(let i=0;i<40;i++){g.save();g.rotate(i/40*Math.PI*2);g.beginPath();g.arc(230,0,9,0,7);g.fill();g.restore();}
+    for(let i=0;i<10;i++){g.save();g.rotate(i/10*Math.PI*2);g.translate(395,0);g.rotate(Math.PI/2);g.beginPath();g.ellipse(0,0,10,24,0,0,7);g.moveTo(0,-20);g.lineTo(-30,-48);g.lineTo(6,-10);g.moveTo(0,20);g.lineTo(10,52);g.lineTo(-4,18);g.fill();g.restore();}
+    for(let i=0;i<60;i++){g.save();g.rotate(i/60*Math.PI*2);g.fillRect(455,-4,22,8);g.restore();}
+  });
+  const top=new THREE.Mesh(new THREE.CircleGeometry(122,96),M(0xffffff,{map:face,metalness:.7,roughness:.42}));top.rotation.x=-Math.PI/2;top.position.y=224.5;root.add(top);
+  for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.4;const fr=new THREE.Group();const b=new THREE.Mesh(new THREE.SphereGeometry(12,20,14),bronze);b.scale.set(1,.7,1.3);fr.add(b);const hd=new THREE.Mesh(new THREE.SphereGeometry(7,16,12),bronze);hd.position.set(0,3,13);fr.add(hd);fr.position.set(Math.cos(a)*104,232,Math.sin(a)*104);fr.rotation.y=-a+Math.PI;root.add(fr);}
+  for(const a of [0,Math.PI]){for(const dz of [-16,16]){const h=new THREE.Mesh(new THREE.TorusGeometry(18,4.5,10,24,Math.PI),bronze);h.position.set(Math.cos(a)*112,175,dz);h.rotation.z=a===0?-Math.PI/2:Math.PI/2;root.add(h);}}
+  camDir=new THREE.Vector3(0.35,0.75,1);
+}
+if(K==='globe'){
+  const tex=canvasTex(2048,1024,(g,w,h)=>{g.fillStyle='#2a7fd4';g.fillRect(0,0,w,h);
+    const X=lo=>(lo+180)/360*w,Y=la=>(90-la)/180*h;
+    const C=[ // lục địa thô (kinh độ, vĩ độ)
+     [[-168,66],[-140,70],[-95,72],[-80,66],[-62,60],[-55,50],[-66,44],[-76,35],[-81,25],[-97,26],[-97,18],[-87,15],[-78,8],[-90,14],[-105,20],[-117,32],[-124,42],[-124,49],[-135,58],[-152,60],[-165,62]],
+     [[-78,8],[-72,12],[-60,10],[-50,0],[-35,-6],[-39,-14],[-48,-25],[-58,-35],[-65,-42],[-69,-52],[-74,-50],[-72,-35],[-71,-18],[-81,-5],[-80,2]],
+     [[-10,36],[-6,44],[-2,48],[-5,58],[10,58],[12,55],[25,60],[30,70],[60,70],[100,76],[140,72],[180,68],[170,60],[160,58],[143,50],[135,43],[128,38],[122,30],[120,22],[108,20],[106,10],[100,14],[98,8],[93,20],[80,15],[77,8],[72,20],[66,25],[57,25],[52,30],[48,30],[44,13],[39,15],[34,28],[30,32],[26,38],[20,40],[15,38],[12,44],[8,44],[3,43]],
+     [[-17,21],[-10,30],[-6,36],[10,37],[20,32],[32,31],[35,25],[43,12],[51,11],[45,0],[40,-15],[35,-24],[30,-31],[20,-35],[15,-25],[12,-15],[13,-5],[9,4],[-5,5],[-15,10]],
+     [[113,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-19],[153,-26],[150,-37],[140,-38],[131,-32],[116,-35],[114,-28]],
+     [[-50,60],[-42,60],[-20,70],[-22,80],[-60,82],[-72,78],[-55,68]],
+     [[44,-25],[50,-15],[49,-12],[43,-17]],[[130,32],[141,36],[142,44],[136,36]],[[-5,50],[2,52],[-3,58],[-6,56]],[[95,5],[105,-6],[120,-9],[140,-4],[150,-8],[132,0],[118,5],[108,2]]
+    ];
+    C.forEach(pl=>{g.beginPath();pl.forEach(([lo,la],i)=>i?g.lineTo(X(lo),Y(la)):g.moveTo(X(lo),Y(la)));g.closePath();g.fillStyle='#5cb85c';g.fill();g.lineWidth=6;g.strokeStyle='#3e9a45';g.stroke();});
+    g.fillStyle='#c9a46a';[[[20,25],[30,28],[25,18],[10,20]],[[45,25],[55,22],[50,18]]].forEach(pl=>{g.beginPath();pl.forEach(([lo,la],i)=>i?g.lineTo(X(lo),Y(la)):g.moveTo(X(lo),Y(la)));g.fill();});
+    g.fillStyle='#f4f8fb';g.fillRect(0,h*.94,w,h*.06);g.fillRect(0,0,w,h*.03);
+  });
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(110,96,64),M(0xffffff,{map:tex,roughness:.45}));ball.rotation.y=-2.0;
+  const tilt=new THREE.Group();tilt.add(ball);tilt.rotation.z=-0.41;tilt.position.y=200;root.add(tilt);
+  const gold=M(0xd9a530,{metalness:.9,roughness:.28});
+  const mer=new THREE.Mesh(new THREE.TorusGeometry(122,5,12,96,Math.PI*1.25),gold);mer.rotation.z=Math.PI/2-0.41-Math.PI*.125;mer.position.y=200;root.add(mer);
+  const ax=new THREE.Mesh(new THREE.CylinderGeometry(3,3,260,12),gold);ax.rotation.z=-0.41;ax.position.y=200;root.add(ax);
+  root.add(lathe([[0,0],[70,0],[72,8],[60,16],[30,24],[16,36],[12,70],[14,74],[0,74]],M(0x7a4a24,{roughness:.4,metalness:.1})));
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(8,10,40,16),gold);st.position.y=80;root.add(st);
+  camDir=new THREE.Vector3(0.2,0.25,1);
+}
+if(K==='rocket'){
+  const wh=M(0xf4f6f9,{roughness:.35}),red=M(0xe8413c,{roughness:.35}),blue=M(0x6fc3ff,{roughness:.1,metalness:.2}),grey=M(0x8a97a6,{metalness:.7,roughness:.35});
+  root.add(lathe([[0,40],[46,40],[56,70],[60,120],[58,180],[50,230],[40,260],[0,262]].map(([x,y])=>[x,y]),wh));
+  root.add(lathe([[0,255],[42,255],[34,290],[20,318],[0,334]],red));
+  root.add(lathe([[0,20],[30,20],[40,40],[46,46],[0,46]],grey));
+  const win=new THREE.Mesh(new THREE.SphereGeometry(22,32,20),blue);win.scale.set(1,1,.45);win.position.set(0,190,52);root.add(win);
+  const wr=new THREE.Mesh(new THREE.TorusGeometry(23,5,12,40),grey);wr.position.set(0,190,54);root.add(wr);
+  for(let i=0;i<3;i++){const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(46,-30);s.lineTo(46,-64);s.lineTo(0,-30);s.closePath();
+    const f=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:8,bevelEnabled:true,bevelSize:3,bevelThickness:3,bevelSegments:3}),red);
+    const g=new THREE.Group();f.position.set(52,110,-4);g.add(f);g.rotation.y=i/3*Math.PI*2+Math.PI/2;root.add(g);}
+  const band=new THREE.Mesh(new THREE.TorusGeometry(59,4,10,64),red);band.rotation.x=Math.PI/2;band.position.y=140;root.add(band);
+  const fl=lathe([[0,-50],[18,-10],[28,10],[24,20],[0,22]],M(0xffb020,{emissive:0xff7a00,emissiveIntensity:.9,roughness:.6}));root.add(fl);
+  const fl2=lathe([[0,-20],[10,0],[16,14],[0,18]],M(0xfff2a0,{emissive:0xffe060,emissiveIntensity:1}));fl2.position.y=2;fl2.scale.set(1.01,1,1.01);
+  root.add(fl2);root.rotation.z=-0.18;
+  camDir=new THREE.Vector3(0.5,0.25,1);
+}
+if(K==='coins'){
+  const gold=M(0xffc83d,{metalness:.55,roughness:.3});
+  const face=canvasTex(512,512,(g,w)=>{g.fillStyle='#f0b429';g.fillRect(0,0,w,w);g.strokeStyle='#b57d10';g.lineWidth=22;g.beginPath();g.arc(256,256,215,0,7);g.stroke();
+    g.fillStyle='#a86e08';g.font='bold 300px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('₫',256,270);});
+  const coin=(y,x=0,z=0,rot=0)=>{const g=new THREE.Group();const side=new THREE.Mesh(new THREE.CylinderGeometry(60,60,16,64,1,true),gold);g.add(side);
+    for(const s of [1,-1]){const f=new THREE.Mesh(new THREE.CircleGeometry(60,64),M(0xffffff,{map:face,metalness:.45,roughness:.32}));f.rotation.x=-s*Math.PI/2;f.position.y=s*8;g.add(f);}
+    const rr=new THREE.Mesh(new THREE.TorusGeometry(60,3,8,64),gold);rr.rotation.x=Math.PI/2;g.add(rr);g.position.set(x,y,z);g.rotation.y=rot;return g;};
+  for(let i=0;i<5;i++)root.add(coin(8+i*17,(i%2?3:-3),(i%3)-1,i));
+  for(let i=0;i<3;i++)root.add(coin(8+i*17,-110,30,i*2));
+  const up=coin(150,10,-6);up.rotation.x=Math.PI/2;up.rotation.z=0;up.position.y=152;root.add(up);
+  // mũi tên tăng trưởng
+  const s=new THREE.Shape();s.moveTo(-8,0);s.lineTo(8,0);s.lineTo(8,70);s.lineTo(24,70);s.lineTo(0,100);s.lineTo(-24,70);s.lineTo(-8,70);s.closePath();
+  const ar=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:12,bevelEnabled:true,bevelSize:3,bevelThickness:3}),M(0x2fb24c,{roughness:.35}));ar.position.set(95,20,0);ar.rotation.z=-0.35;root.add(ar);
+  camDir=new THREE.Vector3(0.3,0.35,1);
+}
+if(K==='steth'){
+  const metal=M(0xd0d6de,{metalness:1,roughness:.18}),tube=M(0x1c6fb8,{roughness:.45}),blk=M(0x22272e,{roughness:.6});
+  // ống dẫn chữ Y
+  const pth=(pts,rad,mat)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),120,rad,16),mat);
+  root.add(pth([[0,40,0],[-10,90,10],[-40,140,8],[-30,190,0],[0,210,0]],9,tube));
+  root.add(pth([[0,210,0],[-28,240,0],[-55,300,0],[-58,360,0],[-48,400,0],[-30,425,0]],6,metal));
+  root.add(pth([[0,210,0],[28,240,0],[55,300,0],[58,360,0],[48,400,0],[30,425,0]],6,metal));
+  const sp=new THREE.Mesh(new THREE.TorusGeometry(42,4,10,40,Math.PI),metal);sp.position.set(0,330,0);root.add(sp);
+  for(const x of [-30,30]){const e=new THREE.Mesh(new THREE.SphereGeometry(12,20,14),blk);e.scale.set(1,.8,1);e.position.set(x,428,0);root.add(e);}
+  const y0=new THREE.Mesh(new THREE.SphereGeometry(11,20,14),metal);y0.position.set(0,210,0);root.add(y0);
+  // mặt nghe
+  const ch=new THREE.Group();ch.add(lathe([[0,-14],[52,-14],[56,-8],[56,8],[52,14],[0,14]],metal));
+  const dia=new THREE.Mesh(new THREE.CylinderGeometry(48,48,2,64),M(0xf2f4f7,{roughness:.3}));dia.position.y=15;ch.add(dia);
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(8,8,40,16),metal);stem.position.set(0,0,-60);stem.rotation.x=Math.PI/2;ch.add(stem);
+  ch.rotation.x=Math.PI/2-0.25;ch.position.set(0,20,0);root.add(ch);
+  const heart=new THREE.Shape();heart.moveTo(0,-30);heart.bezierCurveTo(-60,10,-30,55,0,30);heart.bezierCurveTo(30,55,60,10,0,-30);
+  const hm=new THREE.Mesh(new THREE.ExtrudeGeometry(heart,{depth:16,bevelEnabled:true,bevelSize:6,bevelThickness:6,bevelSegments:6}),M(0xe53945,{roughness:.3}));hm.scale.set(.9,.9,.9);hm.position.set(80,150,0);root.add(hm);
+  camDir=new THREE.Vector3(0.25,0.15,1);
+}
+const box=new THREE.Box3().setFromObject(root),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+const asp=W/H,R=Math.max(sz.x,sz.y,sz.z)*0.62;
+const cam=new THREE.OrthographicCamera(-R*asp,R*asp,R,-R,1,6000);
+cam.position.copy(c).add(camDir.normalize().multiplyScalar(1500));cam.lookAt(c);
+r.render(sc,cam);window.DONE=r.domElement.toDataURL('image/png');
+</script></body></html>

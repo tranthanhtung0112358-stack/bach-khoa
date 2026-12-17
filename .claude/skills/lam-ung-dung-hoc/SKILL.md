@@ -1,0 +1,75 @@
+---
+name: lam-ung-dung-hoc
+description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng học tập "Bách khoa" của TOM (Lịch sử, Địa lý, Thiên văn, Kinh tế học, Y khoa, Khai cuộc cờ vua) hoặc một ứng dụng học mới cùng kiểu. Ứng dụng là web app cài ra màn hình chính iPhone/PC (PWA) trên GitHub Pages repo tranthanhtung0112358-stack/bach-khoa, có tự ghi nhận đã đọc, lộ trình mây 3D kiểu Duolingo/chess.com, hình tượng và hình nền riêng từng môn, nhắc học mỗi ngày bằng thông báo đẩy qua Cloudflare Worker. Dùng khi TOM nhắc tới các ứng dụng này, muốn tạo ứng dụng học mới, đổi giao diện, lộ trình, thông báo, hoặc cài lên điện thoại/PC.
+---
+
+# Làm ứng dụng học "Bách khoa"
+
+## 0. Quy tắc làm việc với TOM (bắt buộc)
+- Nói **tiếng Việt**, giải thích dễ hiểu, từng bước có đánh số. TOM là bác sĩ (Huế), dùng **iPhone** và PC **Windows** (máy TOM-SAWYER; phiên đám mây không điều khiển được máy này → chỉ hướng dẫn).
+- **Luôn gửi ảnh/video xem trước để duyệt, chờ TOM nói "đưa lên" rồi mới đẩy lên GitHub / cập nhật artifact.** Với thay đổi lớn có thể đẩy trang xem thử riêng `xem-thu.html` (không đụng bản chính) — nhưng nếu TOM dặn "duyệt trước khi đưa lên" thì chỉ gửi ảnh.
+- Sửa lỗi của tính năng TOM đã duyệt thì được đẩy luôn, rồi báo rõ.
+- Cập nhật artifact Claude ("Học Khai Cuộc Cờ Vua", slug `e69338a1-e6a1-4e0d-8576-67d91ad9b6d2`) **chỉ khi TOM đồng ý rõ ràng** (hỏi một câu riêng ở cuối tin nhắn). Dùng `publish_files` với `base_version` mới nhất từ `get_artifact`.
+- Chống phóng to khi chạm đúp **chỉ áp dụng cho ứng dụng cờ vua**.
+- Không vẽ/không dùng chân dung người thật đang sống làm nhân vật nói (đã từ chối Lê Quang Liêm; dùng Hàn Tín).
+- Không dán khóa bí mật vào chat; khóa đi qua `request_credential` hoặc phần Network secrets của môi trường.
+
+## 1. Cấu trúc
+- Repo `tranthanhtung0112358-stack/bach-khoa`, nhánh `main`, đẩy thẳng (không PR). Site: `https://tranthanhtung0112358-stack.github.io/bach-khoa/<app>/`. Có `.nojekyll`, trang mở chung `index.html`.
+- Mỗi ứng dụng một thư mục: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `lo-trinh.js`, `nhac.js`, `may-trang.png`, `may-vang.png`, `den.png`, `thap.png`, `hinh-tuong.png` (+ dữ liệu, ảnh `img/`).
+- Ứng dụng cờ vua được **dựng từ nguồn**: `assets/co-vua-src/shell.html` + `app.js`:
+  `(cat shell.html; echo '<script>window.NHAC_APP="co-vua";</script>'; echo '<script src="nhac.js"></script>'; echo '<script>'; cat app.js; echo '</script></body></html>') > co-vua/index.html`
+  Nhớ tăng nhãn phiên bản "bản dd/mm/yyyy · lần N" trong shell.html. Bản nguồn mới nhất luôn chép lại vào skill này.
+- Thư mục `staging/` (bị loại trừ khỏi git) chỉ là chỗ làm tạm; mất khi container mới.
+
+## 2. PWA dùng được khi không có mạng
+- `assets/sw-mau.js`: trang chính network-first (chờ 4 giây, lưu `index.html`), tệp phụ cache-first + cập nhật nền; có `push` + `notificationclick`.
+- **Mỗi lần phát hành: tăng `CACHE` trong sw.js** và thêm mọi tệp mới vào `CORE`.
+- **Không được** để bước `activate` chờ tải nhiều ảnh (đã gây lỗi: SW kẹt "activating" → iPhone không hiện thông báo). Tải ảnh chạy nền / qua message `cache-images`.
+- Trang đăng ký: `navigator.serviceWorker.register('sw.js').then(r=>r.update())`.
+- Manifest: `id`, `start_url ./index.html`, `scope ./`, `display standalone`, `lang vi`, icon 192/512; `<link rel="apple-touch-icon">`.
+
+## 3. Tự ghi nhận đã đọc
+- Đếm thời gian mục đang mở và màn hình đang hiện (bỏ qua lúc khóa máy): **2 phút** (`READ_MS = 2*60*1000`) là đánh dấu đã đọc.
+- Luôn có **nút "✓ Đánh dấu đã đọc"** (bấm lại để bỏ) ở đầu và cuối bài; hiển thị % chương / toàn bộ.
+- Khóa localStorage: lich-su `bk-read`, dia-ly `dl-read`, thien-van `tv-read`, kinh-te `kt-read`, y-khoa `yk-learn` (mảng), cờ vua `okc_read_v1`.
+
+## 4. Lộ trình mây 3D (`assets/lo-trinh.js`)
+- Mở bằng `#lo-trinh`; thêm link "Lộ trình" vào thanh điều hướng. Cấu hình trước khi nạp script:
+```html
+<script>window.LT_CFG={title:"Lộ trình X",home:"#trang-chu",token:"hinh-tuong.png",
+ theme:{bg:'#1f7fb8',ink:'#5fb3e3',bar:'#0e5a8a',bar2:'#0b4d77',foot:'#0b4d77',pat:'waves'},
+ units(){/* [{name, items:[{id,t,done,href}]}] */}};</script>
+<script>window.NHAC_APP="x";</script><script src="nhac.js"></script><script src="lo-trinh.js"></script>
+```
+- `pat`: `diamond | dongson | waves | stars | grid | plus | money | body`, hoặc `img:'nen.jpg'` (ảnh lặp dọc).
+- Chủ đề đã duyệt: Lịch sử đỏ sơn mài `dongson`; Địa lý biển `waves`; Thiên văn trời sao `stars`; Kinh tế `money` (tờ đô la + núi châu báu); Y khoa `img: nen-y-khoa.jpg` (bộ xương + cơ quan chi tiết + điện tâm đồ, tạo bằng Canva AI).
+- Hình tượng (`hinh-tuong.png`, ô bo góc do TOM gửi): đầu rồng / thuyền buồm / kính thiên văn / đồng xu vàng / bác sĩ. Cờ vua: quân mã 3D `ma-3d-moi.png`.
+- Mây: trắng = chưa đọc, vàng = đã đọc; dải tên chặng nằm ngang giữa hai chặng (GAP=2), tránh bị che.
+
+## 5. Nhắc học mỗi ngày (thông báo đẩy)
+- Máy chủ: Cloudflare Worker **`bach-khoa-nhac`** (tài khoản của TOM, account `dac031d5655916a2353e87128b7afece`, subdomain `ach-hoa-ich-u--pp.workers.dev`), KV `NHAC_SUBS` (`211a75caf7604d8f85ca8808851a87bd`), cron `0 * * * *`, giờ VN = UTC+7. Mã: `assets/worker.js`.
+  - API: `GET /api/key`, `POST /api/subscribe {app, sub, hour, next:{t,url}}`, `/api/unsubscribe {endpoint}`, `/api/test {app, sub, next}`. CORS chỉ cho github.io.
+  - Bí mật `VAPID_PRIVATE` (secret_text) **chỉ** nằm trên Cloudflare; khóa công khai đã nhúng trong `nhac.js`. Nếu tạo lại khóa VAPID thì mọi đăng ký cũ hỏng → người dùng phải bật lại.
+  - Triển khai: `PUT /accounts/{A}/workers/scripts/bach-khoa-nhac` multipart (`metadata` + phần tên `worker.js` có `filename=worker.js`). Khi cập nhật mã mà không đổi bí mật: dùng `keep_bindings: ["secret_text"]` trong metadata.
+  - Khóa API: Network secret cho `api.cloudflare.com` (header Authorization, Bearer) trên môi trường "bach-khoa"; curl **không** tự thêm header. Kiểm tra: `curl https://api.cloudflare.com/client/v4/user/tokens/verify`. Nếu báo "Invalid format for Authorization header" → khóa dán sai (thừa chữ/lệnh curl), hướng dẫn TOM "Roll" khóa rồi bấm nút Copy.
+  - Xem ai đã đăng ký: liệt kê khóa KV (metadata `{h, app}`).
+- Ứng dụng: `assets/nhac.js` (`window.NHAC_APP` bắt buộc; `window.NHAC_NEXT()` tùy chọn). Chuông 🔔 ở thanh tiêu đề lộ trình; `Nhac.open()` mở bảng: chọn giờ, bật (tự gửi thử), gửi thử, tắt. Mỗi lần mở ứng dụng cập nhật "bài tiếp theo".
+- iPhone: chỉ chạy trong bản đã "Thêm vào MH chính" (iOS 16.4+), mỗi ứng dụng bật riêng. PC: Chrome/Edge, cho trình duyệt chạy nền, bật thông báo Windows.
+- Muốn thử từ container: thêm host `bach-khoa-nhac.ach-hoa-ich-u--pp.workers.dev` vào môi trường (update_environment); Node `fetch` không qua proxy → dùng `curl`.
+
+## 6. Hình ảnh
+- Bộ quân cờ Alpha (lichess, dùng cá nhân) dạng `<symbol>`; bàn gỗ không sọc.
+- 3D: three.js (npm `three@0.160`) dựng trong Chromium headless: `scripts/3d/` (`scene.html`: mây/đền/tháp; `tokens.html`: hình tượng). Chạy `npm i three@0.160 playwright` trong thư mục đó rồi `SCENE=tokens.html node shoot2.js k=drum` (launch args `--use-gl=swiftshader --enable-unsafe-swiftshader --allow-file-access-from-files`). Quân mã Staunton: STL từ repo MIT `clarkerubber/Staunton-Pieces`.
+- Ảnh do TOM gửi: tách nền bằng numpy/scipy (ngưỡng màu + mặt nạ bo góc + giữ thành phần lớn nhất), lưu PNG trong suốt.
+- Canva `generate-image`: ảnh đầy đủ 2048px nằm trong transcript (`mcpAppOutput.result.files[].url`, chất lượng lớn nhất); URL thumbnail đổi kích thước sẽ bị 403.
+
+## 7. Kiểm tra trước khi đưa lên
+1. `cd <thư mục chứa bach-khoa> && python3 -m http.server 8765 &` (server hay chết giữa các lượt → khởi động lại cùng lệnh test).
+2. `node scripts/kiem-tra.js` → mọi dòng phải "ĐẠT" (SW activated, có lộ trình, chuông mở bảng, mở được khi tắt mạng, không lỗi JS). Ảnh `kt_<app>.png` để gửi duyệt.
+3. Chụp ảnh iPhone (`devices['iPhone 13']`), ghép ngang bằng PIL, gửi bằng SendUserFile. Video: Playwright `recordVideo` → ffmpeg crop `390:664` (khung nhìn) → mp4.
+4. Sau khi đẩy: đợi ~60–120 giây, `curl` trang thật thêm `?r=$RANDOM` để chắc đã cập nhật (sw.js có CACHE mới).
+
+## 8. Hướng dẫn cài cho TOM
+- iPhone: Safari → Chia sẻ → Thêm vào MH chính; mở từ biểu tượng; khi có bản mới: mở khi có mạng, vuốt tắt hẳn, mở lại.
+- PC (Chrome/Edge): biểu tượng cài ở thanh địa chỉ (hoặc menu → Cài đặt trang dưới dạng ứng dụng) → ghim thanh tác vụ. Dữ liệu đã đọc PC và điện thoại không đồng bộ.
