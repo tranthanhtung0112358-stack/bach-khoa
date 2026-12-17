@@ -11,7 +11,7 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 - Sửa lỗi của tính năng TOM đã duyệt thì được đẩy luôn, rồi báo rõ.
 - Cập nhật artifact Claude ("Học Khai Cuộc Cờ Vua", slug `e69338a1-e6a1-4e0d-8576-67d91ad9b6d2`) **chỉ khi TOM đồng ý rõ ràng** (hỏi một câu riêng ở cuối tin nhắn). Dùng `publish_files` với `base_version` mới nhất từ `get_artifact`.
 - Chống phóng to khi chạm đúp **chỉ áp dụng cho ứng dụng cờ vua**.
-- Huấn luyện viên trong ứng dụng cờ vua dùng ảnh của chính TOM (`hlv.jpg`, nhãn "HLV").
+- Huấn luyện viên trong ứng dụng cờ vua dùng ảnh của chính TOM (`hlv.jpg`, nhãn "HLV TOM"). Không đặt tên gợi tới người thật khác (đã từ chối "LIEM LE", "HLV LEE").
 - Không dán khóa bí mật vào chat; khóa đi qua `request_credential` hoặc phần Network secrets của môi trường.
 
 ## 1. Cấu trúc
