@@ -707,25 +707,25 @@ const TIPS=['Mỗi ngày đi một chặng, khai cuộc sẽ thành phản xạ.
 function renderPath(){
   const units=pathNodes(),all=[];units.forEach(u=>u.nodes.forEach(n=>{n.u=u;all.push(n);}));
   const done=all.filter(n=>n.done).length,tot=all.length;
-  const W=Math.min($('path').clientWidth||390,680),T=W<500?118:140,H2=T/2,amp=Math.max(1,Math.min(3,Math.floor((W/2-58)/H2)));
+  const FW=$('path').clientWidth||390,W=Math.min(FW,680),ox=Math.floor((FW-W)/2),T=W<500?118:140,H2=T/2,amp=Math.max(1,Math.min(3,Math.floor((W/2-58)/H2)));
   const cyc=[];for(let i=0;i<amp;i++)cyc.push(i);for(let i=amp;i>-amp;i--)cyc.push(i);for(let i=-amp;i<0;i++)cyc.push(i);
-  const BOT=330,HT=Math.ceil((BOT+all.length*H2+260)/H2)*H2,cx=W/2;
+  const BOT=330,HT=Math.ceil((BOT+all.length*H2+260)/H2)*H2,cx=ox+W/2;
   const pos=n=>({x:cx+cyc[n.k%cyc.length]*H2,y:HT-BOT-n.k*H2});
   let h=`<div class="ptitle"><button class="pback" data-a="pback" aria-label="Về bàn cờ">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><h2>Lộ trình khai cuộc</h2><button class="pback" data-a="bell" aria-label="Nhắc mỗi ngày">${ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>')}</button></div><div class="phead"><span class="pst fire" title="Chuỗi ngày học">${ic('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>')}${streakDays()}</span><span class="pst gem" title="Điểm kinh nghiệm">${ic('<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/>')}${xp()} XP</span><span class="pst pz" title="Điểm câu đố">${ic('<path d="M10 3h4v3a2 2 0 1 0 0 4v1h3v4h-1a2 2 0 1 0 0 4h1v2H7v-5h1a2 2 0 1 0 0-4H7V6h3z"/>')}${PZ.rating}</span><span class="pst pct">${Math.round(done/tot*100)}%</span></div>
   <div class="pcoach"><img src="hlv.jpg" alt="HLV TOM"><p>${TIPS[(new Date().getDate())%TIPS.length]}</p></div>`;
-  h+=`<div class="pmap" style="width:${W}px;height:${HT}px"><svg class="pbg" width="${W}" height="${HT}" aria-hidden="true"><defs><pattern id="dia" patternUnits="userSpaceOnUse" width="${T}" height="${T}" x="${cx-H2}" y="${(HT-BOT)%T-H2}"><rect width="${T}" height="${T}" fill="#2f86d2"/><path d="M${H2} 0L${T} ${H2}L${H2} ${T}L0 ${H2}z" fill="#3b93dd"/></pattern>
+  h+=`<div class="pmap" style="width:${FW}px;height:${HT}px"><svg class="pbg" width="${FW}" height="${HT}" aria-hidden="true"><defs><pattern id="dia" patternUnits="userSpaceOnUse" width="${T}" height="${T}" x="${cx-H2}" y="${(HT-BOT)%T-H2}"><rect width="${T}" height="${T}" fill="#2f86d2"/><path d="M${H2} 0L${T} ${H2}L${H2} ${T}L0 ${H2}z" fill="#3b93dd"/></pattern>
     <pattern id="wood" patternUnits="userSpaceOnUse" width="${T}" height="${T}" x="${cx-H2}" y="${(HT-BOT)%T-H2}"><rect width="${T}" height="${T}" fill="#b9732f"/><path d="M${H2} 0L${T} ${H2}L${H2} ${T}L0 ${H2}z" fill="#d99a52"/></pattern>
-    <linearGradient id="fadeW" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="wm"><rect x="0" y="${HT-BOT-T*1.5}" width="${W}" height="${T*3}" fill="url(#fadeW)"/></mask></defs>
-    <rect width="${W}" height="${HT}" fill="url(#dia)"/>
+    <linearGradient id="fadeW" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="wm"><rect x="0" y="${HT-BOT-T*1.5}" width="${FW}" height="${T*3}" fill="url(#fadeW)"/></mask></defs>
+    <rect width="${FW}" height="${HT}" fill="url(#dia)"/>
     <path d="M${cx-T} ${HT-BOT-T*1.0}L${cx+T} ${HT-BOT+T}L${cx-T} ${HT-BOT+T*3}L${cx-T*3} ${HT-BOT+T}z" fill="url(#wood)"/></svg>`;
   // trang trí: mây bồng và công trình ở bên trống
   units.forEach(u=>{
     const mid=u.nodes[Math.floor(u.nodes.length/2)],p=pos(mid),left=p.x>cx-1?true:false,dk=u.gi%4;
     const art=u.gi===0?'':(u.gi%2?'<img class="d3" src="thap.png" alt="">':'<img class="d3" src="den.png" alt="">');
-    const dx=left?Math.max(8,p.x-T*1.6-150):Math.min(W-158,p.x+T*0.9);
+    const dx=left?Math.max(ox+8,p.x-T*1.6-150):Math.min(ox+W-158,p.x+T*0.9);
     if(art)h+=`<div class="pdeco" style="left:${dx}px;top:${p.y-150}px">${art}</div>`;
     const f=u.nodes[0],pf=pos(f),sl=pf.x>cx-1;
-    h+=`<div class="usign ${sl?'l':'r'}" style="--c:${UCOL[u.gi%UCOL.length][0]};--cd:${UCOL[u.gi%UCOL.length][1]};top:${pf.y-28}px;${sl?`right:${W-pf.x+H2+6}px`:`left:${pf.x+H2+6}px`}"><small>CHẶNG ${u.gi+1}</small><b>${u.g.n}</b><span class="ubar"><i style="width:${u.nodes.filter(n=>n.done).length/u.nodes.length*100}%"></i></span><button class="ubook" data-ub="${u.gi}" aria-label="Lý thuyết ${u.g.n}">${ic('<path d="M12 6c-2-1.6-4.8-2-8-1.6v13.2c3.2-.4 6 0 8 1.6 2-1.6 4.8-2 8-1.6V4.4C16.8 4 14 4.4 12 6z"/><path d="M12 6v13.2"/>')}</button></div>`;
+    h+=`<div class="usign ${sl?'l':'r'}" style="--c:${UCOL[u.gi%UCOL.length][0]};--cd:${UCOL[u.gi%UCOL.length][1]};top:${pf.y-28}px;${sl?`right:${FW-pf.x+H2+6}px`:`left:${pf.x+H2+6}px`}"><small>CHẶNG ${u.gi+1}</small><b>${u.g.n}</b><span class="ubar"><i style="width:${u.nodes.filter(n=>n.done).length/u.nodes.length*100}%"></i></span><button class="ubook" data-ub="${u.gi}" aria-label="Lý thuyết ${u.g.n}">${ic('<path d="M12 6c-2-1.6-4.8-2-8-1.6v13.2c3.2-.4 6 0 8 1.6 2-1.6 4.8-2 8-1.6V4.4C16.8 4 14 4.4 12 6z"/><path d="M12 6v13.2"/>')}</button></div>`;
   });
   all.forEach(n=>{
     const p=pos(n);let cls='nd t-'+n.type,inner='';
