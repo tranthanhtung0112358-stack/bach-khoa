@@ -63,4 +63,11 @@ L.forEach(([id, cap, pos]) => {
   const cur = SU.entryImg[id];
   SU.entryImg[id] = cur ? [].concat(cur, "u-" + id) : "u-" + id;
 });
+/* Ảnh tác phẩm (hiện ở mục "Tác phẩm tiêu biểu" của nhân vật) */
+Object.assign(SU.images, {
+  "w-to-ngoc-van": { cap: "Thiếu nữ bên hoa huệ – Tô Ngọc Vân (1943)", by: U, lic: "", page: "", pos: "center" },
+  "w-nguyen-gia-tri": { cap: "Một phần bức sơn mài Vườn xuân Trung Nam Bắc – Nguyễn Gia Trí", by: U, lic: "", page: "", pos: "center" },
+  "w-bui-xuan-phai": { cap: "Một bức 'Phố Phái' – Bùi Xuân Phái", by: U, lic: "", page: "", pos: "center" },
+  "w-nguyen-tuan": { cap: "Ảnh ghép giới thiệu Nguyễn Tuân trên nền trang 'Chữ người tử tù'", by: U, lic: "", page: "", pos: "center" }
+});
 }
