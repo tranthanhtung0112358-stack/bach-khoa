@@ -58,7 +58,7 @@ b{font-weight:700}
 .sbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute2)}
 #search{width:100%;height:44px;padding:0 12px 0 38px;border-radius:8px;border:1px solid var(--line);background:var(--surf2);color:var(--ink);font:inherit;font-size:16px}
 #search:focus{outline:none;border-color:var(--acc)}
-.rev{display:flex;gap:8px;margin-top:10px}.rev .btn{flex:1}
+.rev{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rev .btn{flex:1}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 #libList{padding:6px 8px 14px}
@@ -425,12 +425,13 @@ body.pathmode .pcoach{position:absolute;top:auto;left:0;right:0;margin-top:0}
   <div class="backdrop" id="backdrop"></div>
   <aside class="lib" id="lib">
     <div class="libhead">
-      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 16/12/2026 · lần 13</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <h3>Thư viện <small class="ver">bản 16/12/2026 · lần 13</small></h3>
+      <div id="closeLib"><span>Thư viện khai cuộc<small class="ver" style="display:block;margin:0">bản 19/12/2026 · lần 14</small></span><button id="closeBtn" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <h3>Thư viện <small class="ver">bản 19/12/2026 · lần 14</small></h3>
       <div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Tìm khai cuộc, biến thể…" autocomplete="off"></div>
       <div class="rev">
         <button class="btn" id="revSic" title="Luyện ngẫu nhiên một biến Sicilian chưa thuộc">Ôn Sicilian</button>
         <button class="btn" id="revAll" title="Luyện ngẫu nhiên một biến bất kỳ">Ôn tất cả</button>
+        <button class="btn" id="syncBtn" title="Đồng bộ tiến độ giữa điện thoại và PC" style="flex-basis:100%">🔄 Đồng bộ điện thoại ↔ PC</button>
       </div>
       <div class="legend"><span><i style="background:var(--line)"></i>Chưa đọc</span><span><i style="background:var(--user)"></i>Đã đọc</span><span><i style="background:var(--amber)"></i>Đang luyện</span><span><i style="background:var(--acc)"></i>Đã thuộc</span></div>
     </div>

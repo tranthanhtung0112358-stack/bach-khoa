@@ -18,7 +18,7 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 - Repo `tranthanhtung0112358-stack/bach-khoa`, nhánh `main`, đẩy thẳng (không PR). Site: `https://tranthanhtung0112358-stack.github.io/bach-khoa/<app>/`. Có `.nojekyll`, trang mở chung `index.html`.
 - Mỗi ứng dụng một thư mục: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `lo-trinh.js`, `nhac.js`, `may-trang.png`, `may-vang.png`, `den.png`, `thap.png`, `hinh-tuong.png` (+ dữ liệu, ảnh `img/`).
 - Ứng dụng cờ vua được **dựng từ nguồn**: `assets/co-vua-src/shell.html` + `app.js`:
-  `(cat shell.html; echo '<script>window.NHAC_APP="co-vua";</script>'; echo '<script src="nhac.js"></script>'; echo '<script>'; cat app.js; echo '</script></body></html>') > co-vua/index.html`
+  `(cat shell.html; echo '<script>window.NHAC_APP="co-vua";</script>'; echo '<script src="nhac.js"></script>'; echo '<script>'; cat app.js; echo '</script>'; echo '<script src="dong-bo.js"></script>'; echo '</body></html>') > co-vua/index.html` (dong-bo.js phải nạp SAU app.js vì DB_CFG khai báo cuối app.js)
   Nhớ tăng nhãn phiên bản "bản dd/mm/yyyy · lần N" trong shell.html. Bản nguồn mới nhất luôn chép lại vào skill này.
 - Thư mục `staging/` (bị loại trừ khỏi git) chỉ là chỗ làm tạm; mất khi container mới.
 
@@ -57,6 +57,13 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 - Ứng dụng: `assets/nhac.js` (`window.NHAC_APP` bắt buộc; `window.NHAC_NEXT()` tùy chọn). Chuông 🔔 ở thanh tiêu đề lộ trình; `Nhac.open()` mở bảng: chọn giờ, bật (tự gửi thử), gửi thử, tắt. Mỗi lần mở ứng dụng cập nhật "bài tiếp theo".
 - iPhone: chỉ chạy trong bản đã "Thêm vào MH chính" (iOS 16.4+), mỗi ứng dụng bật riêng. PC: Chrome/Edge, cho trình duyệt chạy nền, bật thông báo Windows.
 - Muốn thử từ container: thêm host `bach-khoa-nhac.ach-hoa-ich-u--pp.workers.dev` vào môi trường (update_environment); Node `fetch` không qua proxy → dùng `curl`.
+
+## 5b. Đồng bộ tiến độ điện thoại ↔ PC (`assets/dong-bo.js`)
+- Cùng Worker `bach-khoa-nhac`: `POST /api/sync/get {app, code}` → `{data, ts}`; `POST /api/sync/put {app, code, data}`. KV `BK_SYNC` (`c1c736c9062b4a7f8677b54183ab7e93`, binding `SYNC`), khóa `sync:<app>:<băm mã>`. Mã đồng bộ 8 ký tự [A-Z0-9], lưu ở localStorage `dongbo` (chung mọi ứng dụng: trên PC nhập 1 lần; trên iPhone mỗi ứng dụng ngoài MH chính nhập 1 lần).
+- Khai báo TRƯỚC khi nạp: `window.DB_CFG={app, keys:{'khóa-localStorage':'mapMax'|'mapLast'|'setArr'|'puzzle'}, apply?()}`; thứ tự script ở 5 ứng dụng: `nhac.js` → DB_CFG → `dong-bo.js` → `lo-trinh.js` (để nút 🔄 hiện trong lộ trình).
+- Tự đồng bộ: khi mở (1,5 giây), khi rời ứng dụng, 5 phút/lần. Gộp: hợp các bài đã đọc, lấy tiến độ mới hơn. Không có `apply()` thì tải lại trang nếu có thay đổi trong 15 giây đầu. Bỏ đánh dấu có thể bị khôi phục (không lưu xóa).
+- Cập nhật mã Worker mà giữ bí mật VAPID: metadata `keep_bindings:["secret_text"]` + khai báo lại các binding còn lại (SUBS, SYNC, VAPID_PUBLIC, VAPID_SUBJECT).
+- Thử từ container: Playwright `chromium.launch({proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost'},args:['--ignore-certificate-errors']})`. Xóa khóa thử trong KV sau khi thử.
 
 ## 6. Hình ảnh
 - Bộ quân cờ Alpha (lichess, dùng cá nhân) dạng `<symbol>`; bàn gỗ không sọc.

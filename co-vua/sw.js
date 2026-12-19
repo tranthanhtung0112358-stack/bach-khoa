@@ -1,6 +1,6 @@
 /* Học Khai Cuộc — service worker: lưu toàn bộ tệp vào máy để mở được cả khi không có mạng. */
-const CACHE = "co-vua-v19";
-const CORE = ["index.html", "nhac.js", "manifest.webmanifest", "icon-192-ma.png", "icon-512-ma.png", "apple-touch-icon-ma.png", "hlv.jpg", "ma-3d-moi.png", "may-trang.png", "may-vang.png", "den.png", "thap.png"];
+const CACHE = "co-vua-v20";
+const CORE = ["index.html", "dong-bo.js", "nhac.js", "manifest.webmanifest", "icon-192-ma.png", "icon-512-ma.png", "apple-touch-icon-ma.png", "hlv.jpg", "ma-3d-moi.png", "may-trang.png", "may-vang.png", "den.png", "thap.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
 });

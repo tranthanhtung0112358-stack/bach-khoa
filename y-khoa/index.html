@@ -892,6 +892,8 @@ route();
 <script>window.LT_CFG={theme:{bg:'#31aeb6',img:'nen-y-khoa.jpg',bar:'#17797b',bar2:'#136a6c',foot:'#136a6c'},title:"Lộ trình Y khoa",home:"",token:"hinh-tuong.png",units(){let L=[];try{L=JSON.parse(localStorage.getItem("yk-learn"))||[]}catch(e){}const S=new Set(L),D=(window.YK_D||[]).filter(e=>!e.plan);return [["gp","Giải phẫu"],["sl","Sinh lý"],["slb","Sinh lý bệnh"],["ncs","Nội cơ sở"],["noi","Nội khoa"],["ngoai","Ngoại khoa"],["san","Sản phụ khoa"],["nhi","Nhi khoa"],["td","Thang điểm"]].map(([c,n])=>({name:n,items:D.filter(e=>e.c===c).map(e=>({id:e.id,t:e.t,done:S.has(e.id),href:"#"+e.id}))}))}};</script>
 <script>window.NHAC_APP="y-khoa";</script>
 <script src="nhac.js"></script>
+<script>window.DB_CFG={app:"y-khoa",keys:{'yk-learn':'setArr','yk-bm':'setArr'}};</script>
+<script src="dong-bo.js"></script>
 <script src="lo-trinh.js"></script>
 </body>
 </html>

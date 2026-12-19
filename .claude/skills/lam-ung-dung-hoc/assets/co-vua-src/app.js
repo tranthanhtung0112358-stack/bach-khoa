@@ -1329,3 +1329,13 @@ $('sheet').addEventListener('click',e=>{
 $('readBtn').addEventListener('click',()=>{if(!S.line)return;if(RT){clearInterval(RT);RT=null;}setRead(S.line,!isRead(S.line));updateLib();});
 
 window.NHAC_NEXT=()=>{for(const u of pathNodes())for(const n of u.nodes)if(!n.done&&n.type==='line')return {t:n.g.n+' – '+n.l.n,href:''};return null;};
+
+/* Đồng bộ tiến độ điện thoại ↔ PC */
+window.DB_CFG={app:'co-vua',keys:{okc_read_v1:'mapMax',okc_progress_v1:'mapLast',okc_puzzle:'puzzle',okc_days:'setArr'},apply(){
+  const g=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
+  RD=g('okc_read_v1',{});P=g('okc_progress_v1',{});DAYS=g('okc_days',[]);
+  const z=g('okc_puzzle',{});for(const k of Object.keys(PZ))delete PZ[k];Object.assign(PZ,{rating:800,solved:0,tried:0,streak:0,best:0,done:{},daily:{}},z);
+  try{updateLib();}catch(e){}
+  if(document.body.classList.contains('pathmode'))renderPath();
+}};
+$('syncBtn').addEventListener('click',()=>{if(window.DongBo)DongBo.open();});
