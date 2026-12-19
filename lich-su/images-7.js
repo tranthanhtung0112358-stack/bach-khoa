@@ -14,7 +14,16 @@ const L = [
   ["van-hanh", "Tranh minh họa Vạn Hạnh xuất gia ở chùa Lục Tổ (tác phẩm hiện đại)", "center"],
   ["ly-thuong-kiet", "Tranh vẽ Lý Thường Kiệt và bài thơ 'Nam quốc sơn hà' (tác phẩm hiện đại)", "center 20%"],
   ["huyen-quang", "Tranh minh họa Thiền sư Huyền Quang (sách 'Tranh truyện lịch sử Việt Nam', NXB Kim Đồng)", "center 25%"],
-  ["phap-loa", "Tranh minh họa Thiền sư Pháp Loa (tác phẩm hiện đại)", "center 25%"]
+  ["phap-loa", "Tranh minh họa Thiền sư Pháp Loa (tác phẩm hiện đại)", "center 25%"],
+  ["luong-the-vinh", "Tranh minh họa Lương Thế Vinh và giai thoại cân voi (tác phẩm hiện đại)", "center 20%"],
+  ["alexandre-de-rhodes", "Chân dung Alexandre de Rhodes (tranh sơn dầu, thế kỷ XVII)", "center 25%"],
+  ["doan-thi-diem", "Tranh bìa sách 'Đoàn Thị Điểm' (Lê Phương Liên, tranh Văn Minh; NXB Kim Đồng)", "center 20%"],
+  ["nguyen-gia-thieu", "Tượng bán thân Nguyễn Gia Thiều nơi thờ tự (tác phẩm hiện đại)", "center 20%"],
+  ["ba-huyen-thanh-quan", "Tranh minh họa Bà Huyện Thanh Quan (tác phẩm hiện đại)", "center 15%"],
+  ["cao-ba-quat", "Tranh bìa sách 'Cao Bá Quát – Danh nhân truyện ký' (Trúc Khê; Alpha Books, NXB Thông Tấn)", "center 15%"],
+  ["nguyen-khuyen", "Ảnh chân dung Nguyễn Khuyến", "center 25%"],
+  ["truong-vinh-ky", "Ảnh chụp Trương Vĩnh Ký (thế kỷ XIX)", "center 15%"],
+  ["dao-tan", "Tượng bán thân Đào Tấn (ảnh từ đồ họa của TTXVN)", "center 20%"]
 ];
 L.forEach(([id, cap, pos]) => {
   SU.images["u-" + id] = { cap, by: U, lic: "", page: "", portrait: true, pos };
