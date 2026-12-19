@@ -23,7 +23,23 @@ const L = [
   ["cao-ba-quat", "Tranh bìa sách 'Cao Bá Quát – Danh nhân truyện ký' (Trúc Khê; Alpha Books, NXB Thông Tấn)", "center 15%"],
   ["nguyen-khuyen", "Ảnh chân dung Nguyễn Khuyến", "center 25%"],
   ["truong-vinh-ky", "Ảnh chụp Trương Vĩnh Ký (thế kỷ XIX)", "center 15%"],
-  ["dao-tan", "Tượng bán thân Đào Tấn (ảnh từ đồ họa của TTXVN)", "center 20%"]
+  ["dao-tan", "Tượng bán thân Đào Tấn (ảnh từ đồ họa của TTXVN)", "center 20%"],
+  ["alexandre-yersin", "Ảnh chụp Alexandre Yersin thời trẻ", "center 20%"],
+  ["tran-te-xuong", "Chân dung tái hiện Trần Tế Xương (tác phẩm hiện đại, không phải ảnh thật)", "center 25%"],
+  ["ngo-van-chieu", "Chân dung Quan phủ Ngô Văn Chiêu", "center 20%"],
+  ["tan-da", "Tranh chân dung Tản Đà (tác phẩm đời sau)", "center 30%"],
+  ["dao-duy-anh", "Ảnh chân dung Đào Duy Anh", "center 25%"],
+  ["nguyen-van-huyen", "Ảnh chân dung Nguyễn Văn Huyên thời trẻ", "center 20%"],
+  ["to-ngoc-van", "Ảnh chân dung họa sĩ Tô Ngọc Vân (báo in thập niên 1940)", "center 30%"],
+  ["nguyen-gia-tri", "Họa sĩ Nguyễn Gia Trí lúc về già (ảnh TTXVN)", "center 30%"],
+  ["nguyen-tuan", "Nhà văn Nguyễn Tuân với chiếc tẩu quen thuộc", "center 35%"],
+  ["han-mac-tu", "Ảnh chân dung Hàn Mặc Tử", "center 35%"],
+  ["xuan-dieu", "Ảnh chân dung Xuân Diệu thời trẻ", "center 25%"],
+  ["bui-xuan-phai", "Ảnh chân dung họa sĩ Bùi Xuân Phái", "center 25%"],
+  ["to-huu", "Ảnh chân dung nhà thơ Tố Hữu", "center 25%"],
+  ["huynh-phu-so", "Ảnh chân dung Huỳnh Phú Sổ thời trẻ", "center 25%"],
+  ["luu-huu-phuoc", "Ảnh chân dung nhạc sĩ Lưu Hữu Phước", "center 25%"],
+  ["pham-duy", "Nhạc sĩ Phạm Duy lúc về già", "center 30%"]
 ];
 L.forEach(([id, cap, pos]) => {
   SU.images["u-" + id] = { cap, by: U, lic: "", page: "", portrait: true, pos };
