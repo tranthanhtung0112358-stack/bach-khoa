@@ -65,6 +65,10 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 - Cập nhật mã Worker mà giữ bí mật VAPID: metadata `keep_bindings:["secret_text"]` + khai báo lại các binding còn lại (SUBS, SYNC, VAPID_PUBLIC, VAPID_SUBJECT).
 - Thử từ container: Playwright `chromium.launch({proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost'},args:['--ignore-certificate-errors']})`. Xóa khóa thử trong KV sau khi thử.
 
+## 5c. Địa chỉ cũ trên Cloudflare (đã chuyển hướng)
+- 3 Worker cũ `bach-khoa-lich-su`, `bach-khoa-dia-ly`, `bach-khoa-thien-van` (…ach-hoa-ich-u--pp.workers.dev) từng chứa bản cũ của ứng dụng. Từ 19/12/2026 chúng chỉ còn: chuyển hướng 302 sang GitHub Pages + `sw.js` "tự hủy" (gỡ service worker cũ, đưa cửa sổ sang địa chỉ mới). Đã tắt cron. Bản mã cũ lưu ở `assets/worker-cu/*.raw` (dạng multipart) nếu cần khôi phục; binding KV/bí mật cũ vẫn giữ (keep_bindings).
+- Nếu TOM thấy ứng dụng "thiếu tính năng" trên một máy: kiểm tra địa chỉ cài đặt (⋯ → Thông tin ứng dụng); nếu là workers.dev → gỡ và cài lại từ github.io.
+
 ## 6. Hình ảnh
 - Bộ quân cờ Alpha (lichess, dùng cá nhân) dạng `<symbol>`; bàn gỗ không sọc.
 - 3D: three.js (npm `three@0.160`) dựng trong Chromium headless: `scripts/3d/` (`scene.html`: mây/đền/tháp; `tokens.html`: hình tượng). Chạy `npm i three@0.160 playwright` trong thư mục đó rồi `SCENE=tokens.html node shoot2.js k=drum` (launch args `--use-gl=swiftshader --enable-unsafe-swiftshader --allow-file-access-from-files`). Quân mã Staunton: STL từ repo MIT `clarkerubber/Staunton-Pieces`.
