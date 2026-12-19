@@ -14,6 +14,7 @@
 .lt-title button{border:0;background:none;color:#fff;width:48px;height:44px;display:grid;place-items:center;padding:0}
 .lt-title svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .lt-stat{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:30;display:flex;justify-content:space-around;padding:8px 4px;background:var(--lt-bar2,#1a5288);color:#fff;font-weight:800;font-size:15px;border-top:1px solid rgba(255,255,255,.12)}
+.lt-stat{align-items:center}.lt-sync{border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-weight:800;font-size:13px;padding:5px 10px}
 .lt-stat b{color:#c6f27a}.lt-stat i{font-style:normal;color:#7fd6ff}
 .lt-map{position:relative;margin:0 auto;overflow:hidden}
 .lt-nw{position:absolute;transform:translate(-50%,-50%);z-index:3}
@@ -100,7 +101,7 @@
     const TS = BIG[TH.pat] ? T * 2 : T, tile = `data:image/svg+xml,${encodeURIComponent(BIG[TH.pat] ? `<svg xmlns="http://www.w3.org/2000/svg" width="${TS}" height="${TS}" viewBox="0 0 240 240"><rect width="240" height="240" fill="${TH.bg}"/>${BIG[TH.pat]}</svg>` : `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}"><rect width="${T}" height="${T}" fill="${TH.bg}"/>${PAT[TH.pat] || PAT.diamond}</svg>`)}`;
     const pct = tot ? Math.round(done / tot * 100) : 0;
     let h = `<div class="lt-title"><button data-lt="back" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${esc(CFG.title)}</h2>${window.Nhac ? `<button data-lt="bell" aria-label="Nhắc mỗi ngày"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>` : '<span></span>'}</div>
-<div class="lt-stat"><span>Đã đọc <b>${done}</b>/${tot}</span><span><i>${units.length}</i> chặng</span><span><b>${pct}%</b></span></div>
+<div class="lt-stat"><span>Đã đọc <b>${done}</b>/${tot}</span><span><i>${units.length}</i> chặng</span><span><b>${pct}%</b></span>${window.DongBo ? '<button class="lt-sync" data-lt="sync">🔄 Đồng bộ</button>' : ''}</div>
 <div class="lt-map" style="width:${W}px;height:${HT}px;${TH.img ? `background:${TH.bg} url('${TH.img}') center top/${Math.min(W, 560)}px auto repeat` : `background:url('${tile}') ${cx - H2}px ${(HT - BOT) % T - H2}px/${TS}px ${TS}px`}">`;
     units.forEach((u, gi) => {
       if (!u.items.length) return;
@@ -135,6 +136,7 @@
     const b = e.target.closest('[data-lt]'); if (!b) return;
     if (b.dataset.lt === 'back') go(CFG.home);
     if (b.dataset.lt === 'bell') window.Nhac.open();
+    if (b.dataset.lt === 'sync') window.DongBo.open();
     if (b.dataset.lt === 'go') { const c = all.find(x => !x.done) || all[0]; if (c) sheet(c); }
   });
   sh.addEventListener('click', e => {
