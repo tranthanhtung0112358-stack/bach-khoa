@@ -452,6 +452,22 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 .rdbtn{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px 8px;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:13px;line-height:1.2;background:#2e8b57;color:#fff;cursor:pointer}
 .rdbtn.on{background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 30%,transparent);opacity:.8}
 .rdbar .rdbtn{margin:10px 0 0;padding:10px 18px;font-size:14.5px}
+.nvh{font-size:clamp(26px,4vw,36px);margin:8px 0 4px}
+.nvseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.nvseg button{border:0;background:transparent;padding:8px 16px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.nvseg button[aria-pressed="true"]{background:var(--bronze);color:#fff}
+.nvq{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--ink);margin:4px 0 10px}
+.nvchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.nvchips button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.nvchips button small{opacity:.6}
+.nvchips button[aria-pressed="true"]{background:var(--c,var(--bronze));border-color:var(--c,var(--bronze));color:#fff}
+.nvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px}
+.nvc{position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--card,#fff);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 6px 16px -12px rgba(0,0,0,.4)}
+.nvc img,.nvc .nvph{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#e9e1d2}
+.nvc .nvph{display:grid;place-items:center;font:700 54px/1 var(--serif,serif);color:#a07a4a}
+.nvt{display:block;padding:7px 8px 9px}.nvt b{display:block;font-size:13.5px;line-height:1.25}.nvt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.nvb{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.nvb i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:2px 6px}
+.nvok{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#2e8b57;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .rdchip{display:inline-flex;align-items:center;gap:6px;margin:4px 0 8px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;font-size:13px}
 .rdchip.on{background:var(--patina);border-color:var(--patina);color:#fff}
 .rdbar{margin:28px 0 6px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:grid;gap:14px}
@@ -493,6 +509,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
     <a href="#lo-trinh" data-v="lo-trinh">Lộ trình</a>
     <a href="#hom-nay" data-v="hom-nay">Hôm nay</a>
     <a href="#tra-cuu" data-v="tra-cuu">Tra cứu</a>
+    <a href="#nhan-vat" data-v="nhan-vat">Nhân vật</a>
     <a href="#the-gioi" data-v="the-gioi">Thế giới</a>
     <a href="#on-tap" data-v="on-tap">Ôn tập</a>
     <a href="#nien-bieu" data-v="nien-bieu">Niên biểu</a>
@@ -522,6 +539,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
   <div id="v-on-tap" class="wrap page ontap" hidden></div>
   <div id="v-nien-bieu" class="wrap tl" hidden></div>
   <div id="v-trieu-dai" class="wrap page" hidden></div>
+  <div id="v-nhan-vat" class="wrap page nvpage" hidden></div>
   <div id="v-nguon" class="wrap page" hidden></div>
 </main>
 
@@ -533,7 +551,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
   <a href="#on-tap" data-v="on-tap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.5"/><circle cx="12" cy="17" r=".6"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Ôn tập</a>
   <a href="#nien-bieu" data-v="nien-bieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="6" r="2"/><circle cx="6" cy="13" r="2"/><circle cx="6" cy="19.5" r="1.5"/><path d="M10 6h10M10 13h8M10 19.5h6"/></svg>Niên biểu</a>
   <a href="#trieu-dai" data-v="trieu-dai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11"/></svg>Triều đại</a>
-  <a href="#nguon" data-v="nguon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5zM20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Nguồn</a>
+  <a href="#nhan-vat" data-v="nhan-vat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.6.1 4.4 1.8 5 4.8"/></svg>Nhân vật</a>
 </nav>
 
 <footer><div class="wrap">Nội dung do Claude biên soạn tóm lược từ các nguồn được dẫn ở từng mục. Khi trích dẫn học thuật, hãy đối chiếu nguyên văn và số trang trong ấn bản gốc.</div></footer>
@@ -570,6 +588,9 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 <script src="world-10.js"></script>
 <script src="world-11.js"></script>
 <script src="world-images-3.js"></script>
+<script src="data-13.js"></script>
+<script src="world-12.js"></script>
+<script src="nhan-vat.js"></script>
 <script src="kings.js"></script>
 <script src="data-them.js"></script>
 <script>
@@ -1111,9 +1132,42 @@ function drawToday() {
 }
 
 /* Điều hướng theo hash; "the-gioi" dùng chung khung Tra cứu nhưng với miền Thế giới */
+/* ---- Nhân vật tiêu biểu theo lĩnh vực ---- */
+const NVD = window.NV || { LV: {}, MAP: {}, TEN: {} };
+const nvSt = { realm: "vn", lv: "", q: "" };
+function nvList() {
+  const ids = new Set(Object.keys(NVD.MAP).filter(id => byId[id]));
+  E.forEach(e => { if (e.k === "nhan-vat") ids.add(e.id); });
+  return [...ids].map(id => byId[id]).filter(Boolean).sort((a, b) => (a.y || 0) - (b.y || 0));
+}
+const nvLv = e => NVD.MAP[e.id] || [];
+const nvName = e => NVD.TEN[e.id] || e.t.replace(/\s+(và|–)\s+.*$/, "").replace(/\s*\(.*\)$/, "");
+function drawNhanVat() {
+  const box = $("#v-nhan-vat"); if (!box) return;
+  const all = nvList().filter(e => realmOf(e) === nvSt.realm);
+  const q = nvSt.q.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  const list = all.filter(e => (!nvSt.lv || nvLv(e).includes(nvSt.lv)) && (!q || (e._h || "").includes(q)));
+  const cnt = k => all.filter(e => nvLv(e).includes(k)).length;
+  const [rn, rt, rp] = rdPct(list);
+  const card = e => {
+    const k = firstImg(e), lv = nvLv(e), L = NVD.LV;
+    return `<a class="nvc${RD[e.id] ? " rd" : ""}" href="#muc-${e.id}">${k ? `<img src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${(IMG[k] && IMG[k].pos) || "center 25%"}">` : `<span class="nvph">${esc(nvName(e).slice(0, 1))}</span>`}
+      <span class="nvt"><b>${esc(nvName(e))}</b><small>${esc(e.yl || "")}</small><span class="nvb">${lv.map(x => L[x] ? `<i style="--c:${L[x].mau}">${esc(L[x].ten.split(" – ")[0])}</i>` : "").join("")}</span></span>${RD[e.id] ? '<em class="nvok" title="Đã đọc">✓</em>' : ""}</a>`;
+  };
+  box.innerHTML = `<h2 class="nvh">Nhân vật tiêu biểu</h2>
+  <p class="sub">${all.length} nhân vật ${nvSt.realm === "vn" ? "Việt Nam" : "thế giới"} trên mọi lĩnh vực – đã đọc ${rn}/${rt} (${rp}%). Bấm vào thẻ để đọc tiểu sử.</p>
+  <div class="nvseg"><button data-nr="vn" aria-pressed="${nvSt.realm === "vn"}">Việt Nam</button><button data-nr="tg" aria-pressed="${nvSt.realm === "tg"}">Thế giới</button></div>
+  <input class="nvq" type="search" placeholder="Tìm nhân vật…" value="${esc(nvSt.q)}" aria-label="Tìm nhân vật">
+  <div class="nvchips"><button data-nl="" aria-pressed="${!nvSt.lv}">Tất cả <small>${all.length}</small></button>${Object.entries(NVD.LV).map(([k, v]) => cnt(k) ? `<button data-nl="${k}" aria-pressed="${nvSt.lv === k}" style="--c:${v.mau}">${esc(v.ten)} <small>${cnt(k)}</small></button>` : "").join("")}</div>
+  <div class="nvgrid">${list.map(card).join("") || '<p class="sub">Không có nhân vật phù hợp.</p>'}</div>
+  <p class="sub" style="margin-top:22px"><a href="#nguon">Nguồn tham khảo</a> · Ảnh: Wikimedia Commons và tư liệu, ghi rõ ở từng mục.</p>`;
+  box.querySelectorAll("[data-nr]").forEach(b => b.onclick = () => { nvSt.realm = b.dataset.nr; nvSt.lv = ""; drawNhanVat(); });
+  box.querySelectorAll("[data-nl]").forEach(b => b.onclick = () => { nvSt.lv = b.dataset.nl; drawNhanVat(); });
+  const qi = box.querySelector(".nvq"); qi.oninput = () => { nvSt.q = qi.value; const p = qi.selectionStart; drawNhanVat(); const n = $("#v-nhan-vat .nvq"); n.focus(); n.setSelectionRange(p, p); };
+}
 function show(v) {
   const view = v === "the-gioi" ? "tra-cuu" : v;
-  ["hom-nay", "tra-cuu", "on-tap", "nien-bieu", "trieu-dai", "nguon"].forEach(x => $("#v-" + x).hidden = x !== view);
+  ["hom-nay", "tra-cuu", "on-tap", "nien-bieu", "trieu-dai", "nhan-vat", "nguon"].forEach(x => $("#v-" + x).hidden = x !== view);
   document.querySelectorAll("nav.tabs a, nav.bnav a").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
 function route() {
@@ -1129,6 +1183,7 @@ function route() {
     st.cur = id; drawList(); openEntry(id, true);
     const it = document.querySelector(`.item[data-id="${id}"]`); if (it && !window.matchMedia("(max-width:860px)").matches) it.scrollIntoView({ block: "nearest" });
   } else if (h === "on-tap") { show(h); if (!$("#otq")) drawOnTap(); window.scrollTo({ top: MQ.matches ? 0 : document.querySelector("nav.tabs").offsetTop, behavior: "auto" }); }
+  else if (h === "nhan-vat") { show(h); drawNhanVat(); window.scrollTo({ top: MQ.matches ? 0 : document.querySelector("nav.tabs").offsetTop, behavior: "auto" }); }
   else if (["nien-bieu", "trieu-dai", "nguon"].includes(h)) { show(h); window.scrollTo({ top: document.querySelector("nav.tabs").offsetTop, behavior: "auto" }); }
   else if (h === "tra-cuu" || h === "the-gioi") { show(h); if (!st.cur) drawList(); }
   else show("hom-nay");
