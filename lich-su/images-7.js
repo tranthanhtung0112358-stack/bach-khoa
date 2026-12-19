@@ -39,7 +39,24 @@ const L = [
   ["to-huu", "Ảnh chân dung nhà thơ Tố Hữu", "center 25%"],
   ["huynh-phu-so", "Ảnh chân dung Huỳnh Phú Sổ thời trẻ", "center 25%"],
   ["luu-huu-phuoc", "Ảnh chân dung nhạc sĩ Lưu Hữu Phước", "center 25%"],
-  ["pham-duy", "Nhạc sĩ Phạm Duy lúc về già", "center 30%"]
+  ["pham-duy", "Nhạc sĩ Phạm Duy lúc về già", "center 30%"],
+  ["thich-nhat-hanh", "Thiền sư Thích Nhất Hạnh trong một buổi lễ", "center 15%"],
+  ["hoang-tuy", "Giáo sư Hoàng Tụy", "center 20%"],
+  ["lao-tu", "Tranh khắc 'Thái Thượng Lão Quân' – hình tượng Lão Tử (tác phẩm đời sau)", "center 30%"],
+  ["giesu", "Tranh 'Chúa Kitô Đấng an ủi' của Carl Bloch (1875)", "center 15%"],
+  ["ly-bach", "Tranh chân dung Lý Bạch (tác phẩm đời sau)", "center 30%"],
+  ["leonardo-da-vinci", "Chân dung Leonardo da Vinci (tranh khắc theo bức chân dung tự họa)", "center 25%"],
+  ["michelangelo", "Chân dung Michelangelo do Daniele da Volterra vẽ", "center 30%"],
+  ["martin-luther", "Chân dung Martin Luther do Lucas Cranach vẽ (1528)", "center 25%"],
+  ["shakespeare", "Bức chân dung 'Chandos' được cho là của Shakespeare", "center 25%"],
+  ["galileo", "Chân dung Galileo do Justus Sustermans vẽ (1636)", "center 20%"],
+  ["newton", "Chân dung Isaac Newton do Godfrey Kneller vẽ (1689)", "center 20%"],
+  ["beethoven", "Chân dung Beethoven do Joseph Karl Stieler vẽ (1820)", "center 20%"],
+  ["darwin", "Ảnh chụp Charles Darwin lúc về già", "center 25%"],
+  ["pasteur", "Ảnh chụp Louis Pasteur", "center 20%"],
+  ["tolstoy", "Chân dung Tolstoy do Ilya Repin vẽ (1887)", "center 15%"],
+  ["marie-curie", "Ảnh chụp Marie Curie khoảng năm 1920", "center 20%"],
+  ["picasso", "Pablo Picasso tại xưởng vẽ", "center 20%"]
 ];
 L.forEach(([id, cap, pos]) => {
   SU.images["u-" + id] = { cap, by: U, lic: "", page: "", portrait: true, pos };
