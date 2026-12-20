@@ -204,6 +204,12 @@ dialog input{width:100%}
 .pxsum b{display:block;font-size:clamp(24px,5vw,34px);line-height:1.1}.pxsum span{font-size:13px;color:var(--mut)}
 .pxsl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pxsl button{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:4px 10px 4px 4px;font-size:14px;font-weight:500}.pxsl img{width:32px;height:32px;border-radius:8px;object-fit:cover}
 .pxbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.gal{border-top:1.5px solid var(--line);padding:8px 0}.gal summary{cursor:pointer;padding:8px 0;font-size:17px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gab{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font-weight:400;margin:6px 0;padding:10px 12px;line-height:1.4}
+.gab .gan{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:800}
+.gab.ok .gan{background:var(--g);color:#fff}.gab.nx{border-color:var(--band);box-shadow:inset 4px 0 0 var(--band)}.gab.nx .gan{background:var(--band);color:#fff}
+.gabn{margin:0 0 8px;font-size:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--band) 10%,var(--card))}
+.gares{margin:12px 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--o) 16%,var(--card));display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gares.ok{background:color-mix(in srgb,var(--g) 16%,var(--card))}
 </style>
 </head>
 <body>
@@ -751,13 +757,13 @@ while($('log').children.length>6)$('log').lastChild.remove();newQ()};
 const K_PX='pao-px';let PX=rd(K_PX)||{};PX.rec=PX.rec||{};PX.t=PX.t||{};
 const savePX=()=>wr(K_PX,PX);
 const KN={p:'Người',a:'Hành động',o:'Đồ vật'};
-const PXM={chon:'Số → Hình',go:'Hình → Số',sn:'Thi số nhanh',flash:'Số chớp'};
+const PXM={ga:'📋 Giáo án',chon:'Số → Hình',go:'Hình → Số',sn:'Thi số nhanh',flash:'Số chớp'};
 const PXD={chon:'Hiện một số. Chọn thật nhanh hình đúng trong 4 hình. Máy tính: phím 1–4.',
 go:'Hiện một hình. Gõ ngay số 2 chữ số của hình đó, không cần bấm xác nhận.',
 sn:'Giống môn Speed Numbers ở các giải thi trí nhớ: nhớ một bảng số trong thời gian quy định, rồi viết lại. Mỗi hàng 12 chữ số = 2 cảnh PAO (khung đỏ). Chấm theo luật thi: hàng đúng hết được 12 điểm, sai 1 chữ số được 6 điểm, sai 2 trở lên được 0.',
 flash:'Giống môn Spoken Numbers: các cặp số hiện lần lượt, mỗi cặp một lần, không xem lại. Sau đó viết lại cả dãy. Điểm là số chữ số đúng liên tiếp tính từ đầu, dừng ở lỗi đầu tiên.'};
-const po=Object.assign({m:'chon',n:'20',k:'p',r:'all',d:'48',mt:'120',fd:'20',fs:'1'},rd('pao-px-ui')||{});
-let pm=PXM[po.m]?po.m:'chon',px=null,pxT=null;
+const po=Object.assign({m:'ga',n:'20',k:'p',r:'all',d:'48',mt:'120',fd:'20',fs:'1'},rd('pao-px-ui')||{});
+let pm=PXM[po.m]?po.m:'ga',px=null,pxT=null,pxLast=null;
 const savePo=()=>wr('pao-px-ui',po);
 const fmtS=s=>{s=Math.round(s);return s>=60?Math.floor(s/60)+' phút'+(s%60?' '+s%60+' giây':''):s+' giây'};
 const sec=ms=>(ms/1000).toFixed(2).replace('.',',')+' giây';
@@ -766,35 +772,80 @@ const rOpts=[['all','Tất cả 00–99'],['slow','Số chậm nhất'],...[...A
 function pxSlow(n){return Object.entries(PX.t).map(([k,s])=>[+k,s.ms+1500*s.x/(s.n+s.x||1),s]).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 function pxPool(){if(po.r==='slow'){const s=pxSlow(12).map(x=>x[0]);if(s.length>=4)return s}
 return [...Array(100).keys()].filter(i=>po.r==='all'||po.r==='slow'||Math.floor(i/10)===+po.r)}
+
+/* giáo án: 35 bài từ dễ đến khó */
+const GLV=['Cấp 1 · Làm quen 100 Người','Cấp 2 · Hai chiều Người · Hành động · Đồ vật','Cấp 3 · Tăng tốc tới chuẩn thi','Cấp 4 · Thi số nhanh','Cấp 5 · Số chớp'];
+const GA=[];const ga=(lv,m,o,t,tip)=>GA.push({id:GA.length+1,lv,m,o,...t,tip});
+for(let d=0;d<10;d++)ga(0,'chon',{r:String(d),k:'p',n:'10'},{acc:100,ms:3},d===0?'Nhìn số, đọc thầm 2 chữ cái (0=O…9=N), rồi thấy người.':'Chục '+d+' = chữ '+L[d]+'. Mỗi người: nghĩ tới khuôn mặt trước khi chọn.');
+ga(1,'chon',{r:'all',k:'p',n:'20'},{acc:90,ms:2.5},'Cả 100 người, trộn ngẫu nhiên.');
+ga(1,'go',{r:'all',k:'p',n:'20'},{acc:90,ms:3},'Chiều ngược: thấy mặt, nói ngay số.');
+ga(1,'chon',{r:'all',k:'a',n:'20'},{acc:90,ms:3},'Hành động: tưởng tượng người đó đang làm, rồi chọn.');
+ga(1,'go',{r:'all',k:'a',n:'20'},{acc:90,ms:3.5},'Thấy hành động, nhớ ra ai làm, rồi ra số.');
+ga(1,'chon',{r:'all',k:'o',n:'20'},{acc:90,ms:3},'Đồ vật: hình dung người đó cầm món đồ.');
+ga(1,'go',{r:'all',k:'o',n:'20'},{acc:90,ms:3.5},'Thấy đồ vật, ra ngay số.');
+ga(2,'chon',{r:'all',k:'mix',n:'50'},{acc:90,ms:2},'Trộn cả ba loại hình, 50 câu liền.');
+ga(2,'go',{r:'all',k:'mix',n:'50'},{acc:90,ms:2.5},'Trộn cả ba loại hình, gõ số.');
+ga(2,'go',{r:'slow',k:'p',n:'20'},{acc:95,ms:2},'Chỉ luyện các số bạn đang nghĩ lâu nhất (xem danh sách bên dưới).');
+ga(2,'chon',{r:'all',k:'p',n:'100'},{acc:95,ms:1.5},'100 câu, nhịp đều, không dừng.');
+ga(2,'go',{r:'all',k:'p',n:'100'},{acc:95,ms:1.5},'Chuẩn của người thi: dưới 1,5 giây mỗi hình.');
+ga(2,'go',{r:'all',k:'mix',n:'100'},{acc:95,ms:1.5},'Bài khó nhất cấp 3: trộn cả ba, 100 câu.');
+ga(3,'sn',{d:'12',mt:'60'},{s:12},'2 cảnh PAO. Đi chậm, làm cảnh thật sống động.');
+ga(3,'sn',{d:'24',mt:'60'},{s:24},'4 cảnh. Đặt mỗi cảnh vào một vị trí quen trong nhà.');
+ga(3,'sn',{d:'24',mt:'30'},{s:24},'Vẫn 4 cảnh, còn một nửa thời gian.');
+ga(3,'sn',{d:'48',mt:'120'},{s:36},'8 cảnh. Ôn lại đường đi 1 lần trước khi viết.');
+ga(3,'sn',{d:'48',mt:'60'},{s:36},'8 cảnh trong 1 phút: mỗi cảnh khoảng 7 giây.');
+ga(3,'sn',{d:'72',mt:'120'},{s:48},'12 cảnh. Ưu tiên chắc chắn hơn nhanh.');
+ga(3,'sn',{d:'120',mt:'300'},{s:72},'20 cảnh trong 5 phút: gần như một lượt thi thật.');
+ga(4,'flash',{fd:'10',fs:'3'},{s:10},'Mỗi cặp 3 giây: đủ thời gian dựng cảnh.');
+ga(4,'flash',{fd:'20',fs:'2'},{s:20},'Nhịp P → A → O, cứ 3 cặp thành 1 cảnh.');
+ga(4,'flash',{fd:'20',fs:'1'},{s:16},'1 giây mỗi cặp: chỉ kịp nhìn thấy hình, đừng dịch.');
+ga(4,'flash',{fd:'30',fs:'1'},{s:24},'5 cảnh liền, giữ nhịp đều.');
+ga(4,'flash',{fd:'40',fs:'1'},{s:30},'Bài bền sức.');
+ga(4,'flash',{fd:'40',fs:'0.5'},{s:20},'Nửa giây mỗi cặp: phản xạ thuần.');
+const gaGoal=g=>g.m==='sn'?`≥ ${g.s} điểm`:g.m==='flash'?`≥ ${g.s} chữ số liên tiếp`:`đúng ≥ ${g.acc}%, ≤ ${String(g.ms).replace('.',',')} giây/câu`;
+const gaName=g=>g.m==='sn'?`Thi số nhanh: ${g.o.d} chữ số, nhớ ${fmtS(+g.o.mt)}`:g.m==='flash'?`Số chớp: ${g.o.fd} chữ số, ${String(g.o.fs).replace('.',',')} giây/cặp`:`${g.m==='chon'?'Số → ':'Hình → Số · '}${g.o.k==='mix'?'trộn P·A·O':KN[g.o.k]} · ${g.o.r==='all'?'00–99':g.o.r==='slow'?'số chậm nhất':g.o.r+'0–'+g.o.r+'9'} · ${g.o.n} câu`;
+PX.ga=PX.ga||{};
+const gaNext=()=>GA.find(g=>!PX.ga[g.id])||null;
+function gaList(){const nx=gaNext();let h=`<p class="lead" style="margin-top:0">35 bài từ dễ đến khó. Đạt mục tiêu một bài thì sang bài sau; làm lại bài cũ bất cứ lúc nào để giữ phong độ. Mỗi ngày 10–15 phút là đủ.</p>`;
+GLV.forEach((n,lv)=>{const gs=GA.filter(g=>g.lv===lv),dn=gs.filter(g=>PX.ga[g.id]).length;
+h+=`<details class="gal"${(nx?nx.lv===lv:lv===0)?' open':''}><summary><b>${n}</b> <span class="small">${dn}/${gs.length} bài đạt</span></summary>`+gs.map(g=>{const r=PX.ga[g.id];return `<button type="button" class="gab${r?' ok':''}${nx===g?' nx':''}" data-ga="${g.id}"><span class="gan">${r?'✓':g.id}</span><span><b>Bài ${g.id}.</b> ${esc(gaName(g))}<br><span class="small">Mục tiêu: ${gaGoal(g)} · ${esc(g.tip)}${r?` · đã đạt ${new Date(r.at).toLocaleDateString('vi-VN')}`:''}</span></span></button>`}).join('')+'</details>'});
+return h}
+function gaStart(id){const g=GA[id-1];if(!g)return;pxStop();pm=po.m=g.m;Object.assign(po,g.o);savePo();pxUI();pxStart();if(px)px.drill=g;pxLast=g;
+const b=document.createElement('div');b.innerHTML=gaBn();if(b.firstChild)$('pxs').prepend(b.firstChild)}
+const gaBn=()=>px&&px.drill?`<p class="gabn">📋 <b>Bài ${px.drill.id}</b> · mục tiêu ${gaGoal(px.drill)}</p>`:'';
+function gaCheck(g,pass,txt){if(!g)return '';if(pass){PX.ga[g.id]={at:Date.now()};savePX();const nx=gaNext();
+return `<div class="gares ok">✅ <b>Đạt mục tiêu Bài ${g.id}</b> (${txt}). ${nx?`<button type="button" class="pri" data-ga="${nx.id}">Bài ${nx.id} →</button>`:'Bạn đã đạt cả 35 bài!'}</div>`}
+return `<div class="gares">Bài ${g.id} chưa đạt: cần ${gaGoal(g)}, lần này ${txt}. Thử lại nhé.</div>`}
 const pxKey=()=>pm==='sn'?'sn-'+po.d:pm==='flash'?`flash-${po.fd}-${po.fs}`:pm+'-'+po.k;
 function pxRecHTML(){const r=PX.rec[pxKey()];if(!r)return '<p class="small">Chưa có kỷ lục cho cài đặt này.</p>';
 return `<p class="small">🏆 Kỷ lục: ${pm==='sn'?`<b>${r.s}</b> điểm / ${po.d} chữ số, nhớ trong ${fmtS(r.mt)}`:pm==='flash'?`<b>${r.s}</b> chữ số liên tiếp`:`trung bình <b>${sec(r.ms)}</b>/câu, đúng ${r.acc}% (${r.n} câu)`} · ${new Date(r.at).toLocaleDateString('vi-VN')}</p>`}
-function pxOpts(){let h='';
+function pxOpts(){let h='';if(pm==='ga'){const dn=GA.filter(g=>PX.ga[g.id]).length,nx=gaNext();$('pxo').innerHTML=`<span class="small">Đã đạt <b>${dn}/${GA.length}</b> bài</span>`+(nx?`<button class="pri" type="button" data-ga="${nx.id}" id="pxgo">Làm bài ${nx.id} →</button>`:'');return}
 if(pm==='chon'||pm==='go')h=pxSel('r','Nhóm',rOpts)+pxSel('k','Hình',[['p','Người'],['a','Hành động'],['o','Đồ vật'],['mix','Trộn cả ba']])+pxSel('n','Số câu',[['10','10'],['20','20'],['50','50'],['100','100']]);
-else if(pm==='sn')h=pxSel('d','Số chữ số',[['24','24'],['48','48'],['72','72'],['120','120']])+pxSel('mt','Thời gian nhớ',[['60','1 phút'],['120','2 phút'],['300','5 phút'],['0','Không giới hạn']]);
+else if(pm==='sn')h=pxSel('d','Số chữ số',[['12','12'],['24','24'],['48','48'],['72','72'],['120','120']])+pxSel('mt','Thời gian nhớ',[['30','30 giây'],['60','1 phút'],['120','2 phút'],['300','5 phút'],['0','Không giới hạn']]);
 else h=pxSel('fd','Số chữ số',[['10','10'],['20','20'],['30','30'],['40','40'],['60','60']])+pxSel('fs','Mỗi cặp hiện',[['0.5','0,5 giây'],['1','1 giây'],['1.5','1,5 giây'],['2','2 giây'],['3','3 giây']]);
 $('pxo').innerHTML=h+'<button class="pri" id="pxgo" type="button">Bắt đầu</button>';
 $('pxo').querySelectorAll('select').forEach(s=>s.onchange=()=>{po[s.dataset.o]=s.value;savePo();pxStop();pxIdle()});
-$('pxgo').onclick=pxStart}
+$('pxgo').onclick=()=>{pxLast=null;pxStart()}}
 $('pxm').innerHTML=Object.entries(PXM).map(([k,t])=>`<button type="button" data-m="${k}">${t}</button>`).join('');
+$('pxo').addEventListener('click',ev=>{const b=ev.target.closest('button[data-ga]');if(b)gaStart(+b.dataset.ga)});
 $('pxm').onclick=ev=>{const b=ev.target.closest('button[data-m]');if(!b)return;pxStop();pm=po.m=b.dataset.m;savePo();pxUI()};
 function pxUI(){$('pxm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===pm));pxOpts();pxIdle();pxSide()}
-function pxIdle(){if(px)return;$('pxs').innerHTML=`<p class="lead" style="margin-top:0">${PXD[pm]}</p>${pxRecHTML()}`;$('pxgo')&&($('pxgo').textContent='Bắt đầu')}
+function pxIdle(){if(px)return;if(pm==='ga'){$('pxs').innerHTML=gaList();return}$('pxs').innerHTML=`<p class="lead" style="margin-top:0">${PXD[pm]}</p>${pxRecHTML()}`;$('pxgo')&&($('pxgo').textContent='Bắt đầu')}
 function pxSide(){const s=pxSlow(10).filter(x=>x[2].n+x[2].x>0);
 $('pxr').innerHTML=`<h3>Số phản xạ chậm nhất</h3>`+(s.length?`<p class="small">Tính từ các lần chơi Số → Hình và Hình → Số (thời gian trung bình gần đây, sai bị cộng thêm). Bấm để xem hồ sơ.</p><div class="pxsl">${s.map(([i,,t])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)} · ${sec(t.ms||0)}${t.x?` · sai ${t.x}`:''}</span></button>`).join('')}</div><div class="row"><button type="button" id="pxslow">Luyện các số này</button><button type="button" id="pxclr" class="lnk">Xóa thống kê phản xạ</button></div>`:'<p class="small">Chơi Số → Hình hoặc Hình → Số vài lượt, các số bạn nghĩ lâu nhất sẽ hiện ở đây để luyện riêng.</p>');
 const sl=$('pxslow');if(sl)sl.onclick=()=>{po.r='slow';if(pm!=='chon'&&pm!=='go')pm=po.m='go';savePo();pxUI();pxStart();$('pxs').scrollIntoView({block:'start',behavior:'smooth'})};
-const cl=$('pxclr');if(cl)cl.onclick=()=>{if(confirm('Xóa thống kê tốc độ từng số và mọi kỷ lục phản xạ?')){PX={rec:{},t:{}};savePX();pxStop();pxUI()}}}
+const cl=$('pxclr');if(cl)cl.onclick=()=>{if(confirm('Xóa thống kê tốc độ từng số và mọi kỷ lục phản xạ?')){PX={rec:{},t:{},ga:PX.ga};savePX();pxStop();pxUI()}}}
 $('pxr').onclick=ev=>{const b=ev.target.closest('button[data-hs]');if(b)showHS(+b.dataset.hs)};
 function pxStop(){clearInterval(pxT);pxT=null;if(px)clearTimeout(px.to);px=null}
 function pxTick(f){clearInterval(pxT);pxT=setInterval(()=>{if(location.hash!=='#phan-xa'){pxStop();pxIdle();return}f()},100)}
 const KP=`<div class="pxkp">${[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join('')}<button type="button" data-d="b" aria-label="Xóa">⌫</button><button type="button" data-d="0">0</button><button type="button" data-d="ok">✓</button></div>`;
-function pxStart(){pxStop();$('pxgo').textContent='Chơi lại';requestAnimationFrame(()=>{const y=$('pxs').getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})});if(pm==='sn')return snStart();if(pm==='flash')return flStart();
+function pxStart(){pxStop();if($('pxgo'))$('pxgo').textContent='Chơi lại';requestAnimationFrame(()=>{const y=$('pxs').getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})});if(pm==='sn')return snStart();if(pm==='flash')return flStart();
 const pool=pxPool(),N=+po.n;let q=[];while(q.length<N)q.push(...shuf(pool));
 px={m:pm,q:q.slice(0,N),i:0,ok:0,ms:[],miss:[],start:Date.now()};pxQ()}
 const pxK=()=>po.k==='mix'?pick(['p','a','o']):po.k;
 function pxPre(i){if(i==null)return;['p','a','o'].forEach(k=>{const m=new Image();m.src=`img/${pad(i)}_${k}.jpg`})}
 function pxQ(){const i=px.q[px.i],k=pxK();px.k=k;px.cur=i;px.lock=false;px.buf='';
-const head=`<div class="row pxh"><span>Câu <b>${px.i+1}</b>/${px.q.length}</span><span class="G">Đúng <b>${px.ok}</b></span><span id="pxclk" class="mut">0,0 s</span><button type="button" class="lnk" data-x="1">Dừng</button></div>`;
+const head=gaBn()+`<div class="row pxh"><span>Câu <b>${px.i+1}</b>/${px.q.length}</span><span class="G">Đúng <b>${px.ok}</b></span><span id="pxclk" class="mut">0,0 s</span><button type="button" class="lnk" data-x="1">Dừng</button></div>`;
 if(px.m==='chon'){const near=[...Array(100).keys()].filter(j=>j!==i&&(Math.floor(j/10)===Math.floor(i/10)||j%10===i%10)),all=[...Array(100).keys()].filter(j=>j!==i);
 const d=[...new Set([pick(near),...shuf(all)])].slice(0,3);px.opt=shuf([i,...d]);
 $('pxs').innerHTML=head+`<div class="pxn">${pad(i)}</div><p class="ltr" style="margin:0">Chọn <b>${KN[k]}</b></p><div class="pxo4">${px.opt.map((j,n)=>`<button type="button" data-j="${j}"><span class="pxi">${im(j,'',k)}</span><span>${esc(E[j][k])}</span><kbd>${n+1}</kbd></button>`).join('')}</div>`}
@@ -816,10 +867,10 @@ const slow=[...p.ms].sort((a,b)=>b[1]-a[1]).slice(0,5);
 $('pxs').innerHTML=`<h3>${rec?'🏆 Kỷ lục mới!':'Kết quả'}</h3><div class="pxsum"><div><b class="G">${p.ok}/${n}</b><span>câu đúng (${acc}%)</span></div><div><b>${avg?sec(avg).replace(' giây',' s'):'–'}</b><span>trung bình mỗi câu đúng</span></div><div><b>${fmtS((Date.now()-p.start)/1000)}</b><span>tổng thời gian</span></div></div>`
 +(p.miss.length?`<h3>Nhầm</h3><div class="pxsl">${p.miss.map(([i,j])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)}${j!=null&&j>=0?` <span class="mut">(bạn chọn ${pad(j)})</span>`:''}</span></button>`).join('')}</div>`:'')
 +(slow.length?`<h3>Nghĩ lâu nhất lượt này</h3><div class="pxsl">${slow.map(([i,t])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)} · ${sec(t)}</span></button>`).join('')}</div>`:'')
-+pxRecHTML()+`<div class="pxbar"><button type="button" class="pri" data-again="1">Chơi lại</button></div>`;
++pxRecHTML()+gaCheck(p.drill,p.drill&&n===p.q.length&&acc>=p.drill.acc&&avg>0&&avg<=p.drill.ms*1000,`đúng ${acc}%, ${sec(avg)}/câu${n<p.q.length?', chưa làm hết bài':''}`)+`<div class="pxbar"><button type="button" data-again="1">Chơi lại</button></div>`;
 pxSide()}
 $('pxs').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
-if(b.dataset.x)return pxEnd();if(b.dataset.again)return pxStart();if(b.dataset.hs)return showHS(+b.dataset.hs);
+if(b.dataset.ga)return gaStart(+b.dataset.ga);if(b.dataset.x)return pxEnd();if(b.dataset.again)return pxLast?gaStart(pxLast.id):pxStart();if(b.dataset.hs)return showHS(+b.dataset.hs);
 if(b.dataset.j!=null)return pxAns(+b.dataset.j);if(b.dataset.d!=null)return pxIn(b.dataset.d);
 if(b.dataset.mv)return snMove(+b.dataset.mv);if(b.dataset.rec)return snRecall();if(b.dataset.grade)return snGrade();};
 $('pxs').addEventListener('click',ev=>{if(!px||!px.ph)return;const c=ev.target.closest('i[data-p]');if(c&&px.ph==='rec'){px.c=+c.dataset.p;snRec();return}
@@ -842,11 +893,11 @@ const rndD=n=>Array.from({length:n},()=>Math.random()*10|0);
 function snStart(){px={m:'sn',ph:'memo',dg:rndD(+po.d),g:0,start:Date.now(),mt:+po.mt};snMemo();
 pxTick(()=>{if(px.ph!=='memo')return;const el=(Date.now()-px.start)/1000,c=$('pxclk');if(px.mt&&el>=px.mt){snRecall();return}if(c)c.textContent=px.mt?fmtS(px.mt-el)+' còn lại':fmtS(el)})}
 function snMove(s){if(!px||px.ph!=='memo')return;const G=Math.ceil(px.dg.length/6);px.g=Math.max(0,Math.min(G-1,px.g+s));snMemo()}
-function snMemo(){$('pxs').innerHTML=`<div class="row pxh"><span><b>Nhớ</b> ${px.dg.length} chữ số</span><span id="pxclk" class="mut"></span><button type="button" class="lnk" data-x="1">Dừng</button></div><p class="small" style="margin:0">Mỗi khung là 1 cảnh: Người · Hành động · Đồ vật. Chạm khung (hoặc ◀ ▶) để dời điểm nhìn.</p>`
+function snMemo(){$('pxs').innerHTML=gaBn()+`<div class="row pxh"><span><b>Nhớ</b> ${px.dg.length} chữ số</span><span id="pxclk" class="mut"></span><button type="button" class="lnk" data-x="1">Dừng</button></div><p class="small" style="margin:0">Mỗi khung là 1 cảnh: Người · Hành động · Đồ vật. Chạm khung (hoặc ◀ ▶) để dời điểm nhìn.</p>`
 +pxGrid(p=>`<i>${px.dg[p]}</i>`)+`<div class="pxbar"><button type="button" data-mv="-1" aria-label="Cảnh trước">◀</button><button type="button" data-mv="1" aria-label="Cảnh sau">▶</button><button type="button" class="pri" data-rec="1">Nhớ xong · Viết lại</button></div>`}
 function snRecall(){if(!px)return;px.memoS=px.m==='sn'?(Date.now()-px.start)/1000:px.memoS;px.ph='rec';px.ans=px.dg.map(()=>'');px.c=0;px.rs=Date.now();snRec();
 pxTick(()=>{const c=$('pxclk');if(c&&px.ph==='rec')c.textContent=fmtS((Date.now()-px.rs)/1000)})}
-function snRec(){$('pxs').innerHTML=`<div class="row pxh"><span><b>Viết lại</b> ${px.dg.length} chữ số</span><span id="pxclk" class="mut">${fmtS((Date.now()-px.rs)/1000)}</span><button type="button" class="lnk" data-x="1">Bỏ</button></div><p class="small" style="margin:0">Chạm một ô để sửa. Ô để trống tính là sai.</p>`
+function snRec(){$('pxs').innerHTML=gaBn()+`<div class="row pxh"><span><b>Viết lại</b> ${px.dg.length} chữ số</span><span id="pxclk" class="mut">${fmtS((Date.now()-px.rs)/1000)}</span><button type="button" class="lnk" data-x="1">Bỏ</button></div><p class="small" style="margin:0">Chạm một ô để sửa. Ô để trống tính là sai.</p>`
 +pxGrid(p=>`<i data-p="${p}" class="${p===px.c?'c':''}${px.ans[p]===''?' e':''}">${px.ans[p]===''?'·':px.ans[p]}</i>`)+KP+`<div class="pxbar"><button type="button" class="pri" data-grade="1">Chấm điểm</button></div>`}
 function snGrade(){if(!px||px.ph!=='rec')return;const p=px;clearInterval(pxT);px=null;const d=p.dg.length,ok=p.dg.map((v,i)=>String(v)===p.ans[i]);
 const tot=ok.filter(Boolean).length;let run=0;while(run<d&&ok[run])run++;
@@ -855,7 +906,7 @@ const key=p.m==='sn'?'sn-'+po.d:`flash-${po.fd}-${po.fs}`,r=PX.rec[key];const re
 if(rec){PX.rec[key]={s,mt:Math.round(p.memoS),at:Date.now()};savePX()}
 $('pxs').innerHTML=`<h3>${rec?'🏆 Kỷ lục mới!':'Kết quả'}</h3><div class="pxsum"><div><b class="G">${s}</b><span>${p.m==='sn'?'điểm theo luật thi':'chữ số đúng liên tiếp'}</span></div><div><b>${tot}/${d}</b><span>chữ số đúng</span></div><div><b>${fmtS(p.memoS)}</b><span>${p.m==='sn'?'thời gian nhớ':'thời gian xem'}</span></div></div>`
 +(p.m==='sn'?`<p class="small" style="text-align:center">Điểm từng hàng: ${rows.join(' · ')}</p>`:'')
-+pxGrid(i=>`<i class="${ok[i]?'r':'w'}" data-k="${p.dg[i]}">${p.ans[i]===''?'·':p.ans[i]}</i>`,p.dg)+`<p class="small" style="text-align:center">Chữ xanh: đúng · Chữ đỏ gạch ngang: sai, số đúng ghi nhỏ bên dưới.</p>`+pxRecHTML()+`<div class="pxbar"><button type="button" class="pri" data-again="1">Chơi lại</button></div>`;
++pxGrid(i=>`<i class="${ok[i]?'r':'w'}" data-k="${p.dg[i]}">${p.ans[i]===''?'·':p.ans[i]}</i>`,p.dg)+`<p class="small" style="text-align:center">Chữ xanh: đúng · Chữ đỏ gạch ngang: sai, số đúng ghi nhỏ bên dưới.</p>`+pxRecHTML()+gaCheck(p.drill,p.drill&&s>=p.drill.s,p.m==='sn'?`${s} điểm`:`${s} chữ số liên tiếp`)+`<div class="pxbar"><button type="button" data-again="1">Chơi lại</button></div>`;
 px=null}
 /* số chớp: mỗi cặp hiện một lần */
 function flStart(){const d=+po.fd,st=+po.fs*1000;px={m:'flash',ph:'show',dg:rndD(d),k:0,memoS:d/2*st/1000};
