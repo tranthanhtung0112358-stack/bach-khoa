@@ -170,13 +170,47 @@ dialog input{width:100%}
 .ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:flex-end}
 .ft .l{margin-right:auto}
 @media(prefers-reduced-motion:no-preference){.card,.scene{transition:background .2s}}
+.pxm{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.pxm button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+#pxo{margin-bottom:14px}
+.pxh{justify-content:space-between;font-size:15px;margin-bottom:6px}.pxh b{font-size:18px}
+.pxn{font-size:clamp(88px,20vw,150px);font-weight:800;line-height:1;text-align:center;letter-spacing:-.03em;margin:6px 0 2px}
+.pxo4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(min-width:900px){.pxo4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pxo4 button{display:flex;flex-direction:column;gap:6px;padding:6px 6px 10px;text-align:center;font-size:15px;line-height:1.25;position:relative;touch-action:manipulation}
+.pxi{display:block;width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:#0b1a33}.pxi img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.pxo4 kbd{position:absolute;top:10px;left:10px;background:#000a;color:#fff;border-radius:6px;padding:0 6px;font:600 12px/1.6 inherit}
+@media(hover:none){.pxo4 kbd{display:none}}
+.pxo4 button.right{background:var(--g);color:#fff;border-color:var(--g)}.pxo4 button.wrong{background:var(--p);color:#fff;border-color:var(--p)}
+.pxpic{width:min(100%,420px);margin:6px auto 0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#0b1a33}.pxpic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.pxcap{text-align:center;margin:8px 0 0;font-size:17px}
+.pxin{font-size:52px;font-weight:800;text-align:center;letter-spacing:.12em;line-height:1.2;min-height:1.3em;margin:2px 0 8px}
+.pxin.ok{color:var(--g)}.pxin.no{color:var(--p);font-size:24px;letter-spacing:0;display:grid;place-items:center}
+.pxkp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:10px auto 0}
+.pxkp button{min-height:56px;font-size:24px;touch-action:manipulation}
+.pxkp button[data-d=ok]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:18px}
+.pxgrid{display:grid;gap:10px;margin:14px 0;font-variant-numeric:tabular-nums}
+.pxrow{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center}
+.pxg{display:inline-flex;gap:5px;padding:4px 6px;border-radius:10px;border:2px solid transparent;cursor:pointer}
+.pxg.on{border-color:var(--band);background:color-mix(in srgb,var(--band) 12%,var(--card))}
+.pxp{display:inline-flex}
+.pxp i{font-style:normal;font-size:clamp(19px,4.6vw,30px);font-weight:700;width:.75em;text-align:center;position:relative;border-radius:4px}
+.pxp i.c{background:color-mix(in srgb,var(--a) 30%,transparent);box-shadow:inset 0 -3px 0 var(--a)}
+.pxp i.e{color:var(--line)}
+.pxp i.r{color:var(--g)}.pxp i.w{color:var(--p);text-decoration:line-through}
+.pxp i.w::after{content:attr(data-k);position:absolute;top:92%;left:0;right:0;font-size:12px;color:var(--g);text-decoration:none}
+.pxfl{font-size:clamp(110px,26vw,200px);font-weight:800;text-align:center;line-height:1.1;min-height:1.2em;margin:16px 0;letter-spacing:-.02em}
+.pxsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:14px 0}
+.pxsum b{display:block;font-size:clamp(24px,5vw,34px);line-height:1.1}.pxsum span{font-size:13px;color:var(--mut)}
+.pxsl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pxsl button{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:4px 10px 4px 4px;font-size:14px;font-weight:500}.pxsl img{width:32px;height:32px;border-radius:8px;object-fit:cover}
+.pxbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 </style>
 </head>
 <body>
 <header><div class="in">
 <h1>Hệ thống PAO</h1>
 <nav id="nav">
-<a href="#luyen">Luyện thẻ</a><a href="#lo-trinh">Lộ trình</a><a href="#bang">Bảng 00–99</a><a href="#ghep">Ghép số</a><a href="#ho-so">Hồ sơ</a><a href="#toc-do">Tốc độ</a><a href="#cach-hoc">Cách học</a>
+<a href="#luyen">Luyện thẻ</a><a href="#lo-trinh">Lộ trình</a><a href="#bang">Bảng 00–99</a><a href="#ghep">Ghép số</a><a href="#ho-so">Hồ sơ</a><a href="#toc-do">Tốc độ</a><a href="#phan-xa">Phản xạ</a><a href="#cach-hoc">Cách học</a>
 </nav>
 <span class="row" style="gap:6px"><button class="hb" id="bsync" type="button" aria-label="Đồng bộ điện thoại và PC">🔄 Đồng bộ</button><button class="hb" id="bbell" type="button" aria-label="Nhắc học mỗi ngày">🔔</button></span>
 </div></header>
@@ -286,6 +320,15 @@ dialog input{width:100%}
 </div>
 </div></section>
 
+<section data-v="phan-xa" class="band"><div class="in">
+<h2>Luyện phản xạ như thi trí nhớ</h2>
+<p class="lead mut">Bốn bài luyện theo kiểu các giải thi trí nhớ. Mục tiêu: thấy số là hiện ngay hình, thấy hình là ra ngay số, không phải nghĩ.</p>
+<div class="pxm" id="pxm"></div>
+<div class="row" id="pxo"></div>
+<div class="card" id="pxs" style="border:1.5px solid var(--line)"></div>
+<div class="card" id="pxr" style="margin-top:16px;border:1.5px solid var(--line)"></div>
+</div></section>
+
 <section data-v="cach-hoc" class="band"><div class="in">
 <h2>Hệ thống PAO trong 5 phút</h2>
 <p class="lead">PAO biến mỗi số có 2 chữ số thành ba hình ảnh: một <b class="P">Người</b>, việc người đó hay làm (<b class="A">Hành động</b>) và món đồ gắn với họ (<b class="O">Đồ vật</b>). Ghép ba cặp số khác nhau sẽ được một cảnh kỳ quặc duy nhất, nên một cảnh giữ được 6 chữ số.</p>
@@ -299,7 +342,7 @@ dialog input{width:100%}
 <div><b>3</b><h3>Cắt dãy số 6 chữ</h3><p>Cặp 1 lấy Người, cặp 2 lấy Hành động, cặp 3 lấy Đồ vật. Dư 2 hoặc 4 chữ số thì dùng Người, hoặc Người + Hành động.</p></div>
 <div><b>4</b><h3>Đặt vào vị trí</h3><p>Mỗi cảnh đặt ở một chỗ quen trên đường đi trong nhà. Khi nhớ lại, đi lại con đường và đọc cảnh ra số.</p></div>
 <div><b>5</b><h3>Làm cảnh sống động</h3><p>Phóng to, phi lý, có âm thanh, mùi, cảm giác. Cảnh càng lạ, càng dễ nhớ.</p></div>
-<div><b>6</b><h3>Ôn đúng lịch</h3><p>Ôn thẻ đến hạn mỗi ngày, rồi chạy Tốc độ 60 giây để giải mã thành phản xạ.</p></div>
+<div><b>6</b><h3>Ôn đúng lịch</h3><p>Ôn thẻ đến hạn mỗi ngày, rồi chạy Tốc độ 60 giây và bài Phản xạ (kiểu thi trí nhớ) để giải mã thành phản xạ.</p></div>
 </div>
 </div></section>
 
@@ -457,7 +500,7 @@ const putMeta=()=>{meta.last=Date.now();saveLocal()};
 const saveDoc=()=>wr(K_DOC,DOC);
 
 /* ---------- views ---------- */
-const views=['luyen','bang','ho-so','ghep','toc-do','cach-hoc'];
+const views=['luyen','bang','ho-so','ghep','toc-do','phan-xa','cach-hoc'];
 function route(){const h=location.hash.slice(1),m=h.match(/^so-(\d\d)$/);if(m)hs=+m[1];const v=m?'ho-so':views.includes(h)?h:'luyen';
 document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
 document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(h==='lo-trinh'?h:v)));
@@ -703,6 +746,126 @@ $('sp').onkeydown=ev=>{if(ev.key!=='Enter'||!sp.on)return;ev.preventDefault();co
 const ok=got===want;if(ok){sp.n++;$('score').textContent=sp.n}
 const row=document.createElement('div');row.className=ok?'v':'x';row.textContent=(ok?'✓ ':'✗ ')+want.replace(/(\d\d)(?=\d)/g,'$1 ')+(ok?'':' (bạn gõ '+(got||'trống')+')');$('log').prepend(row);
 while($('log').children.length>6)$('log').lastChild.remove();newQ()};
+
+/* ---------- phản xạ (kiểu thi trí nhớ) ---------- */
+const K_PX='pao-px';let PX=rd(K_PX)||{};PX.rec=PX.rec||{};PX.t=PX.t||{};
+const savePX=()=>wr(K_PX,PX);
+const KN={p:'Người',a:'Hành động',o:'Đồ vật'};
+const PXM={chon:'Số → Hình',go:'Hình → Số',sn:'Thi số nhanh',flash:'Số chớp'};
+const PXD={chon:'Hiện một số. Chọn thật nhanh hình đúng trong 4 hình. Máy tính: phím 1–4.',
+go:'Hiện một hình. Gõ ngay số 2 chữ số của hình đó, không cần bấm xác nhận.',
+sn:'Giống môn Speed Numbers ở các giải thi trí nhớ: nhớ một bảng số trong thời gian quy định, rồi viết lại. Mỗi hàng 12 chữ số = 2 cảnh PAO (khung đỏ). Chấm theo luật thi: hàng đúng hết được 12 điểm, sai 1 chữ số được 6 điểm, sai 2 trở lên được 0.',
+flash:'Giống môn Spoken Numbers: các cặp số hiện lần lượt, mỗi cặp một lần, không xem lại. Sau đó viết lại cả dãy. Điểm là số chữ số đúng liên tiếp tính từ đầu, dừng ở lỗi đầu tiên.'};
+const po=Object.assign({m:'chon',n:'20',k:'p',r:'all',d:'48',mt:'120',fd:'20',fs:'1'},rd('pao-px-ui')||{});
+let pm=PXM[po.m]?po.m:'chon',px=null,pxT=null;
+const savePo=()=>wr('pao-px-ui',po);
+const fmtS=s=>{s=Math.round(s);return s>=60?Math.floor(s/60)+' phút'+(s%60?' '+s%60+' giây':''):s+' giây'};
+const sec=ms=>(ms/1000).toFixed(2).replace('.',',')+' giây';
+function pxSel(o,label,opts){return `<label class="sel" for="px-${o}">${label} <select id="px-${o}" data-o="${o}">${opts.map(([v,t])=>`<option value="${v}"${String(po[o])===String(v)?' selected':''}>${t}</option>`).join('')}</select></label>`}
+const rOpts=[['all','Tất cả 00–99'],['slow','Số chậm nhất'],...[...Array(10).keys()].map(d=>[String(d),`${d}0–${d}9 (${L[d]}…)`])];
+function pxSlow(n){return Object.entries(PX.t).map(([k,s])=>[+k,s.ms+1500*s.x/(s.n+s.x||1),s]).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function pxPool(){if(po.r==='slow'){const s=pxSlow(12).map(x=>x[0]);if(s.length>=4)return s}
+return [...Array(100).keys()].filter(i=>po.r==='all'||po.r==='slow'||Math.floor(i/10)===+po.r)}
+const pxKey=()=>pm==='sn'?'sn-'+po.d:pm==='flash'?`flash-${po.fd}-${po.fs}`:pm+'-'+po.k;
+function pxRecHTML(){const r=PX.rec[pxKey()];if(!r)return '<p class="small">Chưa có kỷ lục cho cài đặt này.</p>';
+return `<p class="small">🏆 Kỷ lục: ${pm==='sn'?`<b>${r.s}</b> điểm / ${po.d} chữ số, nhớ trong ${fmtS(r.mt)}`:pm==='flash'?`<b>${r.s}</b> chữ số liên tiếp`:`trung bình <b>${sec(r.ms)}</b>/câu, đúng ${r.acc}% (${r.n} câu)`} · ${new Date(r.at).toLocaleDateString('vi-VN')}</p>`}
+function pxOpts(){let h='';
+if(pm==='chon'||pm==='go')h=pxSel('r','Nhóm',rOpts)+pxSel('k','Hình',[['p','Người'],['a','Hành động'],['o','Đồ vật'],['mix','Trộn cả ba']])+pxSel('n','Số câu',[['10','10'],['20','20'],['50','50'],['100','100']]);
+else if(pm==='sn')h=pxSel('d','Số chữ số',[['24','24'],['48','48'],['72','72'],['120','120']])+pxSel('mt','Thời gian nhớ',[['60','1 phút'],['120','2 phút'],['300','5 phút'],['0','Không giới hạn']]);
+else h=pxSel('fd','Số chữ số',[['10','10'],['20','20'],['30','30'],['40','40'],['60','60']])+pxSel('fs','Mỗi cặp hiện',[['0.5','0,5 giây'],['1','1 giây'],['1.5','1,5 giây'],['2','2 giây'],['3','3 giây']]);
+$('pxo').innerHTML=h+'<button class="pri" id="pxgo" type="button">Bắt đầu</button>';
+$('pxo').querySelectorAll('select').forEach(s=>s.onchange=()=>{po[s.dataset.o]=s.value;savePo();pxStop();pxIdle()});
+$('pxgo').onclick=pxStart}
+$('pxm').innerHTML=Object.entries(PXM).map(([k,t])=>`<button type="button" data-m="${k}">${t}</button>`).join('');
+$('pxm').onclick=ev=>{const b=ev.target.closest('button[data-m]');if(!b)return;pxStop();pm=po.m=b.dataset.m;savePo();pxUI()};
+function pxUI(){$('pxm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===pm));pxOpts();pxIdle();pxSide()}
+function pxIdle(){if(px)return;$('pxs').innerHTML=`<p class="lead" style="margin-top:0">${PXD[pm]}</p>${pxRecHTML()}`;$('pxgo')&&($('pxgo').textContent='Bắt đầu')}
+function pxSide(){const s=pxSlow(10).filter(x=>x[2].n+x[2].x>0);
+$('pxr').innerHTML=`<h3>Số phản xạ chậm nhất</h3>`+(s.length?`<p class="small">Tính từ các lần chơi Số → Hình và Hình → Số (thời gian trung bình gần đây, sai bị cộng thêm). Bấm để xem hồ sơ.</p><div class="pxsl">${s.map(([i,,t])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)} · ${sec(t.ms||0)}${t.x?` · sai ${t.x}`:''}</span></button>`).join('')}</div><div class="row"><button type="button" id="pxslow">Luyện các số này</button><button type="button" id="pxclr" class="lnk">Xóa thống kê phản xạ</button></div>`:'<p class="small">Chơi Số → Hình hoặc Hình → Số vài lượt, các số bạn nghĩ lâu nhất sẽ hiện ở đây để luyện riêng.</p>');
+const sl=$('pxslow');if(sl)sl.onclick=()=>{po.r='slow';if(pm!=='chon'&&pm!=='go')pm=po.m='go';savePo();pxUI();pxStart();$('pxs').scrollIntoView({block:'start',behavior:'smooth'})};
+const cl=$('pxclr');if(cl)cl.onclick=()=>{if(confirm('Xóa thống kê tốc độ từng số và mọi kỷ lục phản xạ?')){PX={rec:{},t:{}};savePX();pxStop();pxUI()}}}
+$('pxr').onclick=ev=>{const b=ev.target.closest('button[data-hs]');if(b)showHS(+b.dataset.hs)};
+function pxStop(){clearInterval(pxT);pxT=null;if(px)clearTimeout(px.to);px=null}
+function pxTick(f){clearInterval(pxT);pxT=setInterval(()=>{if(location.hash!=='#phan-xa'){pxStop();pxIdle();return}f()},100)}
+const KP=`<div class="pxkp">${[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join('')}<button type="button" data-d="b" aria-label="Xóa">⌫</button><button type="button" data-d="0">0</button><button type="button" data-d="ok">✓</button></div>`;
+function pxStart(){pxStop();$('pxgo').textContent='Chơi lại';requestAnimationFrame(()=>{const y=$('pxs').getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})});if(pm==='sn')return snStart();if(pm==='flash')return flStart();
+const pool=pxPool(),N=+po.n;let q=[];while(q.length<N)q.push(...shuf(pool));
+px={m:pm,q:q.slice(0,N),i:0,ok:0,ms:[],miss:[],start:Date.now()};pxQ()}
+const pxK=()=>po.k==='mix'?pick(['p','a','o']):po.k;
+function pxPre(i){if(i==null)return;['p','a','o'].forEach(k=>{const m=new Image();m.src=`img/${pad(i)}_${k}.jpg`})}
+function pxQ(){const i=px.q[px.i],k=pxK();px.k=k;px.cur=i;px.lock=false;px.buf='';
+const head=`<div class="row pxh"><span>Câu <b>${px.i+1}</b>/${px.q.length}</span><span class="G">Đúng <b>${px.ok}</b></span><span id="pxclk" class="mut">0,0 s</span><button type="button" class="lnk" data-x="1">Dừng</button></div>`;
+if(px.m==='chon'){const near=[...Array(100).keys()].filter(j=>j!==i&&(Math.floor(j/10)===Math.floor(i/10)||j%10===i%10)),all=[...Array(100).keys()].filter(j=>j!==i);
+const d=[...new Set([pick(near),...shuf(all)])].slice(0,3);px.opt=shuf([i,...d]);
+$('pxs').innerHTML=head+`<div class="pxn">${pad(i)}</div><p class="ltr" style="margin:0">Chọn <b>${KN[k]}</b></p><div class="pxo4">${px.opt.map((j,n)=>`<button type="button" data-j="${j}"><span class="pxi">${im(j,'',k)}</span><span>${esc(E[j][k])}</span><kbd>${n+1}</kbd></button>`).join('')}</div>`}
+else $('pxs').innerHTML=head+`<div class="pxpic">${im(i,'',k)}</div><p class="pxcap"><span class="mut">${KN[k]}:</span> ${esc(E[i][k])}</p><div class="pxin" id="pxin">__</div>${KP}`;
+pxPre(px.q[px.i+1]);px.t0=performance.now();
+pxTick(()=>{const c=$('pxclk');if(c&&!px.lock)c.textContent=((performance.now()-px.t0)/1000).toFixed(1).replace('.',',')+' s'})}
+function pxAns(j){if(!px||px.lock||px.ph)return;px.lock=true;const dt=performance.now()-px.t0,i=px.cur,ok=j===i,key=pad(i),s=PX.t[key]||{ms:0,n:0,x:0};
+if(ok){px.ok++;px.ms.push([i,dt]);s.ms=Math.round(s.n?s.ms*.6+dt*.4:dt);s.n++}else{px.miss.push([i,j]);s.x++}
+PX.t[key]=s;savePX();
+if(px.m==='chon')$('pxs').querySelectorAll('.pxo4 button').forEach(b=>{const v=+b.dataset.j;if(v===i)b.classList.add('right');else if(v===j)b.classList.add('wrong')});
+else{const el=$('pxin');el.className='pxin '+(ok?'ok':'no');el.innerHTML=ok?pad(i):`<span>✗ Đúng là <b style="font-size:40px">${pad(i)}</b> · ${esc(E[i].p)}</span>`}
+px.to=setTimeout(()=>{px.i++;if(px.i>=px.q.length)pxEnd();else pxQ()},ok?(px.m==='chon'?260:200):1300)}
+function pxEnd(){if(!px)return;if(px.ph){pxStop();pxIdle();return}
+const p=px;clearInterval(pxT);clearTimeout(p.to);px=null;const n=p.ok+p.miss.length;
+if(!n){pxIdle();return}
+const avg=p.ms.length?p.ms.reduce((a,b)=>a+b[1],0)/p.ms.length:0,acc=Math.round(100*p.ok/n),key=pxKey(),r=PX.rec[key];
+const rec=n>=10&&acc>=90&&p.ms.length&&(!r||avg<r.ms);if(rec){PX.rec[key]={ms:Math.round(avg),acc,n,at:Date.now()};savePX()}
+const slow=[...p.ms].sort((a,b)=>b[1]-a[1]).slice(0,5);
+$('pxs').innerHTML=`<h3>${rec?'🏆 Kỷ lục mới!':'Kết quả'}</h3><div class="pxsum"><div><b class="G">${p.ok}/${n}</b><span>câu đúng (${acc}%)</span></div><div><b>${avg?sec(avg).replace(' giây',' s'):'–'}</b><span>trung bình mỗi câu đúng</span></div><div><b>${fmtS((Date.now()-p.start)/1000)}</b><span>tổng thời gian</span></div></div>`
++(p.miss.length?`<h3>Nhầm</h3><div class="pxsl">${p.miss.map(([i,j])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)}${j!=null&&j>=0?` <span class="mut">(bạn chọn ${pad(j)})</span>`:''}</span></button>`).join('')}</div>`:'')
++(slow.length?`<h3>Nghĩ lâu nhất lượt này</h3><div class="pxsl">${slow.map(([i,t])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)} · ${sec(t)}</span></button>`).join('')}</div>`:'')
++pxRecHTML()+`<div class="pxbar"><button type="button" class="pri" data-again="1">Chơi lại</button></div>`;
+pxSide()}
+$('pxs').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+if(b.dataset.x)return pxEnd();if(b.dataset.again)return pxStart();if(b.dataset.hs)return showHS(+b.dataset.hs);
+if(b.dataset.j!=null)return pxAns(+b.dataset.j);if(b.dataset.d!=null)return pxIn(b.dataset.d);
+if(b.dataset.mv)return snMove(+b.dataset.mv);if(b.dataset.rec)return snRecall();if(b.dataset.grade)return snGrade();};
+$('pxs').addEventListener('click',ev=>{if(!px||!px.ph)return;const c=ev.target.closest('i[data-p]');if(c&&px.ph==='rec'){px.c=+c.dataset.p;snRec();return}
+const g=ev.target.closest('.pxg[data-g]');if(g&&px.ph==='memo'){px.g=+g.dataset.g;snMemo()}});
+function pxIn(d){if(!px)return;
+if(px.m==='go'&&!px.ph){if(px.lock)return;if(d==='b'){px.buf=px.buf.slice(0,-1)}else if(/\d/.test(d)){px.buf+=d}else return;
+$('pxin').textContent=(px.buf+'__').slice(0,2);if(px.buf.length===2)pxAns(+px.buf);return}
+if(px.ph==='rec'){if(d==='ok')return snGrade();if(d==='b'){if(px.ans[px.c]===''&&px.c>0)px.c--;px.ans[px.c]=''}else{px.ans[px.c]=d;if(px.c<px.dg.length-1)px.c++}snRec()}}
+addEventListener('keydown',ev=>{if(location.hash!=='#phan-xa'||!px||ev.metaKey||ev.ctrlKey||ev.altKey)return;if(ev.target.matches&&ev.target.matches('input,select,textarea'))return;
+const k=ev.key;let h=true;
+if(px.m==='chon'&&!px.ph){if(/^[1-4]$/.test(k))pxAns(px.opt[+k-1]);else if(k==='Escape')pxEnd();else h=false}
+else if(px.ph==='memo'){if(k==='ArrowRight'||k===' ')snMove(1);else if(k==='ArrowLeft')snMove(-1);else if(k==='Enter')snRecall();else if(k==='Escape')pxEnd();else h=false}
+else if(px.ph==='show'){if(k==='Escape')pxEnd();else h=false}
+else if(/^\d$/.test(k))pxIn(k);else if(k==='Backspace')pxIn('b');else if(k==='Enter')pxIn('ok');
+else if(px.ph==='rec'&&(k==='ArrowLeft'||k==='ArrowRight')){px.c=Math.max(0,Math.min(px.dg.length-1,px.c+(k==='ArrowLeft'?-1:1)));snRec()}else if(k==='Escape')pxEnd();else h=false;
+if(h)ev.preventDefault()});
+/* bảng số: 12 chữ số mỗi hàng, khung 6 chữ số = 1 cảnh PAO */
+function pxGrid(f,dg){dg=dg||px.dg;const d=dg.length;let h='<div class="pxgrid">';for(let r=0;r<d;r+=12){h+='<div class="pxrow">';for(let g=r;g<Math.min(r+12,d);g+=6){h+=`<span class="pxg${px&&px.ph==='memo'&&px.g===g/6?' on':''}" data-g="${g/6}">`;for(let p=g;p<Math.min(g+6,d);p+=2)h+='<span class="pxp">'+f(p)+(p+1<Math.min(g+6,d)?f(p+1):'')+'</span>';h+='</span>'}h+='</div>'}return h+'</div>'}
+const rndD=n=>Array.from({length:n},()=>Math.random()*10|0);
+function snStart(){px={m:'sn',ph:'memo',dg:rndD(+po.d),g:0,start:Date.now(),mt:+po.mt};snMemo();
+pxTick(()=>{if(px.ph!=='memo')return;const el=(Date.now()-px.start)/1000,c=$('pxclk');if(px.mt&&el>=px.mt){snRecall();return}if(c)c.textContent=px.mt?fmtS(px.mt-el)+' còn lại':fmtS(el)})}
+function snMove(s){if(!px||px.ph!=='memo')return;const G=Math.ceil(px.dg.length/6);px.g=Math.max(0,Math.min(G-1,px.g+s));snMemo()}
+function snMemo(){$('pxs').innerHTML=`<div class="row pxh"><span><b>Nhớ</b> ${px.dg.length} chữ số</span><span id="pxclk" class="mut"></span><button type="button" class="lnk" data-x="1">Dừng</button></div><p class="small" style="margin:0">Mỗi khung là 1 cảnh: Người · Hành động · Đồ vật. Chạm khung (hoặc ◀ ▶) để dời điểm nhìn.</p>`
++pxGrid(p=>`<i>${px.dg[p]}</i>`)+`<div class="pxbar"><button type="button" data-mv="-1" aria-label="Cảnh trước">◀</button><button type="button" data-mv="1" aria-label="Cảnh sau">▶</button><button type="button" class="pri" data-rec="1">Nhớ xong · Viết lại</button></div>`}
+function snRecall(){if(!px)return;px.memoS=px.m==='sn'?(Date.now()-px.start)/1000:px.memoS;px.ph='rec';px.ans=px.dg.map(()=>'');px.c=0;px.rs=Date.now();snRec();
+pxTick(()=>{const c=$('pxclk');if(c&&px.ph==='rec')c.textContent=fmtS((Date.now()-px.rs)/1000)})}
+function snRec(){$('pxs').innerHTML=`<div class="row pxh"><span><b>Viết lại</b> ${px.dg.length} chữ số</span><span id="pxclk" class="mut">${fmtS((Date.now()-px.rs)/1000)}</span><button type="button" class="lnk" data-x="1">Bỏ</button></div><p class="small" style="margin:0">Chạm một ô để sửa. Ô để trống tính là sai.</p>`
++pxGrid(p=>`<i data-p="${p}" class="${p===px.c?'c':''}${px.ans[p]===''?' e':''}">${px.ans[p]===''?'·':px.ans[p]}</i>`)+KP+`<div class="pxbar"><button type="button" class="pri" data-grade="1">Chấm điểm</button></div>`}
+function snGrade(){if(!px||px.ph!=='rec')return;const p=px;clearInterval(pxT);px=null;const d=p.dg.length,ok=p.dg.map((v,i)=>String(v)===p.ans[i]);
+const tot=ok.filter(Boolean).length;let run=0;while(run<d&&ok[run])run++;
+let s=0,rows=[];if(p.m==='sn'){for(let r=0;r<d;r+=12){const seg=ok.slice(r,r+12),bl=p.ans.slice(r,r+12).every(x=>x===''),e=seg.filter(x=>!x).length,v=bl?0:e===0?seg.length:e===1?Math.floor(seg.length/2):0;rows.push(v);s+=v}}else s=run;
+const key=p.m==='sn'?'sn-'+po.d:`flash-${po.fd}-${po.fs}`,r=PX.rec[key];const rec=s>0&&(!r||s>r.s||(p.m==='sn'&&s===r.s&&p.memoS<r.mt));
+if(rec){PX.rec[key]={s,mt:Math.round(p.memoS),at:Date.now()};savePX()}
+$('pxs').innerHTML=`<h3>${rec?'🏆 Kỷ lục mới!':'Kết quả'}</h3><div class="pxsum"><div><b class="G">${s}</b><span>${p.m==='sn'?'điểm theo luật thi':'chữ số đúng liên tiếp'}</span></div><div><b>${tot}/${d}</b><span>chữ số đúng</span></div><div><b>${fmtS(p.memoS)}</b><span>${p.m==='sn'?'thời gian nhớ':'thời gian xem'}</span></div></div>`
++(p.m==='sn'?`<p class="small" style="text-align:center">Điểm từng hàng: ${rows.join(' · ')}</p>`:'')
++pxGrid(i=>`<i class="${ok[i]?'r':'w'}" data-k="${p.dg[i]}">${p.ans[i]===''?'·':p.ans[i]}</i>`,p.dg)+`<p class="small" style="text-align:center">Chữ xanh: đúng · Chữ đỏ gạch ngang: sai, số đúng ghi nhỏ bên dưới.</p>`+pxRecHTML()+`<div class="pxbar"><button type="button" class="pri" data-again="1">Chơi lại</button></div>`;
+px=null}
+/* số chớp: mỗi cặp hiện một lần */
+function flStart(){const d=+po.fd,st=+po.fs*1000;px={m:'flash',ph:'show',dg:rndD(d),k:0,memoS:d/2*st/1000};
+$('pxs').innerHTML=`<div class="row pxh"><span id="pxfc">Chuẩn bị…</span><button type="button" class="lnk" data-x="1">Dừng</button></div><div class="pxfl" id="pxfl">3</div><p class="small" style="text-align:center">Tạo cảnh PAO trong đầu theo nhịp: cặp 1 Người, cặp 2 Hành động, cặp 3 Đồ vật.</p>`;
+const P=d/2,me=px,step=n=>{if(px!==me)return;if(location.hash!=='#phan-xa'){pxStop();pxIdle();return}
+if(n<0){$('pxfl').textContent=-n;me.to=setTimeout(()=>step(n+1),700);return}
+if(n>=P){snRecall();return}
+const el=$('pxfl');el.textContent='';me.to=setTimeout(()=>{if(px!==me)return;el.textContent=String(me.dg[2*n])+me.dg[2*n+1];$('pxfc').textContent=`Cặp ${n+1}/${P} · ${'PAO'[n%3]==='P'?'Người':'PAO'[n%3]==='A'?'Hành động':'Đồ vật'}`;me.to=setTimeout(()=>step(n+1),Math.max(200,st-80))},80)};
+step(-3)}
+pxUI();
 
 /* ---------- guide ---------- */
 $('code').innerHTML=[...L].map((c,d)=>`<div><b>${d}</b><span>${c}</span></div>`).join('');
