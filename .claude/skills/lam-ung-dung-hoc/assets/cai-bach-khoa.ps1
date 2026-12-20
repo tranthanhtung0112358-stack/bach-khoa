@@ -1,4 +1,4 @@
-﻿# Bách khoa – tạo biểu tượng mở 6 ứng dụng học như phần mềm riêng (cửa sổ riêng, không thanh địa chỉ)
+﻿# Bách khoa – tạo biểu tượng mở 7 ứng dụng học như phần mềm riêng (cửa sổ riêng, không thanh địa chỉ)
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $base = 'https://tranthanhtung0112358-stack.github.io/bach-khoa/'
@@ -8,7 +8,8 @@ $apps = @(
   @{ ten = 'Bách khoa Thiên văn'; dir = 'thien-van'; icon = 'icon-192.png' },
   @{ ten = 'Bách khoa Kinh tế học'; dir = 'kinh-te'; icon = 'icon-192.png' },
   @{ ten = 'Sổ tay Y khoa';       dir = 'y-khoa';    icon = 'icon-192.png' },
-  @{ ten = 'Học Khai Cuộc Cờ Vua'; dir = 'co-vua';   icon = 'icon-192-ma.png' }
+  @{ ten = 'Học Khai Cuộc Cờ Vua'; dir = 'co-vua';   icon = 'icon-192-ma.png' },
+  @{ ten = 'Hệ thống PAO';        dir = 'pao';       icon = 'icon-192.png' }
 )
 # Tìm trình duyệt: ưu tiên Edge (có sẵn trên Windows), sau đó Chrome
 $cands = @(
@@ -52,5 +53,5 @@ foreach ($a in $apps) {
   Write-Host ("Đã tạo: " + $a.ten) -ForegroundColor Green
 }
 Write-Host ''
-Write-Host 'XONG! Có 6 biểu tượng mới trên màn hình Desktop và trong Start Menu (thư mục "Bách khoa").' -ForegroundColor Cyan
+Write-Host 'XONG! Có 7 biểu tượng mới trên màn hình Desktop và trong Start Menu (thư mục "Bách khoa").' -ForegroundColor Cyan
 Write-Host 'Mở từng ứng dụng một lần khi có mạng để lưu về máy. Muốn ghim thanh tác vụ: mở ứng dụng, chuột phải biểu tượng dưới thanh tác vụ, chọn Ghim.'

@@ -1,6 +1,6 @@
 ---
 name: lam-ung-dung-hoc
-description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng học tập "Bách khoa" của TOM (Lịch sử, Địa lý, Thiên văn, Kinh tế học, Y khoa, Khai cuộc cờ vua) hoặc một ứng dụng học mới cùng kiểu. Ứng dụng là web app cài ra màn hình chính iPhone/PC (PWA) trên GitHub Pages repo tranthanhtung0112358-stack/bach-khoa, có tự ghi nhận đã đọc, lộ trình mây 3D kiểu Duolingo/chess.com, hình tượng và hình nền riêng từng môn, nhắc học mỗi ngày bằng thông báo đẩy qua Cloudflare Worker. Dùng khi TOM nhắc tới các ứng dụng này, muốn tạo ứng dụng học mới, đổi giao diện, lộ trình, thông báo, hoặc cài lên điện thoại/PC.
+description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng học tập "Bách khoa" của TOM (Lịch sử, Địa lý, Thiên văn, Kinh tế học, Y khoa, Khai cuộc cờ vua, Hệ thống PAO) hoặc một ứng dụng học mới cùng kiểu. Ứng dụng là web app cài ra màn hình chính iPhone/PC (PWA) trên GitHub Pages repo tranthanhtung0112358-stack/bach-khoa, có tự ghi nhận đã đọc, lộ trình mây 3D kiểu Duolingo/chess.com, hình tượng và hình nền riêng từng môn, nhắc học mỗi ngày bằng thông báo đẩy qua Cloudflare Worker. Dùng khi TOM nhắc tới các ứng dụng này, muốn tạo ứng dụng học mới, đổi giao diện, lộ trình, thông báo, hoặc cài lên điện thoại/PC.
 ---
 
 # Làm ứng dụng học "Bách khoa"
@@ -20,6 +20,8 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 - Ứng dụng cờ vua được **dựng từ nguồn**: `assets/co-vua-src/shell.html` + `app.js`:
   `(cat shell.html; echo '<script>window.NHAC_APP="co-vua";</script>'; echo '<script src="nhac.js"></script>'; echo '<script>'; cat app.js; echo '</script>'; echo '<script src="dong-bo.js"></script>'; echo '</body></html>') > co-vua/index.html` (dong-bo.js phải nạp SAU app.js vì DB_CFG khai báo cuối app.js)
   Nhớ tăng nhãn phiên bản "bản dd/mm/yyyy · lần N" trong shell.html. Bản nguồn mới nhất luôn chép lại vào skill này.
+- **Hệ thống PAO** (`pao/`): ghi nhớ số 00–99 theo mã Dominic (0=O 1=A 2=B 3=C 4=D 5=E 6=S 7=G 8=H 9=N). Danh sách gốc của TOM: PC `Desktop\03_Học tập - Rèn luyện\Cung điện trí nhớ\00 Hệ PAO\He_thong_PAO_00-99.md`; 100 đoạn video `pao_dominic_NN.mp4` trong media Anki (bộ `PAO_video_DOMINIC.apkg`). Ứng dụng: thẻ ôn kiểu Anki SM-2 (Lại/Khó/Được/Dễ, bước 1–10 phút, độ dễ 250%), bảng 00–99, hồ sơ nhân vật (`info.json`), ghép số, tốc độ. Ảnh riêng từng mục cắt từ khung video 854×480: `img/NN_p.jpg` (chân dung, khung 20%, ô 44,104–252,346), `img/NN_a.jpg` (cảnh hành động, ô 295,58–813,345, bỏ viền đen, chọn khung nét nhất trong 40–70%), `img/NN_o.jpg` (đồ vật, khung 88%, ô 185,215–293,318); TOM muốn ảnh Người làm nền thẻ (mờ trước khi lật); video nén `vid/NN.mp4` (480p, ~45 MB, SW không lưu video). Lộ trình: 10 chặng, mây = đã đọc hồ sơ (`#so-NN`). Cũng có bản artifact Claude "Hệ thống PAO" (slug `18ad91fa-a616-4203-a1c4-5d7b49a17cbc`, lưu bằng db) — hai bản không chung dữ liệu.
+- **Không đặt tên lớp CSS `.lt`, `.lt-*`, `.db-sh`, `.nh-sh` trong ứng dụng**: trùng với lo-trinh.js/dong-bo.js/nhac.js (đã gặp: `.lt` của PAO biến thành lớp phủ che cả trang).
 - Thư mục `staging/` (bị loại trừ khỏi git) chỉ là chỗ làm tạm; mất khi container mới.
 
 ## 2. PWA dùng được khi không có mạng
@@ -32,7 +34,7 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 ## 3. Tự ghi nhận đã đọc
 - Đếm thời gian mục đang mở và màn hình đang hiện (bỏ qua lúc khóa máy): **2 phút** (`READ_MS = 2*60*1000`) là đánh dấu đã đọc.
 - Luôn có **nút "✓ Đánh dấu đã đọc"** (bấm lại để bỏ) ở đầu và cuối bài; hiển thị % chương / toàn bộ.
-- Khóa localStorage: lich-su `bk-read`, dia-ly `dl-read`, thien-van `tv-read`, kinh-te `kt-read`, y-khoa `yk-learn` (mảng), cờ vua `okc_read_v1`.
+- Khóa localStorage: pao `pao-doc` (hồ sơ đã đọc, map), thẻ `pao-the` (map {NN:{…, last}}), cài đặt `pao-cfg`; lich-su `bk-read`, dia-ly `dl-read`, thien-van `tv-read`, kinh-te `kt-read`, y-khoa `yk-learn` (mảng), cờ vua `okc_read_v1`.
 
 ## 4. Lộ trình mây 3D (`assets/lo-trinh.js`)
 - Mở bằng `#lo-trinh`; thêm link "Lộ trình" vào thanh điều hướng. Cấu hình trước khi nạp script:
@@ -60,7 +62,7 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 
 ## 5b. Đồng bộ tiến độ điện thoại ↔ PC (`assets/dong-bo.js`)
 - Cùng Worker `bach-khoa-nhac`: `POST /api/sync/get {app, code}` → `{data, ts}`; `POST /api/sync/put {app, code, data}`. KV `BK_SYNC` (`c1c736c9062b4a7f8677b54183ab7e93`, binding `SYNC`), khóa `sync:<app>:<băm mã>`. Mã đồng bộ 8 ký tự [A-Z0-9], lưu ở localStorage `dongbo` (chung mọi ứng dụng: trên PC nhập 1 lần; trên iPhone mỗi ứng dụng ngoài MH chính nhập 1 lần).
-- Khai báo TRƯỚC khi nạp: `window.DB_CFG={app, keys:{'khóa-localStorage':'mapMax'|'mapLast'|'setArr'|'puzzle'}, apply?()}`; thứ tự script ở 5 ứng dụng: `nhac.js` → DB_CFG → `dong-bo.js` → `lo-trinh.js` (để nút 🔄 hiện trong lộ trình).
+- Khai báo TRƯỚC khi nạp: `window.DB_CFG={app, keys:{'khóa-localStorage':'mapMax'|'mapLast'|'setArr'|'puzzle'}, apply?()}`; PAO: `keys:{'pao-the':'mapLast','pao-cfg':'mapLast','pao-doc':'mapMax'}`, `apply()` gọi `PAO_RELOAD`. Thứ tự script ở 5 ứng dụng: `nhac.js` → DB_CFG → `dong-bo.js` → `lo-trinh.js` (để nút 🔄 hiện trong lộ trình).
 - Tự đồng bộ: khi mở (1,5 giây), khi rời ứng dụng, 5 phút/lần. Gộp: hợp các bài đã đọc, lấy tiến độ mới hơn. Không có `apply()` thì tải lại trang nếu có thay đổi trong 15 giây đầu. Bỏ đánh dấu có thể bị khôi phục (không lưu xóa).
 - Cập nhật mã Worker mà giữ bí mật VAPID: metadata `keep_bindings:["secret_text"]` + khai báo lại các binding còn lại (SUBS, SYNC, VAPID_PUBLIC, VAPID_SUBJECT).
 - Thử từ container: Playwright `chromium.launch({proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost'},args:['--ignore-certificate-errors']})`. Xóa khóa thử trong KV sau khi thử.
@@ -83,4 +85,4 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 
 ## 8. Hướng dẫn cài cho TOM
 - iPhone: Safari → Chia sẻ → Thêm vào MH chính; mở từ biểu tượng; khi có bản mới: mở khi có mạng, vuốt tắt hẳn, mở lại.
-- PC: gửi `assets/CAI-DAT-BACH-KHOA.bat` (1 tệp, bấm đúp; tạo 6 lối tắt `msedge --app=URL` trên Desktop + Start Menu, nguồn ở `assets/cai-bach-khoa.ps1`). TOM đã cài được bằng cách này. Cách tay: Chrome/Edge: biểu tượng cài ở thanh địa chỉ (hoặc menu → Cài đặt trang dưới dạng ứng dụng) → ghim thanh tác vụ. Dữ liệu đã đọc PC và điện thoại không đồng bộ.
+- PC: gửi `assets/CAI-DAT-BACH-KHOA.bat` (1 tệp, bấm đúp; tạo 7 lối tắt `msedge --app=URL`; riêng PAO: `assets/CAI-DAT-PAO.bat` (nguồn `assets/cai-pao.ps1`) trên Desktop + Start Menu, nguồn ở `assets/cai-bach-khoa.ps1`). TOM đã cài được bằng cách này. Cách tay: Chrome/Edge: biểu tượng cài ở thanh địa chỉ (hoặc menu → Cài đặt trang dưới dạng ứng dụng) → ghim thanh tác vụ. Dữ liệu đã đọc PC và điện thoại không đồng bộ.

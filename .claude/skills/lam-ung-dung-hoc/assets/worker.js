@@ -5,7 +5,7 @@ const ORIGIN = 'https://tranthanhtung0112358-stack.github.io';
 const BASE = ORIGIN + '/bach-khoa/';
 const APPS = {
   'lich-su': 'Lịch sử', 'dia-ly': 'Địa lý', 'thien-van': 'Thiên văn',
-  'kinh-te': 'Kinh tế học', 'y-khoa': 'Y khoa', 'co-vua': 'Khai cuộc cờ vua'
+  'kinh-te': 'Kinh tế học', 'y-khoa': 'Y khoa', 'co-vua': 'Khai cuộc cờ vua', 'pao': 'Hệ thống PAO'
 };
 const enc = new TextEncoder();
 const b64u = {
