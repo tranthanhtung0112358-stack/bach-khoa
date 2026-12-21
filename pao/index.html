@@ -233,6 +233,14 @@ dialog input{width:100%}
 .sp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:520px}.sp3 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#0b1a33}.sp3 small{display:block;text-align:center;font-size:12px;color:var(--mut)}
 .spone{display:block;width:min(100%,280px);margin:0 0 8px}.spone img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#0b1a33}
 .spnum{display:block;font-size:clamp(40px,10vw,64px);font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.scene{grid-template-columns:minmax(0,1fr);gap:8px}.scene .num{white-space:normal}}
+.opts{margin-left:auto}.opts[open]{flex-basis:100%}.opts summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);display:inline-block;min-height:36px}.opts summary::-webkit-details-marker{display:none}.opts[open] summary{background:var(--bg)}
+.card.pbg .opts summary{border-color:rgba(255,255,255,.4);color:#fff}.card.pbg .opts[open] summary{background:rgba(255,255,255,.15)}
+@media(hover:none){.kbh{display:none}}
+.danger{color:var(--p)!important;border-color:color-mix(in srgb,var(--p) 45%,var(--line))!important}
+@media(max-width:700px){.pxm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px}.pxm::-webkit-scrollbar{display:none}.pxm button{flex:none}}
+.combo{display:inline-block;color:#e8590c;font-weight:800;animation:pxpop .3s}
+@media(prefers-reduced-motion:no-preference){.pxo4 button.right,.pxdoi button.right,.pxtf button.right{animation:pxpop .25s}@keyframes pxpop{50%{transform:scale(1.06)}}}
 </style>
 </head>
 <body>
@@ -247,7 +255,7 @@ dialog input{width:100%}
 <section data-v="luyen">
 <div class="hero band"><div class="in">
 <div class="card">
-<div class="row">
+<div class="row"><span class="small" id="left"></span><details class="opts" id="opts"><summary>⚙️ Tùy chọn</summary><div class="row" style="margin-top:8px">
 <label class="sel" for="mode">Chiều ôn
 <select id="mode"><option value="num">Số → Hình</option><option value="rev">Hình → Số</option></select></label>
 <label class="sel" for="rng">Nhóm
@@ -255,7 +263,7 @@ dialog input{width:100%}
 <label class="sel" for="npd">Thẻ mới/ngày
 <select id="npd"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
 <label class="sel" for="av"><input type="checkbox" id="av" style="min-height:0;width:20px;height:20px"> Tự phát video</label>
-<span class="small" id="left" style="margin-left:auto"></span>
+</div></details>
 </div>
 <div id="stage"></div>
 </div>
@@ -290,12 +298,12 @@ dialog input{width:100%}
 
 <section data-v="bang" class="band"><div class="in">
 <h2>Bảng 100 hình ảnh</h2>
-<p class="lead mut">Mỗi số có một Người, một Hành động và một Đồ vật riêng. Đây là bộ PAO Dominic của bạn, lấy từ ghi chú He_thong_PAO_00-99. Bấm vào thẻ để sửa; "Dùng bản gốc" đưa thẻ về bản gốc này.</p>
+<p class="lead mut">Mỗi số có một Người, một Hành động và một Đồ vật riêng. Đây là bộ PAO Dominic của bạn, lấy từ ghi chú Hệ thống PAO 00–99 của bạn. Bấm vào thẻ để sửa; "Dùng bản gốc" đưa thẻ về bản gốc này.</p>
 <div class="row">
 <input id="q" type="search" placeholder="Tìm số, tên người, hành động…" style="flex:1 1 240px">
 <button id="cp">Sao chép danh sách</button>
 <button id="imb">Nhập danh sách</button>
-<button id="rst">Xóa tiến độ ôn</button>
+<button id="rst" class="lnk danger" style="margin-left:auto">Xóa tiến độ ôn</button>
 </div>
 <div class="list" id="list"></div>
 </div></section>
@@ -508,6 +516,7 @@ Nicholas Nickleby|học trò ngỗ nghịch, hay bị thầy phạt|roi sắt`.s
 const L='OABCDESGHN',DAY=864e5,LS='pao-ui';
 const $=i=>document.getElementById(i);
 const pad=i=>String(i).padStart(2,'0');
+const ctr=(box,el)=>{if(!box||!el||box.scrollWidth<=box.clientWidth)return;const r=el.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTo({left:box.scrollLeft+r.left-b.left-(b.width-r.width)/2,behavior:'smooth'})};
 const lt=i=>L[Math.floor(i/10)]+'–'+L[i%10];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -536,7 +545,7 @@ const saveDoc=()=>wr(K_DOC,DOC);
 const views=['luyen','bang','ho-so','ghep','toc-do','phan-xa','cach-hoc'];
 function route(){const h=location.hash.slice(1),m=h.match(/^so-(\d\d)$/);if(m)hs=+m[1];const v=m?'ho-so':views.includes(h)?h:'luyen';
 document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
-document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(h==='lo-trinh'?h:v)));
+document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(h==='lo-trinh'?h:v)));ctr($('nav'),document.querySelector('#nav a[aria-current]'));
 if(v==='bang')renderList();if(v==='ho-so')renderHS();}
 addEventListener('hashchange',route);
 
@@ -610,7 +619,7 @@ const e=E[cur],tag=e.state==='new'?' · số mới':isL(e)?' · đang học':'';
 if(mode==='num'){
 st.innerHTML=`<div class="big">${pad(cur)}</div><div class="ltr">${lt(cur)}${tag}</div>`+
 (shown?ansHTML(cur)+gradeHTML(cur)
-:`<div class="cover" id="cv">${e.state==='new'?'Số mới: lật để xem và tưởng tượng cảnh':'Nhớ lại Người · Hành động · Đồ vật'}<br>rồi bấm để lật (Space)</div><div class="grade4"><button class="pri" id="sh" style="grid-column:1/-1">Lật thẻ</button></div>`);
+:`<div class="cover" id="cv"><span>${e.state==='new'?'Số mới: tưởng tượng thử cảnh trước':'Nhớ lại Người · Hành động · Đồ vật'}<br>rồi chạm vào đây để lật<span class="kbh"> (phím Space)</span></span></div><div class="grade4"><button class="pri" id="sh" style="grid-column:1/-1">Lật thẻ</button></div>`);
 }else{
 const [rn,cl]=ROLE[role];
 st.innerHTML=`<div class="cue"><span>${rn} này là số mấy?${tag}</span>${im(cur,'cimg',role)}<b class="${cl}">${esc(e[role])}</b></div>`+
@@ -652,7 +661,7 @@ function showBadge(){if(!bdQ.length||$('bd').open)return;const[d,t]=bdQ.shift();
 $('bdm').innerHTML=`${medal(d,t)}<h2>Huy hiệu ${TIER[t]}!</h2><p><b>Cấp ${d+1} · ${LVN[d]}</b> (số ${d}0–${d}9)</p><p class="small">${t===1?'Bạn đã đọc hết 10 hồ sơ. Tiếp theo: thuộc cả 10 thẻ để lên Bạc.':t===2?'Bạn đã thuộc cả 10 thẻ. Giữ đến khi cả 10 thẻ thuộc lâu (từ 21 ngày) để lên Vàng.':'Cả 10 thẻ đã thuộc lâu. Cấp này hoàn thành xuất sắc!'}</p>`;
 $('bd').showModal()}
 $('bd').addEventListener('close',()=>setTimeout(showBadge,250));
-window.PAO_UNITS=()=>Array.from({length:10},(_,d)=>{const s=lvStat(d);return{name:`${LVN[d]} · số ${d}0–${d}9`,tag:`CẤP ${d+1} · ${TIER[s.t].toUpperCase()}`,sub:`Đọc ${s.r}/10 · Đã thuộc ${s.l}/10 · Thuộc lâu ${s.m}/10`,badge:medal(d,s.t),
+window.PAO_UNITS=()=>Array.from({length:10},(_,d)=>{const s=lvStat(d);return{name:`${LVN[d]} · số ${d}0–${d}9`,tag:`CẤP ${d+1} · ${(s.t?'Huy hiệu '+TIER[s.t]:'Chưa có huy hiệu').toUpperCase()}`,sub:`Đọc ${s.r}/10 · Đã thuộc ${s.l}/10 · Thuộc lâu ${s.m}/10`,badge:medal(d,s.t),
 items:Array.from({length:10},(_,j)=>{const i=d*10+j,k=pad(i);return{id:k,t:k+' · '+E[i].p,done:!!DOC[k],href:'#so-'+k}})}});
 function renderSide(){const now=Date.now(),end=dayStart()+DAY,c=[0,0,0,0];
 E.forEach(e=>{if(e.state==='new')c[0]++;else if(isL(e))c[1]++;else if(e.ivl<MATURE)c[2]++;else c[3]++});
@@ -930,7 +939,7 @@ $('pxgo').onclick=()=>{pxLast=null;thiS=null;pxStart()}}
 $('pxm').innerHTML=Object.entries(PXM).map(([k,t])=>`<button type="button" data-m="${k}">${t}</button>`).join('');
 $('pxo').addEventListener('click',ev=>{const b=ev.target.closest('button[data-ga]');if(b)gaStart(+b.dataset.ga)});
 $('pxm').onclick=ev=>{const b=ev.target.closest('button[data-m]');if(!b)return;pxStop();thiS=null;pm=po.m=b.dataset.m;savePo();pxUI()};
-function pxUI(){$('pxm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===pm));pxOpts();pxIdle();pxSide()}
+function pxUI(){$('pxm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===pm));ctr($('pxm'),$('pxm').querySelector('[aria-pressed=true]'));pxOpts();pxIdle();pxSide()}
 function pxIdle(){if(px)return;if(pm==='ga'){$('pxs').innerHTML=gaList();return}$('pxs').innerHTML=`<p class="lead" style="margin-top:0">${PXD[pm]}</p>${pxRecHTML()}`;$('pxgo')&&($('pxgo').textContent='Bắt đầu')}
 function pxSide(){const s=pxSlow(10).filter(x=>x[2].n+x[2].x>0);
 $('pxr').innerHTML=`<h3>Các số phản xạ chậm nhất</h3>`+(s.length?`<p class="small">Tính từ các lần chơi Số → Hình, Hình → Số và Khớp hay không (thời gian trung bình gần đây, câu sai bị cộng thêm). Bấm để xem hồ sơ.</p><div class="pxsl">${s.map(([i,,t])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)} · ${t.n?sec(t.ms):'chưa đúng lần nào'}${t.x?` · sai ${t.x}`:''}</span></button>`).join('')}</div><div class="row"><button type="button" id="pxslow">Luyện các số này</button><button type="button" id="pxclr" class="lnk">Xóa thống kê phản xạ</button></div>`:'<p class="small">Chơi Số → Hình, Hình → Số hoặc Khớp hay không vài lượt, các số bạn nghĩ lâu nhất sẽ hiện ở đây để luyện riêng.</p>');
@@ -943,13 +952,13 @@ const KP=`<div class="pxkp">${[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" 
 function pxStart(){pxStop();if($('pxgo'))$('pxgo').textContent='Chơi lại';requestAnimationFrame(()=>{const y=$('pxs').getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})});
 if(pm==='sn')return snStart();if(pm==='flash')return flStart();if(pm==='thu')return thuStart();
 const N=pm==='doi'?+po.dn:+po.n,pool=pm==='doi'?[0]:pxPool();let q=[];while(q.length<N)q.push(...shuf(pool));
-px={m:pm,q:q.slice(0,N),i:0,ok:0,ms:[],miss:[],start:Date.now()};pxQ()}
+px={m:pm,q:q.slice(0,N),i:0,ok:0,ms:[],miss:[],start:Date.now(),cb:0,cbMax:0};pxQ()}
 const pxK=()=>po.k==='mix'?pick(['p','a','o']):po.k;
 function pxPre(i){if(i==null)return;['p','a','o'].forEach(k=>{const m=new Image();m.src=`img/${pad(i)}_${k}.jpg`})}
 const nearOf=i=>[...Array(100).keys()].filter(j=>j!==i&&(Math.floor(j/10)===Math.floor(i/10)||j%10===i%10));
 const opts4=i=>{const all=[...Array(100).keys()].filter(j=>j!==i);return shuf([i,...[...new Set([pick(nearOf(i)),...shuf(all)])].slice(0,3)])};
 function pxQ(){const i=px.q[px.i];let k=pxK();px.cur=i;px.lock=false;px.buf='';px.opt=null;
-const head=gaBn()+`<div class="row pxh"><span>${px.m==='doi'?'Lượt':'Câu'} <b>${px.i+1}</b>/${px.q.length}</span><span class="G">Đúng <b>${px.ok}</b></span><span id="pxclk" class="mut">0,0 s</span><button type="button" class="lnk" data-x="1">Dừng</button></div>`;
+const head=gaBn()+`<div class="row pxh"><span>${px.m==='doi'?'Lượt':'Câu'} <b>${px.i+1}</b>/${px.q.length}</span><span class="G">Đúng <b>${px.ok}</b>${px.cb>=3?` <span class="combo">🔥${px.cb}</span>`:''}</span><span id="pxclk" class="mut">0,0 s</span><button type="button" class="lnk" data-x="1">Dừng</button></div>`;
 const card=(j,kk,n)=>`<button type="button" data-j="${j}"><span class="pxi">${im(j,'',kk)}</span><span>${esc(E[j][kk])}</span><kbd>${n+1}</kbd></button>`;
 let h;
 if(px.m==='chon'){px.opt=opts4(i);h=`<div class="pxn">${pad(i)}</div><p class="ltr" style="margin:0">Chọn <b>${KN[k]}</b></p><div class="pxo4">${px.opt.map((j,n)=>card(j,k,n)).join('')}</div>`}
@@ -972,7 +981,7 @@ pxTick(()=>{if(px!==me)return;const el=Date.now()-t1,bt=$('pxbt');if(!me.find&&b
 me.to=setTimeout(()=>{if(px!==me)return;$('pxs').innerHTML=head+`<p class="ltr" style="margin:6px 0 0">Cặp nào đã bị đổi?</p>${row(b,true)}<p id="pxmsg" class="pxmsg"></p>`;me.find=true;me.lock=false;me.t0=performance.now()},T)}
 function pxTF(v){if(!px||px.m!=='dung'||px.lock)return;pxAns(px.show,(v===1)===(px.show===px.cur),v)}
 function pxAns(j,okv,tf){if(!px||px.lock||px.ph)return;px.lock=true;const dt=performance.now()-px.t0,i=px.cur,ok=okv!==undefined?okv:j===i,k=px.k;
-if(ok){px.ok++;px.ms.push([i,dt])}else px.miss.push([i,j]);
+if(ok){px.ok++;px.ms.push([i,dt]);px.cb++;px.cbMax=Math.max(px.cbMax,px.cb)}else{px.miss.push([i,j]);px.cb=0}
 if(STAT.includes(px.m)){const key=pad(i),s=PX.t[key]||{ms:0,n:0,x:0};if(ok){s.ms=Math.round(s.n?s.ms*.6+dt*.4:dt);s.n++}else s.x++;PX.t[key]=s;savePX()}
 if(px.m==='go'&&!px.opt){const el=$('pxin');el.className='pxin '+(ok?'ok':'no');el.innerHTML=ok?pad(i):`<span>✗ Đúng là <b style="font-size:40px">${pad(i)}</b> · ${esc(E[i][k])}</span>`}
 else if(px.m==='dung'){$('pxs').querySelectorAll('button[data-tf]').forEach(b=>{if(+b.dataset.tf===tf)b.classList.add(ok?'right':'wrong')});
@@ -987,7 +996,7 @@ if(!n){pxIdle();return}
 const avg=p.ms.length?p.ms.reduce((a,b)=>a+b[1],0)/p.ms.length:0,acc=Math.round(100*p.ok/n),key=pxKey(),r=PX.rec[key];
 const rec=n>=10&&acc>=90&&p.ms.length&&(!r||avg<r.ms);if(rec){PX.rec[key]={ms:Math.round(avg),acc,n,at:Date.now()};savePX()}
 const slow=p.m==='doi'?[]:[...p.ms].sort((a,b)=>b[1]-a[1]).slice(0,5),u=p.m==='doi'?'lượt':'câu';
-$('pxs').innerHTML=`<h3>${rec?'🏆 Kỷ lục mới!':'Kết quả'}</h3><div class="pxsum"><div><b class="G">${p.ok}/${n}</b><span>${u} đúng (${acc}%)</span></div><div><b>${avg?sec(avg).replace(' giây',' s'):'–'}</b><span>trung bình mỗi ${u} đúng</span></div><div><b>${fmtS((Date.now()-p.start)/1000)}</b><span>tổng thời gian</span></div></div>`
+$('pxs').innerHTML=`<h3>${rec?'🏆 Kỷ lục mới!':'Kết quả'}</h3><div class="pxsum"><div><b class="G">${p.ok}/${n}</b><span>${u} đúng (${acc}%)</span></div><div><b>${avg?sec(avg).replace(' giây',' s'):'–'}</b><span>trung bình mỗi ${u} đúng</span></div><div><b>${fmtS((Date.now()-p.start)/1000)}</b><span>tổng thời gian</span></div></div>${p.cbMax>=3?`<p class="small" style="text-align:center;margin-top:-4px">🔥 Chuỗi đúng dài nhất: <b>${p.cbMax}</b> câu liền</p>`:''}`
 +(p.miss.length&&p.m!=='doi'?`<h3>Câu sai</h3><div class="pxsl">${p.miss.map(([i,j])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)}${(p.m==='chon'||p.m==='go')&&j!=null&&j>=0?` <span class="mut">(bạn chọn ${pad(j)})</span>`:''}</span></button>`).join('')}</div>`:'')
 +(slow.length?`<h3>Nghĩ lâu nhất lượt này</h3><div class="pxsl">${slow.map(([i,t])=>`<button type="button" data-hs="${i}">${im(i,'','p')}<span><b>${pad(i)}</b> ${esc(E[i].p)} · ${sec(t)}</span></button>`).join('')}</div>`:'')
 +pxRecHTML()+gaCheck(p.drill,p.drill&&n===p.q.length&&acc>=p.drill.acc&&avg>0&&avg<=p.drill.ms*1000,`đúng ${acc}%, ${sec(avg)}/${u}${n<p.q.length?', chưa làm hết bài':''}`)+`<div class="pxbar"><button type="button" data-again="1">Chơi lại</button></div>`;
