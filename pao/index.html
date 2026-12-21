@@ -210,6 +210,7 @@ dialog input{width:100%}
 .gab.ok .gan{background:var(--g);color:#fff}.gab.nx{border-color:var(--band);box-shadow:inset 4px 0 0 var(--band)}.gab.nx .gan{background:var(--band);color:#fff}
 .gabn{margin:0 0 8px;font-size:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--band) 10%,var(--card))}
 .gares{margin:12px 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--o) 16%,var(--card));display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gares.ok{background:color-mix(in srgb,var(--g) 16%,var(--card))}
+.spfb{display:grid;gap:6px;margin-top:8px}.spfb>div{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:var(--bg);border:1.5px solid transparent;line-height:1.35}.spfb .no{border-color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--card))}.spfb .ok{opacity:.8}.spi{width:56px;height:56px;border-radius:9px;object-fit:cover;flex:none;background:#0b1a33}.spfb b{font-size:17px}.log b{color:var(--p)}
 </style>
 </head>
 <body>
@@ -309,7 +310,7 @@ dialog input{width:100%}
 
 <section data-v="toc-do" class="band"><div class="in">
 <h2>Giải mã nhanh trong 60 giây</h2>
-<p class="lead mut">Mỗi câu là một cảnh Người · Hành động · Đồ vật. Gõ lại 6 chữ số và nhấn Enter. Càng nhiều câu đúng càng tốt.</p>
+<p class="lead mut">Mỗi câu là một cảnh Người · Hành động · Đồ vật. Gõ lại 6 chữ số (đủ 6 số là tự chấm, không cần Enter). Gõ sai sẽ hiện ngay đáp án từng phần. Càng nhiều câu đúng càng tốt.</p>
 <div class="row">
 <label class="sel" for="srng">Nhóm <select id="srng"></select></label>
 <button class="pri" id="go">Bắt đầu</button>
@@ -322,6 +323,7 @@ dialog input{width:100%}
 </div>
 <p id="sq" style="font-size:clamp(19px,2.6vw,24px);margin:18px 0;min-height:2.6em">Bấm Bắt đầu để nhận cảnh đầu tiên.</p>
 <input id="sp" inputmode="numeric" maxlength="6" placeholder="6 chữ số" disabled style="font-size:26px;font-weight:700;width:8em">
+<div id="spfb"></div>
 <div class="log" id="log"></div>
 </div>
 </div></section>
@@ -738,20 +740,26 @@ $('pi').onclick=()=>{$('num').value=PI.slice(0,24).replace(/(\d{6})(?=\d)/g,'$1 
 $('scenes').onclick=ev=>{const p=ev.target.closest('.scene p');if(p)p.classList.toggle('show')};
 
 /* ---------- speed ---------- */
-let sp={on:false,t:0,n:0,q:null,tm:null};
+let sp={on:false,t:0,n:0,q:null,tm:null,wrong:[]};
+const SPK=['Người','Hành động','Đồ vật'];
+function spFb(q,got){return '<div class="spfb">'+q.map((x,k)=>{const kk='pao'[k],t=got.slice(2*k,2*k+2),ok=t===pad(x),ty=/^\d\d$/.test(t)?+t:null;
+return `<div class="${ok?'ok':'no'}">${im(x,'spi',kk)}<div><span class="small">${SPK[k]}</span> <b>${pad(x)}</b> ${esc(E[x][kk])}${ok?' <span class="G">✓</span>':`<br><span class="small">Bạn gõ <b class="P">${t||'trống'}</b>${ty!=null?' = '+esc(E[ty][kk]):''}</span>`}</div></div>`}).join('')+'</div>'}
 const showBest=()=>$('best').textContent=meta.best?`Kỷ lục: ${meta.best} câu / 60 giây`:'';
 function newQ(){const idx=[...Array(100).keys()].filter(i=>inR(i,$('srng').value));sp.q=[pick(idx),pick(idx),pick(idx)];
 $('sq').innerHTML=`<b class="P">${esc(E[sp.q[0]].p)}</b> <span class="A">${esc(E[sp.q[1]].a)}</span> <span class="O">${esc(E[sp.q[2]].o)}</span>`;$('sp').value=''}
 function endSp(){clearInterval(sp.tm);sp.on=false;$('sp').disabled=true;$('go').textContent='Chơi lại';
 const rec=sp.n>meta.best;if(rec){meta.best=sp.n;putMeta()}showBest();
-$('sq').innerHTML=`Hết giờ: <b>${sp.n}</b> câu đúng${rec&&sp.n?' — kỷ lục mới!':''}`}
-$('go').onclick=()=>{if(sp.on){endSp();return}sp={on:true,t:Date.now(),n:0,q:null,tm:null};$('score').textContent='0';$('log').innerHTML='';$('clock').textContent='60';$('go').textContent='Dừng';
+$('sq').innerHTML=`Hết giờ: <b>${sp.n}</b> câu đúng${sp.wrong.length?`, <b class="P">${sp.wrong.length}</b> câu sai`:''}${rec&&sp.n?' — kỷ lục mới!':''}`;
+$('spfb').innerHTML=sp.wrong.length?`<h3 style="margin:14px 0 0">Xem lại các câu sai</h3>`+sp.wrong.map(([q,g],j)=>`<p class="small" style="margin:14px 0 0"><b>Câu sai ${j+1}:</b> đáp án ${q.map(pad).join(' ')} · bạn gõ ${esc(g.replace(/(\d\d)(?=\d)/g,'$1 ')||'trống')}</p>`+spFb(q,g)).join(''):''}
+$('go').onclick=()=>{if(sp.on){endSp();return}sp={on:true,t:Date.now(),n:0,q:null,tm:null,wrong:[]};$('score').textContent='0';$('log').innerHTML='';$('spfb').innerHTML='';$('clock').textContent='60';$('go').textContent='Dừng';
 $('sp').disabled=false;newQ();$('sp').focus();
 sp.tm=setInterval(()=>{const r=60-Math.floor((Date.now()-sp.t)/1000);$('clock').textContent=Math.max(0,r);if(r<=0)endSp()},250)};
-$('sp').onkeydown=ev=>{if(ev.key!=='Enter'||!sp.on)return;ev.preventDefault();const want=sp.q.map(pad).join(''),got=$('sp').value.replace(/\D/g,'');
-const ok=got===want;if(ok){sp.n++;$('score').textContent=sp.n}
-const row=document.createElement('div');row.className=ok?'v':'x';row.textContent=(ok?'✓ ':'✗ ')+want.replace(/(\d\d)(?=\d)/g,'$1 ')+(ok?'':' (bạn gõ '+(got||'trống')+')');$('log').prepend(row);
-while($('log').children.length>6)$('log').lastChild.remove();newQ()};
+function spCheck(){if(!sp.on)return;const want=sp.q.map(pad).join(''),got=$('sp').value.replace(/\D/g,'').slice(0,6);
+const ok=got===want;if(ok){sp.n++;$('score').textContent=sp.n}else{sp.wrong.push([sp.q,got]);$('spfb').innerHTML='<p class="small" style="margin:12px 0 0">Câu vừa sai:</p>'+spFb(sp.q,got)}
+const row=document.createElement('div');row.className=ok?'v':'x';row.innerHTML=(ok?'✓ ':'✗ ')+sp.q.map((x,k)=>{const t=got.slice(2*k,2*k+2);return t===pad(x)?pad(x):`<b>${pad(x)}</b>`}).join(' ')+(ok?'':` <span class="mut">(bạn gõ ${esc(got.replace(/(\d\d)(?=\d)/g,'$1 ')||'trống')})</span>`);$('log').prepend(row);
+while($('log').children.length>6)$('log').lastChild.remove();newQ()}
+$('sp').onkeydown=ev=>{if(ev.key!=='Enter'||!sp.on)return;ev.preventDefault();spCheck()};
+$('sp').oninput=()=>{if(sp.on&&$('sp').value.replace(/\D/g,'').length>=6)spCheck()};
 
 /* ---------- phản xạ (kiểu thi trí nhớ) ---------- */
 const K_PX='pao-px';let PX=rd(K_PX)||{};PX.rec=PX.rec||{};PX.t=PX.t||{};
