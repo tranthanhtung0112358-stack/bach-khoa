@@ -28,6 +28,12 @@ nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-
 nav a[aria-current]{background:#fff;color:var(--band)}
 nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 @media(max-width:700px){header h1{font-size:19px}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:8px 13px}}
+.bdgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 4px}
+.bdgs button{display:grid;justify-items:center;gap:2px;border:0;background:none;padding:4px 0;min-height:0;font-weight:600}
+.bdgs svg{width:100%;max-width:58px;height:auto}.bdgs b{font-size:12px;line-height:1.15;text-align:center}.bdgs small{font-size:11px;color:var(--mut);font-weight:500}
+.bdlg{text-align:center;width:min(380px,92vw)}.bdlg svg{width:150px;height:auto;margin:6px auto 0;display:block}
+.bdlg h2{font-size:26px;margin:6px 0 4px}.bdlg p{margin:4px 0}
+@media(prefers-reduced-motion:no-preference){.bdlg[open] svg{animation:bdpop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes bdpop{0%{transform:scale(.3) rotate(-20deg)}100%{transform:none}}}
 .hb{background:rgba(255,255,255,.16);border:0;color:#fff;min-height:40px;padding:6px 12px;border-radius:999px;font-size:15px}
 .rdbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px}.rdchip{font-size:14px;font-weight:600;color:var(--mut)}.rdchip.on{color:var(--g)}
 .rdbtn{min-height:40px;padding:6px 14px;font-size:14px}.rdbtn.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -185,6 +191,7 @@ dialog input{width:100%}
 <select id="rng"></select></label>
 <label class="sel" for="npd">Mới/ngày
 <select id="npd"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+<label class="sel" for="av"><input type="checkbox" id="av" style="min-height:0;width:20px;height:20px"> Tự phát video</label>
 <span class="small" id="left" style="margin-left:auto"></span>
 </div>
 <div id="stage"></div>
@@ -192,6 +199,11 @@ dialog input{width:100%}
 <div class="side">
 <div class="card">
 <div class="stats" id="stats"></div>
+</div>
+<div class="card">
+<h3>Cấp độ và huy hiệu</h3>
+<p class="small" style="margin:0 0 8px">Mỗi 10 số là một cấp. Đồng: đọc hết 10 hồ sơ · Bạc: thuộc cả 10 thẻ · Vàng: cả 10 thẻ nhớ lâu (từ 21 ngày).</p>
+<div class="bdgs" id="bdgs"></div>
 </div>
 <div class="card">
 <h3>Mức thuộc 00–99</h3>
@@ -299,6 +311,11 @@ dialog input{width:100%}
 <label for="en">Ghi chú hình ảnh (tùy chọn)</label><input id="en" placeholder="Vì sao bạn chọn người này, cảnh bạn tưởng tượng…">
 <p class="small" id="edst"></p>
 <div class="ft"><button type="button" id="edprev" class="l" aria-label="Số trước">‹</button><button type="button" id="ednext" aria-label="Số sau">›</button><button type="button" id="edhs">Hồ sơ</button><button type="button" id="edorig">Dùng bản gốc</button><button type="button" id="edx">Đóng</button><button type="submit" class="pri" id="eds">Lưu</button></div>
+</form></dialog>
+
+<dialog id="bd" class="bdlg"><form method="dialog">
+<div id="bdm"></div>
+<div class="ft" style="justify-content:center"><button class="pri" id="bdok">Tiếp tục</button></div>
 </form></dialog>
 
 <dialog id="im"><form method="dialog" id="imf">
@@ -476,7 +493,8 @@ e.ease=e.ease||2.5;e.ivl=e.ivl||0;e.step=e.step||0;e.reps=e.reps||0;e.lapses=e.l
 E.forEach(migrate);
 
 let mode='num',rng='all',cur=null,shown=false,role='p',typed=null,free=false,freeQ=[],last=null,undo=null,wait=null;
-try{const s=JSON.parse(localStorage.getItem(LS+'-ui')||'{}');if(s.mode)mode=s.mode;if(s.rng)rng=s.rng}catch(e){}
+let AV=true;try{const s=JSON.parse(localStorage.getItem(LS+'-ui')||'{}');if(s.mode)mode=s.mode;if(s.rng)rng=s.rng;if(s.av===false)AV=false}catch(e){}
+$('av').checked=AV;
 $('mode').value=mode;$('rng').value=rng;
 const inR=(i,r)=>r==='all'||Math.floor(i/10)===+r;
 const ids=()=>[...Array(100).keys()].filter(i=>inR(i,rng));
@@ -499,7 +517,7 @@ if(free){cur=freeQ.length?freeQ[0]:null;if(cur==null)free=false}
 if(!free)cur=pickNext();
 shown=false;typed=null;role=pick(['p','a','o']);renderCard();renderSide()}
 const ROLE={p:['Người','P'],a:['Hành động','A'],o:['Đồ vật','O']};
-const ansHTML=i=>`<div class="ans"><div class="it">${im(i,'ti','p')}<span>Người</span><b class="P">${esc(E[i].p)}</b></div><div class="it">${im(i,'ti','a')}<span>Hành động</span><b class="A">${esc(E[i].a)}</b></div><div class="it">${im(i,'ti','o')}<span>Đồ vật</span><b class="O">${esc(E[i].o)}</b></div>${E[i].note?`<p class="small">${esc(E[i].note)}</p>`:''}<p class="row" style="margin:0;justify-content:flex-end"><button class="lnk" data-pv="${i}">▶ Xem video</button><button class="lnk" data-hs="${i}">Xem hồ sơ ›</button></p></div>`;
+const ansHTML=i=>`<div class="ans">${AV?vid(i):''}<div class="it">${im(i,'ti','p')}<span>Người</span><b class="P">${esc(E[i].p)}</b></div><div class="it">${im(i,'ti','a')}<span>Hành động</span><b class="A">${esc(E[i].a)}</b></div><div class="it">${im(i,'ti','o')}<span>Đồ vật</span><b class="O">${esc(E[i].o)}</b></div>${E[i].note?`<p class="small">${esc(E[i].note)}</p>`:''}<p class="row" style="margin:0;justify-content:flex-end">${AV?'':`<button class="lnk" data-pv="${i}">▶ Xem video</button>`}<button class="lnk" data-hs="${i}">Xem hồ sơ ›</button></p></div>`;
 const GR=[[1,'Lại','again'],[2,'Khó','hard'],[3,'Được','ok'],[4,'Dễ','easy']];
 function gradeHTML(i){const now=Date.now();return `<div class="grade4">${GR.map(([g,l,k])=>`<button class="${k}" data-g="${g}"><b>${l}</b><small>${free?'không đổi lịch':fmtNext(sched(E[i],g,now,false),now)}</small></button>`).join('')}</div>`}
 function renderCard(){const st=$('stage'),c=counts(),cd=st.closest('.card');cd.classList.toggle('pbg',cur!=null);cd.classList.toggle('blur',cur!=null&&!shown);if(cur!=null)cd.style.cssText=bgp(cur);
@@ -530,16 +548,36 @@ st.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
 if(shown&&mode==='rev'&&typed!=null)st.querySelector(typed===pad(cur)?'[data-g="3"]':'[data-g="1"]')?.focus();
 const a=$('ans');if(a)a.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();reveal()}};
 }
-function reveal(){if(cur==null||shown)return;const a=$('ans');if(a)typed=a.value.trim()?a.value.trim().padStart(2,'0'):'';shown=true;renderCard();if(mode==='num')$('stage').querySelector('[data-g="3"]')?.focus()}
+function reveal(){if(cur==null||shown)return;const a=$('ans');if(a)typed=a.value.trim()?a.value.trim().padStart(2,'0'):'';shown=true;renderCard();if(mode==='num')$('stage').querySelector('[data-g="3"]')?.focus({preventScroll:true});playCard()}
+/* Lật thẻ là bấm, nên trình duyệt cho phát có tiếng; nếu bị chặn thì phát không tiếng */
+function playCard(){const v=$('stage').querySelector('video');if(!v||!AV)return;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
 function grade(g){if(cur==null||!shown)return;
 if(free){freeQ.shift();last=cur;next();return}
 const e=E[cur],wasNew=e.state==='new',now=Date.now();
 undo={i:cur,prev:{...e},nd:meta.nd?{...meta.nd}:null};
 Object.assign(e,sched(e,g,now,true));e.seen=1;e.reps++;if(g>1)e.ok++;else e.bad++;e.last=now;
 if(wasNew){meta.nd={d:dkey(),n:newDone()+1};putMeta()}
-put(cur);last=cur;next()}
+put(cur);last=cur;next();checkBadges()}
 function doUndo(){if(!undo)return;const u=undo;undo=null;E[u.i]=u.prev;meta.nd=u.nd;put(u.i);putMeta();free=false;cur=u.i;last=null;shown=false;typed=null;renderCard();renderSide()}
 const lvl=e=>e.state==='new'?'':isL(e)?'b1':e.ivl>=MATURE?'b4':'b3';
+/* ---------- cấp độ & huy hiệu: mỗi 10 số một cấp ---------- */
+const LVN=['Người mới','Tập sự','Học trò','Thợ nhớ','Nghệ nhân','Chuyên gia','Cao thủ','Đại sư','Huyền thoại','Bậc thầy Dominic'];
+const TIER=['Chưa có','Đồng','Bạc','Vàng'],TC=[['#c9ced6','#9aa1ab'],['#d08a4e','#94562a'],['#d7dee8','#8f9aa8'],['#f7c948','#b8860b']];
+function lvStat(d){let r=0,l=0,m=0;for(let j=0;j<10;j++){const i=d*10+j,e=E[i];if(DOC[pad(i)])r++;if(e.state==='review'||(e.state==='relearn'&&e.ivl>0)){l++;if(e.ivl>=MATURE)m++}}
+return{r,l,m,t:m===10?3:l===10?2:r===10?1:0}}
+function medal(d,t){const[c,cd]=TC[t],rb=t?['#b42a30','#2160d4']:['#b5bac2','#9aa1ab'];
+return `<svg viewBox="0 0 64 72" role="img" aria-label="Huy hiệu cấp ${d+1} ${TIER[t]}"><path d="M18 0h12l6 22-10 6z" fill="${rb[0]}"/><path d="M46 0H34l-6 22 10 6z" fill="${rb[1]}"/><circle cx="32" cy="44" r="25" fill="${cd}"/><circle cx="32" cy="42" r="23" fill="${c}"/><circle cx="32" cy="42" r="17" fill="none" stroke="${cd}" stroke-width="2" stroke-dasharray="3 3"/><text x="32" y="${t?49:48}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="${t?20:17}" font-weight="900" fill="${t?'#3a2a05':'#6b717a'}">${L[d]}</text><text x="32" y="30" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="${t?'#3a2a05':'#6b717a'}">CẤP ${d+1}</text>${t?'':'<rect x="27.5" y="56" width="9" height="7" rx="1.5" fill="#6b717a"/><path d="M29.5 56v-2a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#6b717a" stroke-width="1.6"/>'}</svg>`}
+function renderBadges(){$('bdgs').innerHTML=Array.from({length:10},(_,d)=>{const s=lvStat(d);return `<button type="button" data-lv="${d}" title="Đọc ${s.r}/10 · Thuộc ${s.l}/10 · Nhớ lâu ${s.m}/10">${medal(d,s.t)}<b>${LVN[d]}</b><small>${d}0–${d}9 · ${TIER[s.t]}</small></button>`}).join('')}
+$('bdgs').onclick=ev=>{const b=ev.target.closest('[data-lv]');if(b)location.hash='lo-trinh'};
+const bdQ=[];
+function checkBadges(quiet){meta.bdg=meta.bdg||{};let ch=false;for(let d=0;d<10;d++){const t=lvStat(d).t;if(t>(meta.bdg[d]||0)){if(!quiet)bdQ.push([d,t]);meta.bdg[d]=t;ch=true}}
+if(ch)putMeta();renderBadges();showBadge()}
+function showBadge(){if(!bdQ.length||$('bd').open)return;const[d,t]=bdQ.shift();
+$('bdm').innerHTML=`${medal(d,t)}<h2>Huy hiệu ${TIER[t]}!</h2><p><b>Cấp ${d+1} · ${LVN[d]}</b> (số ${d}0–${d}9)</p><p class="small">${t===1?'Bạn đã đọc hết 10 hồ sơ. Tiếp theo: thuộc cả 10 thẻ để lên Bạc.':t===2?'Bạn đã thuộc cả 10 thẻ. Giữ đến khi cả 10 thẻ nhớ lâu (từ 21 ngày) để lên Vàng.':'Cả 10 thẻ đã nhớ lâu. Cấp này hoàn thành xuất sắc!'}</p>`;
+$('bd').showModal()}
+$('bd').addEventListener('close',()=>setTimeout(showBadge,250));
+window.PAO_UNITS=()=>Array.from({length:10},(_,d)=>{const s=lvStat(d);return{name:`${LVN[d]} · số ${d}0–${d}9`,tag:`CẤP ${d+1} · ${TIER[s.t].toUpperCase()}`,sub:`Đọc ${s.r}/10 · Thuộc ${s.l}/10 · Nhớ lâu ${s.m}/10`,badge:medal(d,s.t),
+items:Array.from({length:10},(_,j)=>{const i=d*10+j,k=pad(i);return{id:k,t:k+' · '+E[i].p,done:!!DOC[k],href:'#so-'+k}})}});
 function renderSide(){const now=Date.now(),end=dayStart()+DAY,c=[0,0,0,0];
 E.forEach(e=>{if(e.state==='new')c[0]++;else if(isL(e))c[1]++;else if(e.ivl<MATURE)c[2]++;else c[3]++});
 $('stats').innerHTML=[['Chưa học',c[0],''],['Đang học',c[1],'P'],['Non',c[2],'A'],['Thuộc lâu',c[3],'G']].map(([l,n,k])=>`<div><b class="${k}">${n}</b><span>${l}</span></div>`).join('');
@@ -548,7 +586,8 @@ $('grid').onclick=ev=>{const b=ev.target.closest('button');if(b)openEd(+b.datase
 $('mode').onchange=()=>{mode=$('mode').value;saveUI();shown=false;typed=null;renderCard()};
 $('rng').onchange=()=>{rng=$('rng').value;saveUI();free=false;next()};
 $('npd').onchange=()=>{meta.npd=+$('npd').value;putMeta();if(!shown)next();else renderCard()};
-const saveUI=()=>{try{localStorage.setItem(LS+'-ui',JSON.stringify({mode,rng}))}catch(e){}};
+const saveUI=()=>{try{localStorage.setItem(LS+'-ui',JSON.stringify({mode,rng,av:AV}))}catch(e){}};
+$('av').onchange=()=>{AV=$('av').checked;saveUI()};
 addEventListener('keydown',ev=>{if(location.hash.slice(1)!=='luyen'&&location.hash.length>1)return;if($('ed').open||$('im').open)return;
 if(/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName))return;
 if(ev.key===' '){ev.preventDefault();if(shown)grade(3);else reveal()}else if(/^[1-4]$/.test(ev.key))grade(+ev.key);else if(ev.key==='z'||ev.key==='Z')doUndo();else if(ev.key==='v'||ev.key==='V'){const v=document.querySelector('#stage video');if(v){v.paused?v.play().catch(()=>{}):v.pause()}else document.querySelector('#stage [data-pv]')?.click()}});
@@ -614,11 +653,11 @@ $('hp').onclick=()=>showHS(i-1);$('hx').onclick=()=>showHS(i+1);$('he').onclick=
 const READ_MS=2*60*1000;let RT=null;
 function readUI(i){const k=pad(i),box=$('hd'),draw=acc=>{const on=!!DOC[k];$('rdc').textContent=on?'✓ Đã đọc hồ sơ này':`Đang đọc · còn khoảng ${Math.max(1,Math.ceil((READ_MS-(acc||0))/6e4))} phút`;$('rdc').classList.toggle('on',on);
 box.querySelectorAll('[data-rd]').forEach(b=>{b.classList.toggle('on',on);b.textContent=on?'Bỏ đánh dấu':'✓ Đánh dấu đã đọc'});renderHL()};
-const tog=()=>{if(RT){clearInterval(RT);RT=null}if(DOC[k])delete DOC[k];else DOC[k]=Date.now();saveDoc();draw()};
+const tog=()=>{if(RT){clearInterval(RT);RT=null}if(DOC[k])delete DOC[k];else DOC[k]=Date.now();saveDoc();draw();checkBadges()};
 box.querySelectorAll('[data-rd]').forEach(b=>b.onclick=tog);draw(0);if(RT){clearInterval(RT);RT=null}if(DOC[k])return;
 let acc=0,t=Date.now(),lm=-1;RT=setInterval(()=>{if(hs!==i||!/^#so-/.test(location.hash)){clearInterval(RT);RT=null;return}
 const n=Date.now(),d=n-t;t=n;if(document.visibilityState==='visible'&&d<5000)acc+=d;const m=Math.ceil((READ_MS-acc)/6e4);if(m!==lm){lm=m;draw(acc)}
-if(acc>=READ_MS){clearInterval(RT);RT=null;DOC[k]=Date.now();saveDoc();draw()}},1000)}
+if(acc>=READ_MS){clearInterval(RT);RT=null;DOC[k]=Date.now();saveDoc();draw();checkBadges()}},1000)}
 function renderHS(){renderHL();renderHD()}
 function showHS(i){hs=(i+100)%100;const t='#so-'+pad(hs);if(location.hash!==t)location.hash=t;else renderHS();setTimeout(()=>$('hd').scrollIntoView({block:'start',behavior:'smooth'}),30)}
 $('hq').oninput=renderHL;$('hr').onchange=renderHL;
@@ -675,10 +714,10 @@ const dmEl=$('demo');dmEl.innerHTML=[['p','Người'],['a','Hành động'],['o'
 
 
 $('num').value='271405 334690';
-showBest();route();next();renderStory();
+showBest();route();next();renderStory();checkBadges(!(meta.bdg));
 
 /* ---------- PWA: chạy khi không có mạng, đồng bộ, nhắc học ---------- */
-window.PAO_RELOAD=()=>{loadAll();E.forEach(migrate);undo=null;$('npd').value=String(npd());renderAll();if(!shown)next();if(/^#so-/.test(location.hash))renderHS()};
+window.PAO_RELOAD=()=>{loadAll();E.forEach(migrate);undo=null;$('npd').value=String(npd());renderAll();checkBadges(true);if(!shown)next();if(/^#so-/.test(location.hash))renderHS()};
 $('bsync').onclick=()=>window.DongBo?DongBo.open():null;
 $('bbell').onclick=()=>window.Nhac?Nhac.open():null;
 const inFrame=(()=>{try{return window.top!==window}catch(_){return true}})();
@@ -686,8 +725,7 @@ if(!inFrame&&'serviceWorker' in navigator&&window.isSecureContext&&location.prot
 }
 </script>
 <script>window.LT_CFG={theme:{bg:'#b42a30',bg2:'#bd363c',ink:'#d9545a',bar:'#7e1a1f',bar2:'#6b1519',foot:'#6b1519',pat:'diamond'},title:"Lộ trình PAO",home:"#luyen",token:"hinh-tuong.png",
-units(){const L='OABCDESGHN',D=(()=>{try{return JSON.parse(localStorage.getItem('pao-doc'))||{}}catch(e){return{}}})(),P=window.PAO_NAMES||[];
-return Array.from({length:10},(_,d)=>({name:`Số ${d}0–${d}9 · chữ ${L[d]}`,items:Array.from({length:10},(_,j)=>{const k=String(d*10+j).padStart(2,'0');return{id:k,t:k+' · '+(P[d*10+j]||''),done:!!D[k],href:'#so-'+k}})}))}};
+units(){return window.PAO_UNITS?window.PAO_UNITS():[]}};
 window.NHAC_NEXT=()=>{let D={};try{D=JSON.parse(localStorage.getItem('pao-doc'))||{}}catch(e){}for(let i=0;i<100;i++){const k=String(i).padStart(2,'0');if(!D[k])return{t:'Số '+k+' · '+((window.PAO_NAMES||[])[i]||''),href:'#so-'+k}}return{t:'Ôn thẻ PAO hôm nay',href:'#luyen'}};</script>
 <script>window.NHAC_APP="pao";</script>
 <script src="nhac.js"></script>

@@ -1,6 +1,6 @@
 /* Lộ trình kiểu bản đồ câu đố: mây 3D theo đường zíc zắc trên nền thoi xanh.
    Dùng chung cho các ứng dụng Bách khoa. Mỗi ứng dụng khai báo window.LT_CFG = {title, home, token, units()}.
-   units() trả về [{name, items:[{id, t, done, href}]}]. Mở bằng địa chỉ #lo-trinh. */
+   units() trả về [{name, tag?, sub?, badge?(SVG do ứng dụng vẽ), items:[{id, t, done, href}]}]. Mở bằng địa chỉ #lo-trinh. */
 (function () {
   const CFG = window.LT_CFG; if (!CFG) return;
   const COL = [['#58a700', '#3d7a00'], ['#1899d6', '#0f6f9f'], ['#ce82ff', '#9a4fd0'], ['#ff9600', '#c46f00'], ['#ff4b4b', '#c22f2f'], ['#00b8a3', '#008577']];
@@ -34,6 +34,8 @@
 .lt-sign{position:absolute;z-index:5;left:14px;right:14px;max-width:420px;margin:0 auto;background:#fff;border-radius:12px;padding:8px 10px 10px;border:2px solid var(--c);box-shadow:0 4px 0 var(--cd);font-family:inherit}
 .lt-sign small{display:block;font-weight:900;font-size:11px;color:var(--cd);letter-spacing:.03em}
 .lt-sign strong{display:block;font-size:15px;line-height:1.25;margin:2px 0 6px;color:#1f2a33}
+.lt-sign.bd{padding-right:72px}.lt-sign .lt-bdg{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:58px;height:64px;display:block}.lt-sign .lt-bdg svg{width:100%;height:100%;display:block}
+.lt-sign em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#52616d;margin:-2px 0 6px}
 .lt-sign u{display:block;height:6px;border-radius:3px;background:#e3ecf3;overflow:hidden}.lt-sign u i{display:block;height:100%;background:var(--c)}
 .lt-deco{position:absolute;z-index:1;width:150px;pointer-events:none}
 .lt-deco img{width:150px;height:auto;display:block;filter:drop-shadow(0 12px 10px rgba(10,40,80,.32))}
@@ -109,7 +111,7 @@
       const po = f.k ? cyc[(f.k - 1) % L] : -off, sl = po > off || (po === off && off > 0), SW = W < 500 ? 128 : 160, half = T * .43 * 1.24;
       const by = pf.y + H2 * 1.5;
       const nd = u.items.filter(x => x.done).length;
-      h += `<div class="lt-sign" style="--c:${c[0]};--cd:${c[1]};top:${by - 30}px"><small>CHẶNG ${gi + 1} · ${nd}/${u.items.length}</small><strong>${esc(u.name)}</strong><u><i style="width:${nd / u.items.length * 100}%"></i></u></div>`;
+      h += `<div class="lt-sign${u.badge ? ' bd' : ''}" style="--c:${c[0]};--cd:${c[1]};top:${by - 30}px"><small>${u.tag ? esc(u.tag) : 'CHẶNG ' + (gi + 1)} · ${nd}/${u.items.length}</small><strong>${esc(u.name)}</strong>${u.sub ? `<em>${esc(u.sub)}</em>` : ''}${u.badge ? `<span class="lt-bdg">${u.badge}</span>` : ''}<u><i style="width:${nd / u.items.length * 100}%"></i></u></div>`;
       if (gi > 0 && u.items.length >= 3) {
         const mid = u.items[Math.floor(u.items.length / 2) + 1] || u.items[u.items.length - 1], p = pos(mid), left = p.x > cx - 1;
         const dx = left ? Math.max(4, p.x - T * 1.5 - 150) : Math.min(W - 154, p.x + T * 0.9);
@@ -127,7 +129,7 @@
     requestAnimationFrame(() => { if (c) { const r = c.closest('.lt-nw'); box.scrollTop = r.offsetTop - box.clientHeight / 2; } else box.scrollTop = box.scrollHeight; });
   }
   function sheet(n) {
-    sh.innerHTML = `<div><small>Chặng ${n.gi + 1} · ${esc(n.u.name)}</small><h3>${n.k + 1}. ${esc(n.t)}</h3><p>${n.done ? 'Bạn đã đọc bài này. Đọc lại để ôn nhé.' : 'Mở bài và đọc khoảng 2 phút (hoặc bấm “Đánh dấu đã đọc”), ứng dụng sẽ ghi nhận đã đọc.'}</p><button class="lt-go" data-lt="read">${n.done ? 'Đọc lại' : 'Đọc bài'}</button><button class="lt-x" data-lt="x" aria-label="Đóng">×</button></div>`;
+    sh.innerHTML = `<div><small>${n.u.tag ? esc(n.u.tag) : 'Chặng ' + (n.gi + 1)} · ${esc(n.u.name)}</small><h3>${n.k + 1}. ${esc(n.t)}</h3><p>${n.done ? 'Bạn đã đọc bài này. Đọc lại để ôn nhé.' : 'Mở bài và đọc khoảng 2 phút (hoặc bấm “Đánh dấu đã đọc”), ứng dụng sẽ ghi nhận đã đọc.'}</p><button class="lt-go" data-lt="read">${n.done ? 'Đọc lại' : 'Đọc bài'}</button><button class="lt-x" data-lt="x" aria-label="Đóng">×</button></div>`;
     sh.hidden = false; sh._n = n;
   }
   const go = href => { sh.hidden = true; location.hash = href; };

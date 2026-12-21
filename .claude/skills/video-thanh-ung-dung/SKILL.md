@@ -50,6 +50,11 @@ Các mục đã được TOM thích: **Luyện thẻ** (Anki) · **Bảng 00–9
 ## 7. Thẻ ôn kiểu Anki (SM-2) — hàm `sched()` trong `pao/index.html`
 Bước học 1 → 10 phút, học lại 10 phút, tốt nghiệp 1 ngày, Dễ 4 ngày, độ dễ 250% (Lại −20%, Khó −15% & ×1,2, Dễ +15% & ×1,3), cộng phần ôn trễ, dao động ±5%, "thuộc lâu" ≥ 21 ngày, giới hạn thẻ mới/ngày (5–30), học trước ≤ 20 phút, hoàn tác (Z), ôn tự do không đổi lịch, phím Space/1–4/V. Hai chiều: Số → Hình và Hình → Số (hiện ảnh của mục được hỏi).
 
+## 7b. Cấp độ, huy hiệu, video tự phát (TOM yêu cầu 21/12/2026)
+- Mỗi 10 số là một **cấp** có tên (PAO: Người mới, Tập sự, Học trò, Thợ nhớ, Nghệ nhân, Chuyên gia, Cao thủ, Đại sư, Huyền thoại, Bậc thầy Dominic). Huy hiệu 3 bậc: **Đồng** = đọc hết 10 hồ sơ, **Bạc** = cả 10 thẻ đã tốt nghiệp (review), **Vàng** = cả 10 thẻ nhớ lâu ≥ 21 ngày. Huy hiệu vẽ bằng SVG (`medal(d,t)`), bảng 10 huy hiệu ở cột phải Luyện thẻ, hộp chúc mừng khi đạt bậc mới (`checkBadges`, lưu `meta.bdg`; lần đầu nạp thì im lặng).
+- `lo-trinh.js` nhận thêm `tag` (thay chữ CHẶNG), `sub` (dòng phụ) và `badge` (SVG do ứng dụng vẽ) cho mỗi chặng; ứng dụng cũ không khai báo thì vẫn như trước.
+- Lật thẻ là **tự phát video** (có tiếng vì lật là thao tác bấm; bị chặn thì phát không tiếng), công tắc "Tự phát video" lưu trong `pao-ui`.
+
 ## 8. Đưa vào bộ Bách khoa (PWA iPhone + PC)
 `scripts/artifact-sang-pwa.py` là bản chuyển đổi đã dùng cho PAO (đọc trang artifact, ghi `pao/index.html`) — làm app mới thì sao chép và đổi tên khóa/đường dẫn. Danh sách việc:
 1. Thư mục `<app>/`: `index.html`, `info.json`, `img/`, `vid/`, `manifest.webmanifest`, `sw.js` (từ `sw-mau.js`; CACHE tăng mỗi lần; **không** lưu `.mp4`/yêu cầu Range; `cacheImages()` tải dần ảnh), `nhac.js`, `dong-bo.js`, `lo-trinh.js`, `may-trang/vàng.png`, `den.png`, `thap.png`.
