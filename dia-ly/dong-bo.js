@@ -39,8 +39,22 @@
     if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
     return j;
   }
+  /* Tự nối: chưa có mã thì hỏi máy chủ mã của máy khác cùng mạng nhà; không có thì tự tạo mã (đánh dấu auto).
+     Máy có mã tự tạo vẫn hỏi lại mỗi lần, gặp mã của máy khác cùng mạng thì chuyển sang (dữ liệu được gộp, không mất). */
+  let linking = false;
+  async function link() {
+    const s = st(); if (linking || s.off || (s.code && !s.auto)) return;
+    linking = true;
+    try {
+      const r = await call('near', {}), c = r && r.code;
+      if (c && c !== s.code) { setSt({ code: c, linked: Date.now() }); toast('🔄 Đã tự nối đồng bộ với máy khác của bạn.'); }
+      else if (!s.code) setSt({ code: newCode(), auto: true });
+    } catch (_) {} finally { linking = false; }
+  }
+  function toast(t) { const e = document.createElement('div'); e.className = 'db-toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 4500); }
   let busy = false;
   async function sync(force) {
+    if (force || !st().code) await link();
     const s = st(); if (!s.code || busy) return null;
     if (!force && Date.now() - (s.at || 0) < 60e3) return null;
     busy = true;
@@ -68,19 +82,23 @@
 .db-sh button.db-b.alt{background:#eef2f5;color:#1f2a33;box-shadow:0 4px 0 #c9d3dc}
 .db-sh .db-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border:0;border-radius:50%;background:#eef2f5;font-size:20px;color:#52616d}
 .db-sh .db-st{min-height:1.4em;font-weight:700;color:#1f6f3d}.db-sh .db-st.err{color:#c0392b}
-.db-sh hr{border:0;border-top:1px solid #e3e9ee;margin:16px 0 8px}`;
+.db-sh hr{border:0;border-top:1px solid #e3e9ee;margin:16px 0 8px}
+.db-sh .db-code.sm{font-size:20px;padding:8px}
+.db-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9700;background:#1f2a33;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:90vw}`;
   const se = document.createElement('style'); se.textContent = css; document.head.appendChild(se);
   function open() {
     const s = st(), sh = document.createElement('div'); sh.className = 'db-sh';
     const when = s.at ? new Date(s.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
     sh.innerHTML = `<div><h3>🔄 Đồng bộ điện thoại ↔ PC</h3>${s.code ? `
-<p>Mã đồng bộ của bạn (nhập mã này trên máy kia):</p><div class="db-code">${esc(s.code)}</div>
-<p>Lần đồng bộ gần nhất: <b>${when || 'chưa có'}</b>${s.at && s.ok === false ? ' (lỗi mạng)' : ''}. Ứng dụng tự đồng bộ mỗi khi mở và khi bạn rời ứng dụng.</p>
-<button class="db-b" data-db="now">Đồng bộ ngay</button><button class="db-b alt" data-db="off">Ngừng đồng bộ trên máy này</button>` : `
-<p>Bài đã đọc, biến đã thuộc, điểm câu đố và chuỗi ngày học sẽ giống nhau trên mọi máy dùng cùng một mã.</p>
-<p><b>Máy đầu tiên:</b> bấm Tạo mã mới. <b>Máy thứ hai:</b> nhập mã đó vào ô bên dưới.</p>
-<button class="db-b" data-db="new">Tạo mã mới</button><hr>
-<p>Đã có mã từ máy khác?</p><input maxlength="8" placeholder="VD: K7M2Q9XA" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<p><b>Tự động đồng bộ đang bật.</b> Các máy của bạn dùng chung mạng Wi-Fi nhà sẽ tự nối với nhau: chỉ cần mở ứng dụng, không phải nhập gì. Ứng dụng tự đồng bộ khi mở, khi rời ứng dụng và 5 phút một lần.</p>
+<p>Lần đồng bộ gần nhất: <b>${when || 'chưa có'}</b>${s.at && s.ok === false ? ' (lỗi mạng)' : ''}.</p>
+<button class="db-b" data-db="now">Đồng bộ ngay</button><hr>
+<p>Mã dự phòng của bạn (chỉ cần khi máy kia ở mạng khác, ví dụ điện thoại dùng 4G):</p><div class="db-code sm">${esc(s.code)}</div>
+<p>Máy này đang dùng mã khác? Nhập mã đúng vào đây:</p><input maxlength="8" placeholder="VD: K7M2Q9XA" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<button class="db-b alt" data-db="join">Dùng mã này</button><button class="db-b alt" data-db="off">Tắt đồng bộ trên máy này</button>` : `
+<p>Đồng bộ đang <b>tắt</b> trên máy này.</p>
+<button class="db-b" data-db="auto">Bật tự động đồng bộ</button><hr>
+<p>Hoặc nhập mã từ máy khác:</p><input maxlength="8" placeholder="VD: K7M2Q9XA" autocomplete="off" autocapitalize="characters" spellcheck="false">
 <button class="db-b alt" data-db="join">Dùng mã này</button>`}
 <p class="db-st" aria-live="polite"></p><button class="db-x" aria-label="Đóng">×</button></div>`;
     document.body.appendChild(sh);
@@ -90,14 +108,14 @@
       if (e.target === sh || e.target.closest('.db-x')) { sh.remove(); return; }
       const b = e.target.closest('[data-db]'); if (!b) return;
       const a = b.dataset.db;
-      if (a === 'new') { setSt({ code: newCode() }); await done('Đã tạo mã. Nhập mã này trên máy kia.'); }
+      if (a === 'auto') { setSt({}); await done('Đã bật tự động đồng bộ.'); }
       if (a === 'join') {
         const v = sh.querySelector('input').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
         if (v.length !== 8) { say('Mã gồm đúng 8 ký tự chữ và số.', true); return; }
         setSt({ code: v }); await done('Đã nối với mã ' + v + '.');
       }
       if (a === 'now') await done('Đã đồng bộ xong.');
-      if (a === 'off') { setSt({}); sh.remove(); open(); }
+      if (a === 'off') { setSt({ off: true }); sh.remove(); open(); }
     });
   }
   window.DongBo = { open, sync, code: () => st().code || '' };

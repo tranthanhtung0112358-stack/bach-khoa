@@ -68,17 +68,28 @@ export function messageFor(v) {
   };
 }
 
+const v6net = ip => { const [a, b] = ip.split('::'), A = a ? a.split(':') : [], B = b ? b.split(':') : []; const f = b !== undefined ? [...A, ...Array(Math.max(0, 8 - A.length - B.length)).fill('0'), ...B] : A; return f.slice(0, 4).map(x => parseInt(x || '0', 16).toString(16)).join(':'); };
+const nearKey = async req => { const ip = req.headers.get('CF-Connecting-IP') || ''; const net = ip.includes(':') ? v6net(ip) : ip; return 'near:' + await keyOf('bk-near:' + net); };
+
 async function api(req, env, url) {
   const p = url.pathname;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   if (p === '/api/key') return json(req, { key: env.VAPID_PUBLIC });
   if (req.method !== 'POST') return json(req, { error: 'method' }, 405);
   let b; try { b = await req.json(); } catch (_) { return json(req, { error: 'json' }, 400); }
+  /* Tự nối đồng bộ: máy nào đã có mã thì ghi nhớ theo mạng (IPv4 hoặc khối IPv6 /64) trong 60 ngày;
+     máy khác của cùng người, mở ứng dụng trên cùng mạng nhà, hỏi /api/sync/near để lấy mã đó, không phải nhập tay. */
+  if (p === '/api/sync/near') {
+    const v = await env.SYNC.get(await nearKey(req), 'json');
+    return json(req, { code: v && v.c || null });
+  }
   /* Đồng bộ tiến độ học giữa các máy bằng mã đồng bộ */
   if (p === '/api/sync/get' || p === '/api/sync/put') {
     const sapp = APPS[b.app] ? b.app : null, code = typeof b.code === 'string' ? b.code.toUpperCase() : '';
     if (!sapp || !/^[A-Z0-9]{8}$/.test(code)) return json(req, { error: 'code' }, 400);
     const key = 'sync:' + sapp + ':' + await keyOf('bk-sync:' + code);
+    try { const nk = await nearKey(req), nv = await env.SYNC.get(nk, 'json');
+      if (!nv || nv.c !== code || Date.now() - (nv.t || 0) > 7 * 864e5) await env.SYNC.put(nk, JSON.stringify({ c: code, t: Date.now() }), { expirationTtl: 60 * 86400 }); } catch (_) {}
     if (p === '/api/sync/get') { const v = await env.SYNC.get(key, 'json'); return json(req, v || { data: null, ts: 0 }); }
     const body = JSON.stringify({ data: b.data, ts: Date.now() });
     if (body.length > 300000) return json(req, { error: 'size' }, 413);

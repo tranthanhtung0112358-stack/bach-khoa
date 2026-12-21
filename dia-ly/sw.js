@@ -3,7 +3,7 @@
    2) Nhận thông báo đẩy hằng ngày từ máy chủ (iPhone đã thêm vào MH chính, Android, máy tính).
    v2: không chặn lượt mở trang (navigation) và không lưu phản hồi có chuyển hướng,
    để Safari không báo lỗi "Response served by service worker has redirections". */
-const CACHE = "dia-ly-v8";
+const CACHE = "dia-ly-v9";
 const CORE = ["index.html", "dong-bo.js", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "figs.js", "figs-2.js", "data-1.js", "data-2.js", "data-3.js", "events.js", "credits.js"];
 
