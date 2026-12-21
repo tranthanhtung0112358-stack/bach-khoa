@@ -14,6 +14,8 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 - Huấn luyện viên trong ứng dụng cờ vua dùng ảnh của chính TOM (`hlv.jpg`, nhãn "HLV TOM"). Không đặt tên gợi tới người thật khác (đã từ chối "LIEM LE", "HLV LEE").
 - Không dán khóa bí mật vào chat; khóa đi qua `request_credential` hoặc phần Network secrets của môi trường.
 
+- Làm ứng dụng mới từ **video / tài liệu ghi nhớ** (như Hệ thống PAO): theo skill `video-thanh-ung-dung` (lấy dữ liệu trên PC, cắt ảnh từ video, hồ sơ, thẻ Anki, đưa vào Bách khoa, triển khai Worker qua phiên phụ).
+
 ## 1. Cấu trúc
 - Repo `tranthanhtung0112358-stack/bach-khoa`, nhánh `main`, đẩy thẳng (không PR). Site: `https://tranthanhtung0112358-stack.github.io/bach-khoa/<app>/`. Có `.nojekyll`, trang mở chung `index.html`.
 - Mỗi ứng dụng một thư mục: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `lo-trinh.js`, `nhac.js`, `may-trang.png`, `may-vang.png`, `den.png`, `thap.png`, `hinh-tuong.png` (+ dữ liệu, ảnh `img/`).
