@@ -241,6 +241,8 @@ dialog input{width:100%}
 @media(max-width:700px){.pxm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px}.pxm::-webkit-scrollbar{display:none}.pxm button{flex:none}}
 .combo{display:inline-block;color:#e8590c;font-weight:800;animation:pxpop .3s}
 @media(prefers-reduced-motion:no-preference){.pxo4 button.right,.pxdoi button.right,.pxtf button.right{animation:pxpop .25s}@keyframes pxpop{50%{transform:scale(1.06)}}}
+.streak{margin:12px 0 0;text-align:center;font-size:14px;line-height:1.45;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#e8590c 10%,var(--card))}.streak b{color:#e8590c}
+@media(max-width:820px){.card.pbg{overflow:clip}.card.pbg .grade4{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;padding:8px;margin:0 -8px;border-radius:16px;background:rgba(9,14,30,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
 </style>
 </head>
 <body>
@@ -270,6 +272,7 @@ dialog input{width:100%}
 <div class="side">
 <div class="card">
 <div class="stats" id="stats"></div>
+<p class="streak" id="streak"></p>
 </div>
 <div class="card">
 <h3>Cấp độ và huy hiệu</h3>
@@ -537,7 +540,13 @@ let DOC=rd(K_DOC)||{};
 function loadAll(){const t=rd(K_THE)||{};E.forEach((e,i)=>{const x=t[pad(i)];if(x)Object.assign(e,x)});const c=rd(K_CFG);if(c&&c.c)meta={...meta,...c.c};DOC=rd(K_DOC)||{}}
 loadAll();
 const saveLocal=()=>{const t={};E.forEach((e,i)=>{t[pad(i)]=e});wr(K_THE,t);wr(K_CFG,{c:meta})};
-const put=i=>{E[i].last=Date.now();saveLocal()};
+const put=i=>{E[i].last=Date.now();saveLocal();markDay()};
+function dk(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function markDay(){const k=dk(new Date());meta.days=meta.days||{};if(meta.days[k])return;meta.days[k]=1;const ks=Object.keys(meta.days);if(ks.length>400)ks.sort((a,b)=>new Date(a)-new Date(b)).slice(0,ks.length-400).forEach(x=>delete meta.days[x]);
+const s=streak();if(s.n>(meta.bestStreak||0))meta.bestStreak=s.n;meta.last=Date.now();saveLocal();try{renderStreak()}catch(_){}}
+function streak(){const D=meta.days||{},d=new Date();const today=!!D[dk(d)];if(!today)d.setDate(d.getDate()-1);let n=0;while(D[dk(d)]){n++;d.setDate(d.getDate()-1)}return{n,today}}
+function renderStreak(){const el=document.getElementById('streak');if(!el)return;const s=streak(),b=Math.max(meta.bestStreak||0,s.n);
+el.innerHTML=s.n?`<b>🔥 ${s.n} ngày liên tiếp</b>${s.today?' · hôm nay đã học ✓':' · <span class="P">hôm nay chưa học, học ngay để giữ chuỗi!</span>'}${b>s.n?` · kỷ lục ${b} ngày`:''}`:'🔥 Học hoặc luyện ít nhất 1 thẻ mỗi ngày để bắt đầu chuỗi ngày học.'}
 const putMeta=()=>{meta.last=Date.now();saveLocal()};
 const saveDoc=()=>wr(K_DOC,DOC);
 
@@ -627,7 +636,7 @@ st.innerHTML=`<div class="cue"><span>${rn} này là số mấy?${tag}</span>${im
 :`<div class="row" style="justify-content:center;margin:26px 0"><input id="ans" inputmode="numeric" maxlength="2" placeholder="__" aria-label="Số"><button class="pri" id="sh">Kiểm tra</button></div>`);
 if(!shown)setTimeout(()=>$('ans')?.focus(),0);
 }
-if(undo)st.insertAdjacentHTML('beforeend','<p class="small" style="text-align:right;margin:10px 0 0"><button id="un" style="min-height:36px;padding:4px 12px;font-size:14px">Hoàn tác (Z)</button></p>');
+if(undo)st.insertAdjacentHTML('beforeend','<p class="small" style="text-align:right;margin:10px 0 0"><button id="un" style="min-height:36px;padding:4px 12px;font-size:14px">Hoàn tác<span class="kbh"> (Z)</span></button></p>');
 $('sh')&&($('sh').onclick=reveal);$('cv')&&($('cv').onclick=reveal);$('un')&&($('un').onclick=doUndo);
 st.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
 if(shown&&mode==='rev'&&typed!=null)st.querySelector(typed===pad(cur)?'[data-g="3"]':'[data-g="1"]')?.focus();
@@ -647,7 +656,7 @@ function doUndo(){if(!undo)return;const u=undo;undo=null;E[u.i]=u.prev;meta.nd=u
 const lvl=e=>e.state==='new'?'':isL(e)?'b1':e.ivl>=MATURE?'b4':'b3';
 /* ---------- cấp độ & huy hiệu: mỗi 10 số một cấp ---------- */
 const LVN=['Người mới','Tập sự','Học trò','Thợ nhớ','Nghệ nhân','Chuyên gia','Cao thủ','Đại sư','Huyền thoại','Bậc thầy Dominic'];
-const TIER=['Chưa có','Đồng','Bạc','Vàng'],TC=[['#c9ced6','#9aa1ab'],['#d08a4e','#94562a'],['#d7dee8','#8f9aa8'],['#f7c948','#b8860b']];
+const TIER=['Chưa đạt','Đồng','Bạc','Vàng'],TC=[['#c9ced6','#9aa1ab'],['#d08a4e','#94562a'],['#d7dee8','#8f9aa8'],['#f7c948','#b8860b']];
 function lvStat(d){let r=0,l=0,m=0;for(let j=0;j<10;j++){const i=d*10+j,e=E[i];if(DOC[pad(i)])r++;if(e.state==='review'||(e.state==='relearn'&&e.ivl>0)){l++;if(e.ivl>=MATURE)m++}}
 return{r,l,m,t:m===10?3:l===10?2:r===10?1:0}}
 function medal(d,t){const[c,cd]=TC[t],rb=t?['#b42a30','#2160d4']:['#b5bac2','#9aa1ab'];
@@ -663,7 +672,7 @@ $('bd').showModal()}
 $('bd').addEventListener('close',()=>setTimeout(showBadge,250));
 window.PAO_UNITS=()=>Array.from({length:10},(_,d)=>{const s=lvStat(d);return{name:`${LVN[d]} · số ${d}0–${d}9`,tag:`CẤP ${d+1} · ${(s.t?'Huy hiệu '+TIER[s.t]:'Chưa có huy hiệu').toUpperCase()}`,sub:`Đọc ${s.r}/10 · Đã thuộc ${s.l}/10 · Thuộc lâu ${s.m}/10`,badge:medal(d,s.t),
 items:Array.from({length:10},(_,j)=>{const i=d*10+j,k=pad(i);return{id:k,t:k+' · '+E[i].p,done:!!DOC[k],href:'#so-'+k}})}});
-function renderSide(){const now=Date.now(),end=dayStart()+DAY,c=[0,0,0,0];
+function renderSide(){renderStreak();const now=Date.now(),end=dayStart()+DAY,c=[0,0,0,0];
 E.forEach(e=>{if(e.state==='new')c[0]++;else if(isL(e))c[1]++;else if(e.ivl<MATURE)c[2]++;else c[3]++});
 $('stats').innerHTML=[['Chưa học',c[0],''],['Đang học',c[1],'P'],['Mới thuộc',c[2],'A'],['Thuộc lâu',c[3],'G']].map(([l,n,k])=>`<div><b class="${k}">${n}</b><span>${l}</span></div>`).join('');
 $('grid').innerHTML=E.map((e,i)=>`<button data-i="${i}" class="${lvl(e)}${i===cur?' cur':''}${e.state!=='new'&&e.due<end?' due':''}" title="${pad(i)} ${esc(e.p)}">${pad(i)}</button>`).join('');}
@@ -820,7 +829,7 @@ spHead();
 
 /* ---------- phản xạ (kiểu thi trí nhớ) ---------- */
 const K_PX='pao-px';let PX=rd(K_PX)||{};PX.rec=PX.rec||{};PX.t=PX.t||{};
-const savePX=()=>wr(K_PX,PX);
+const savePX=()=>{wr(K_PX,PX);markDay()};
 const KN={p:'Người',a:'Hành động',o:'Đồ vật'};
 const PXM={ga:'📋 Giáo án',chon:'Số → Hình',go:'Hình → Số',dung:'Khớp hay không',ghep:'Ghép bộ P·A·O',thu:'Thứ tự hình',doi:'Tìm chỗ đổi',sn:'Thi số nhanh',flash:'Số chớp'};
 const PXD={chon:'Hiện một số. Chọn thật nhanh hình đúng trong 4 hình. Máy tính: phím 1–4.',
