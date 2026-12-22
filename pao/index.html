@@ -285,6 +285,7 @@ section[data-v=phan-xa] #pxr .pxsl{display:grid}
 .cdwh{font-size:15px;margin-bottom:6px}.cdw{border-top:6px solid var(--c,var(--band))}
 .sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sw button{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:3px solid transparent}.sw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
 #cdImp>div{display:block}
+.cdws{font-size:13px;font-weight:700;color:var(--c,var(--band));text-transform:uppercase;letter-spacing:.03em;margin-top:4px}.cdwh2{font-size:15px;line-height:1.45;margin:8px auto 4px;max-width:46ch;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1168,7 +1169,7 @@ function cdMkCode(name,skip){const w=noAcc(name).replace(/[^A-Za-z0-9 ]/g,' ').s
 const used=new Set(cdLive().filter(([id])=>id!==skip).map(([,v])=>v.code));let k=c,n=2;while(used.has(k))k=c+(n++);return k}
 function cdFix(){let i=0;for(const [id,v] of Object.entries(CD)){if(!v||v.del)continue;v.group=v.group||'Chưa xếp nhóm';v.ord=v.ord||++i;v.color=v.color||CDCOL[i%CDCOL.length];if(!v.code)v.code=cdMkCode(v.name,id)}}
 cdFix();
-const cdList=()=>cdLive().map(([id,v])=>({id,...v})).sort((a,b)=>((a.group==='Mẫu')-(b.group==='Mẫu'))||vcmp(a.group,b.group)||(a.ord-b.ord)||vcmp(a.name,b.name));
+const cdList=()=>cdLive().map(([id,v])=>({id,...v})).sort((a,b)=>((a.go||50)-(b.go||50))||((a.group==='Mẫu')-(b.group==='Mẫu'))||vcmp(a.group,b.group)||(a.ord-b.ord)||vcmp(a.name,b.name));
 const cdGroups=()=>{const g=new Map();cdList().forEach(p=>{if(!g.has(p.group))g.set(p.group,[]);g.get(p.group).push(p)});return g};
 const chip=p=>`<span class="cdc" style="--c:${p.color}">${esc(p.code)}</span>`;
 /* vị trí trùng tên ở nhiều cung điện (dễ nhầm) */
@@ -1202,7 +1203,7 @@ const go=$('cdGo');if(go)go.onclick=cdStart;cdSaveUI();cdIdle()}
 function cdStop(){clearInterval(cdT);cdT=null;cdx=null}
 function cdOverview(){const G=cdGroups(),D=cdDups();let h=`<p class="lead" style="margin-top:0">Mỗi cung điện có <b>màu</b> và <b>mã ngắn</b> riêng, hiện cạnh mọi vị trí để không lẫn. Cung điện cùng khu vực xếp chung một nhóm, theo thứ tự đi.</p>`;
 if(D.length)h+=`<div class="cdwarn"><b>⚠️ ${D.length} vị trí trùng tên ở nhiều cung điện (dễ nhầm):</b><ul>${D.slice(0,12).map(d=>`<li>"${esc(d.l)}": ${[...d.ps].map(id=>{const p={id,...CD[id]};return chip(p)+' '+esc(p.name)}).join(', ')}</li>`).join('')}</ul><span class="small">Nên đổi tên cho riêng, ví dụ "cổng nhà Huế", "cổng bệnh viện".</span></div>`;
-h+=[...G].map(([g,ps])=>`<div class="cdgrp"><h3>${esc(g)} <span class="small">${ps.length} cung điện · ${ps.reduce((a,x)=>a+x.loci.length,0)} vị trí</span></h3><div class="cdcards">${ps.map((p,i)=>{const r=Object.entries(PX.rec||{}).filter(([k])=>k.startsWith('cd-'+p.id+'-')).map(([,v])=>v.s).sort((a,b)=>b-a)[0];
+h+=[...G].map(([g,ps])=>`<div class="cdgrp"><h3>${GICON[g]?GICON[g]+' ':''}${esc(g)} <span class="small">${ps.length} cung điện · ${ps.reduce((a,x)=>a+x.loci.length,0)} vị trí</span></h3><div class="cdcards">${ps.map((p,i)=>{const r=Object.entries(PX.rec||{}).filter(([k])=>k.startsWith('cd-'+p.id+'-')).map(([,v])=>v.s).sort((a,b)=>b-a)[0];
 return `<button type="button" class="cdcard${p.id===cdId?' on':''}" data-pid="${p.id}" style="--c:${p.color}"><span class="cdcn">${i+1}</span><span class="cdci">${esc(p.icon||'🏛️')}</span><span class="cdct"><b>${esc(p.name)}</b> ${chip(p)}<br><span class="small">${p.loci.length} vị trí · ${esc(p.loci[0])} → ${esc(p.loci[p.loci.length-1])}${r?` · 🏆 ${r} vị trí`:''}</span></span></button>`}).join('')}</div></div>`).join('');
 h+=`<div class="pxbar"><button type="button" data-imp="1">📥 Nhập nhiều cung điện</button><button type="button" data-exp="1">📋 Sao chép toàn bộ (sao lưu)</button></div>`;$('cds').innerHTML=h}
 function cdIdle(){cdStop();const p=cdCur();if(!p){$('cds').innerHTML='<p>Chưa có cung điện nào. Bấm "+ Cung điện mới" hoặc "📥 Nhập nhiều".</p><div class="pxbar"><button type="button" data-imp="1">📥 Nhập nhiều cung điện</button></div>';return}
@@ -1213,7 +1214,7 @@ $('cds').innerHTML=`<p class="lead" style="margin-top:0">${CDD[cdM]}</p><ol clas
 +(cdM==='dat'&&r?`<p class="small">🏆 Kỷ lục ${cdUI.n} vị trí: <b>${r.s}/${cdUI.n}</b> vị trí đúng, nhớ trong ${fmtS(r.mt)} · ${new Date(r.at).toLocaleDateString('vi-VN')}</p>`:'')}
 function cdWalk(){const p=cdCur(),i=cdx.i,n=p.loci.length,ch=cdChain(p),k=ch.findIndex(x=>x.id===p.id),nx=ch[k+1],pv=ch[k-1];
 $('cds').innerHTML=`<p class="lead" style="margin-top:0">${CDD.xem}</p><div class="cdw" style="--c:${p.color}"><div class="cdwh">${esc(p.icon||'🏛️')} ${esc(p.name)} ${chip(p)} <span class="small">· nhóm ${esc(p.group)}, cung điện ${k+1}/${ch.length}</span></div><div class="cdwn">${i+1}<small>/${n}</small></div><div class="cdwl">${esc(p.loci[i])}</div>
-<div class="cdwp">${i>0?'← '+esc(p.loci[i-1]):pv?'← (từ '+esc(pv.name)+')':'(điểm xuất phát)'} · ${i<n-1?esc(p.loci[i+1])+' →':nx?'(sang '+esc(nx.name)+') →':'(điểm cuối)'}</div></div>
+${(()=>{const x=cdHint(p,i);return (x.s?`<div class="cdws">${esc(x.s)}</div>`:'')+(x.h?`<div class="cdwh2">💡 ${esc(x.h)}</div>`:'')})()}<div class="cdwp">${i>0?'← '+esc(p.loci[i-1]):pv?'← (từ '+esc(pv.name)+')':'(điểm xuất phát)'} · ${i<n-1?esc(p.loci[i+1])+' →':nx?'(sang '+esc(nx.name)+') →':'(điểm cuối)'}</div></div>
 <div class="pxbar"><button type="button" data-w="-1"${i?'':' disabled'}>◀ Trước</button>${i<n-1?`<button type="button" class="pri" data-w="1">Tiếp ▶</button>`:nx?`<button type="button" class="pri" data-pid="${nx.id}" data-walk="1">Sang ${esc(nx.icon||'🏛️')} ${esc(nx.name)} ▶</button>`:`<button type="button" class="pri" data-w="1">Đi lại từ đầu ↺</button>`}</div>
 <ol class="cdr">${p.loci.map((l,j)=>`<li class="${j===i?'on':''}" data-wi="${j}" style="--c:${p.color}">${chip(p)} <span class="cdsn">${j+1}.</span> ${esc(l)}</li>`).join('')}</ol>`}
 function cdStart(){const p=cdCur();if(!p)return;cdStop();
@@ -1288,7 +1289,7 @@ const clash=[];cdList().filter(p=>p.id!==cdEdId).forEach(p=>p.loci.forEach(l=>{i
 const sig=clash.join('|');if(clash.length&&cdWarned!==sig){cdWarned=sig;$('cdEs').innerHTML='⚠️ Trùng tên với cung điện khác, dễ nhầm: '+esc(clash.slice(0,5).join(', '))+(clash.length>5?'…':'')+'. Nên đổi tên cho riêng (VD thêm tên nơi chốn). Bấm Lưu lần nữa nếu vẫn muốn giữ.';return}
 const id=cdEdId||('p'+Date.now().toString(36));const code=($('cdEc').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4))||cdMkCode(name,id);
 const used=cdList().some(p=>p.id!==id&&p.code===code);
-CD[id]={name,icon:$('cdEi').value.trim()||'🏛️',group:$('cdEg').value.trim()||'Chưa xếp nhóm',ord:Math.max(1,+$('cdEo').value||1),color:cdCol,code:used?cdMkCode(name,id):code,loci:loci.slice(0,100),last:Date.now()};
+CD[id]={own:cdEdId&&CD[cdEdId]&&CD[cdEdId].bv?1:undefined,name,icon:$('cdEi').value.trim()||'🏛️',group:$('cdEg').value.trim()||'Chưa xếp nhóm',ord:Math.max(1,+$('cdEo').value||1),color:cdCol,code:used?cdMkCode(name,id):code,loci:loci.slice(0,100),last:Date.now()};
 saveCD();cdId=id;cdWarned='';cdSaveUI();$('cdDlg').close();cdRender()};
 $('cdEd').onclick=()=>{if(!cdEdId||!confirm('Xóa cung điện "'+CD[cdEdId].name+'"?'))return;CD[cdEdId]={...CD[cdEdId],del:true,last:Date.now()};saveCD();cdId=(cdList()[0]||{}).id;cdSaveUI();$('cdDlg').close();cdRender()};
 $('cdEx').onclick=()=>$('cdDlg').close();
@@ -1299,6 +1300,15 @@ $('cdImp').close();cdM='ds';cdRender();const D=cdDups();alert(`Đã thêm ${n} c
 $('cdIx').onclick=()=>$('cdImp').close();
 /* dùng cung điện ở Ghép số: một cung điện hoặc cả nhóm */
 $('gpal').onchange=()=>{const v=$('gpal').value;let L=null;if(v.startsWith('g:')){const g=v.slice(2);L=cdList().filter(p=>p.group===g).flatMap(p=>p.loci.map(l=>`${l} (${p.code})`))}else if(CD[v])L=CD[v].loci;if(L){$('loci').value=L.join(', ');renderStory()}};
+/* cung điện của TOM (từ thư mục "Cung điện trí nhớ" trên PC): nạp từ cung-dien.json, kèm móc nhớ, phần/khu và video */
+const CDX={};const GICON={'Nhà cửa':'🏠','Đường phố':'🛣️','Bệnh viện':'🏥','Danh lam thắng cảnh':'🏯','Tỉnh thành':'🇻🇳','Quốc gia':'🌍'};
+function cdBuiltin(J){let ch=false;(J.palaces||[]).forEach(p=>{CDX[p.id]={hints:p.hints,secs:p.secs,video:p.video};const c=CD[p.id];
+if(!c||(!c.own&&(c.bv||0)<J.v&&!c.del)){CD[p.id]={name:p.name,icon:p.icon,group:p.group,go:p.go,ord:p.ord,color:p.color,code:p.code,loci:p.loci,bv:J.v,last:c?c.last:1};ch=true}});
+/* bỏ 2 cung điện mẫu nếu chưa dùng tới */
+['nha','than'].forEach(id=>{const c=CD[id];if(c&&!c.del&&c.group==='Mẫu'&&c.last===1){delete CD[id];ch=true}});
+if(ch){saveCD();if(!CD[cdId]||CD[cdId].del)cdId=(cdList()[0]||{}).id;cdSaveUI()}if(!cdx)cdRender();else cdFill()}
+fetch('cung-dien.json').then(r=>r.json()).then(cdBuiltin).catch(()=>{});
+const cdHint=(p,i)=>{const x=CDX[p.id];return x&&!CD[p.id].own?{h:x.hints[i]||'',s:x.secs[i]||''}:{h:'',s:''}};
 window.PAO_CD_RELOAD=()=>{CD=rd(K_CD)||CD;cdFix();if(!CD[cdId]||CD[cdId].del)cdId=(cdList()[0]||{}).id;if(!cdx)cdRender();else cdFill()};
 cdRender();
 
