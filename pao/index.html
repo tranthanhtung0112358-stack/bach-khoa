@@ -1305,7 +1305,7 @@ $('cdIx').onclick=()=>$('cdImp').close();
 $('gpal').onchange=()=>{const v=$('gpal').value;let L=null;if(v.startsWith('g:')){const g=v.slice(2);L=cdList().filter(p=>p.group===g).flatMap(p=>p.loci.map(l=>`${l} (${p.code})`))}else if(CD[v])L=CD[v].loci;if(L){$('loci').value=L.join(', ');renderStory()}};
 /* cung điện của TOM (từ thư mục "Cung điện trí nhớ" trên PC): nạp từ cung-dien.json, kèm móc nhớ, phần/khu và video */
 const CDX={};const GICON={'Nhà cửa':'🏠','Đường phố':'🛣️','Bệnh viện':'🏥','Danh lam thắng cảnh':'🏯','Tỉnh thành':'🇻🇳','Quốc gia':'🌍'};
-function cdBuiltin(J){let ch=false;(J.palaces||[]).forEach(p=>{CDX[p.id]={hints:p.hints,secs:p.secs,video:p.video,clip:p.clip,say:p.say,img:p.img,cover:p.cover,tc:p.tc};const c=CD[p.id];
+function cdBuiltin(J){let ch=false;(J.palaces||[]).forEach(p=>{CDX[p.id]={hints:p.hints,secs:p.secs,video:p.video,clip:p.clip,say:p.say,img:p.img,cover:p.cover,tc:p.tc,ib:p.ib};const c=CD[p.id];
 if(!c||(!c.own&&(c.bv||0)<J.v&&!c.del)){CD[p.id]={name:p.name,icon:p.icon,group:p.group,go:p.go,ord:p.ord,color:p.color,code:p.code,loci:p.loci,bv:J.v,last:c?c.last:1};ch=true}});
 /* bỏ 2 cung điện mẫu nếu chưa dùng tới */
 ['nha','than'].forEach(id=>{const c=CD[id];if(c&&!c.del&&c.group==='Mẫu'&&c.last===1){delete CD[id];ch=true}});
@@ -1320,8 +1320,8 @@ const IBASE='https://pub-fe9fc1596df941aeb2302a7696287a0c.r2.dev/img/';
 /* ảnh cắt từ video + đoạn thuyết minh riêng của từng vị trí (chỉ với cung điện có sẵn, chưa sửa vị trí) */
 function cdMedia(p,i){const x=CDX[p.id];if(!x||CD[p.id].own)return '';const pid=p.id.replace(/^tom-/,''),c=x.clip&&x.clip[i],t=x.say&&x.say[i];
 if(!x.img&&!c)return '';
-const nx=x.img&&i+1<p.loci.length?`<link rel="prefetch" href="${IBASE}${pid}/${i+2}.jpg">`:'';
-return `<div class="cdm" id="cdmed">${x.img?`<img class="cdimg" src="${IBASE}${pid}/${i+1}.jpg" alt="Ảnh vị trí ${i+1}" onerror="this.remove()">`:''}</div>${nx}
+const nx=x.img&&i+1<p.loci.length?`<link rel="prefetch" href="${cdIU(p,i+1)}">`:'';
+return `<div class="cdm" id="cdmed">${x.img?`<img class="cdimg" src="${cdIU(p,i)}" alt="Ảnh vị trí ${i+1}" onerror="this.remove()">`:''}</div>${nx}
 ${c?`<button type="button" class="cdcb" data-cdc="${i}">${t?'🔊 Nghe thuyết minh':'▶️ Xem đoạn video'} <span class="small">${Math.round(c[2])} giây</span></button>`:''}${t?`<details class="cdsay"><summary>📝 Lời thuyết minh</summary>${esc(t)}</details>`:''}`}
 function cdClip(i,b){const p=cdCur(),x=CDX[p.id],c=x.clip[i],m=$("cdmed");if(!m)return;const pid=p.id.replace(/^tom-/,''),[v,s,d]=c,e=s+d;
 m.innerHTML=`<video class="cdimg" src="${VBASE}${pid}-${v}.mp4#t=${s},${e.toFixed(2)}" controls playsinline autoplay preload="auto"></video>`;
@@ -1332,11 +1332,13 @@ vd.addEventListener('play',()=>{if(done&&vd.currentTime>=e-0.3){done=false;vd.cu
 vd.addEventListener('error',()=>{m.innerHTML='<p class="small">Không tải được đoạn video. Kiểm tra mạng rồi thử lại.</p>'});
 b.textContent='↺ Nghe lại';b.dataset.cdc=i}
 const sn=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'');
-const cdCover=p=>{const x=CDX[p.id];return x&&x.cover&&!CD[p.id].own?x.cover:''};
+const cdCover=p=>{const x=CDX[p.id];return x&&x.cover&&!x.ib&&!CD[p.id].own?x.cover:''};
 /* ảnh nhỏ: ảnh nhà (nếu có), không thì ảnh vị trí đầu tiên */
+/* địa chỉ ảnh vị trí i (0-based): ảnh riêng trong repo (ib) hoặc ảnh cắt từ video trên R2 */
+const cdIU=(p,i)=>{const x=CDX[p.id];return (x.ib||IBASE+p.id.replace(/^tom-/,'')+'/')+(i+1)+'.jpg'};
 const cdTh=(cls,u,tc)=>{const st=tc?`background-size:${(100/tc[2]).toFixed(1)}% auto;background-position:${tc[2]<1?(tc[0]/(1-tc[2])*100).toFixed(1):50}% ${tc[3]<1?(tc[1]/(1-tc[3])*100).toFixed(1):50}%`:'background-size:cover;background-position:center';return `<span class="${cls}" style="--u:url('${u}');${st}"></span>`};
-const cdThumb=p=>{const x=CDX[p.id];if(!x||CD[p.id].own)return '';if(x.cover)return cdTh('cdcov',x.cover);return x.img?cdTh('cdcov',IBASE+p.id.replace(/^tom-/,'')+'/1.jpg',x.tc):''};
-const cdLocT=(p,j)=>{const x=CDX[p.id];return x&&x.img&&!CD[p.id].own?cdTh('cdlt',`${IBASE}${p.id.replace(/^tom-/,'')}/${j+1}.jpg`,x.tc):''};
+const cdThumb=p=>{const x=CDX[p.id];if(!x||CD[p.id].own)return '';if(x.cover)return cdTh('cdcov',x.cover);return x.img?cdTh('cdcov',cdIU(p,0),x.tc):''};
+const cdLocT=(p,j)=>{const x=CDX[p.id];return x&&x.img&&!CD[p.id].own?cdTh('cdlt',cdIU(p,j),x.tc):''};
 const cdHint=(p,i)=>{const x=CDX[p.id];return x&&!CD[p.id].own?{h:x.hints[i]||'',s:x.secs[i]||''}:{h:'',s:''}};
 window.PAO_CD_RELOAD=()=>{CD=rd(K_CD)||CD;cdFix();if(!CD[cdId]||CD[cdId].del)cdId=(cdList()[0]||{}).id;if(!cdx)cdRender();else cdFill()};
 cdRender();
