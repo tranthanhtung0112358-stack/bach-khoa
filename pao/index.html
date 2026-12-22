@@ -286,6 +286,7 @@ section[data-v=phan-xa] #pxr .pxsl{display:grid}
 .sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sw button{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:3px solid transparent}.sw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
 #cdImp>div{display:block}
 .cdws{font-size:13px;font-weight:700;color:var(--c,var(--band));text-transform:uppercase;letter-spacing:.03em;margin-top:4px}.cdwh2{font-size:15px;line-height:1.45;margin:8px auto 4px;max-width:46ch;color:var(--ink)}
+.cdv{margin:0 0 14px}.cdvb{display:flex;flex-wrap:wrap;gap:6px}.cdvb button{min-height:40px;font-size:15px}.cdvb button.on{background:var(--band);color:#fff;border-color:var(--band)}.cdvb button.on .small{color:rgba(255,255,255,.8)}.cdvid{width:100%;max-height:70vh;border-radius:14px;background:#000;margin-top:10px;display:block}
 </style>
 </head>
 <body>
@@ -1204,7 +1205,7 @@ function cdStop(){clearInterval(cdT);cdT=null;cdx=null}
 function cdOverview(){const G=cdGroups(),D=cdDups();let h=`<p class="lead" style="margin-top:0">Mỗi cung điện có <b>màu</b> và <b>mã ngắn</b> riêng, hiện cạnh mọi vị trí để không lẫn. Cung điện cùng khu vực xếp chung một nhóm, theo thứ tự đi.</p>`;
 if(D.length)h+=`<div class="cdwarn"><b>⚠️ ${D.length} vị trí trùng tên ở nhiều cung điện (dễ nhầm):</b><ul>${D.slice(0,12).map(d=>`<li>"${esc(d.l)}": ${[...d.ps].map(id=>{const p={id,...CD[id]};return chip(p)+' '+esc(p.name)}).join(', ')}</li>`).join('')}</ul><span class="small">Nên đổi tên cho riêng, ví dụ "cổng nhà Huế", "cổng bệnh viện".</span></div>`;
 h+=[...G].map(([g,ps])=>`<div class="cdgrp"><h3>${GICON[g]?GICON[g]+' ':''}${esc(g)} <span class="small">${ps.length} cung điện · ${ps.reduce((a,x)=>a+x.loci.length,0)} vị trí</span></h3><div class="cdcards">${ps.map((p,i)=>{const r=Object.entries(PX.rec||{}).filter(([k])=>k.startsWith('cd-'+p.id+'-')).map(([,v])=>v.s).sort((a,b)=>b-a)[0];
-return `<button type="button" class="cdcard${p.id===cdId?' on':''}" data-pid="${p.id}" style="--c:${p.color}"><span class="cdcn">${i+1}</span><span class="cdci">${esc(p.icon||'🏛️')}</span><span class="cdct"><b>${esc(p.name)}</b> ${chip(p)}<br><span class="small">${p.loci.length} vị trí · ${esc(p.loci[0])} → ${esc(p.loci[p.loci.length-1])}${r?` · 🏆 ${r} vị trí`:''}</span></span></button>`}).join('')}</div></div>`).join('');
+return `<button type="button" class="cdcard${p.id===cdId?' on':''}" data-pid="${p.id}" style="--c:${p.color}"><span class="cdcn">${i+1}</span><span class="cdci">${esc(p.icon||'🏛️')}</span><span class="cdct"><b>${esc(p.name)}</b> ${chip(p)}<br><span class="small">${p.loci.length} vị trí${CDX[p.id]&&CDX[p.id].video&&CDX[p.id].video.length?' · 🎬':''} · ${esc(p.loci[0])} → ${esc(p.loci[p.loci.length-1])}${r?` · 🏆 ${r} vị trí`:''}</span></span></button>`}).join('')}</div></div>`).join('');
 h+=`<div class="pxbar"><button type="button" data-imp="1">📥 Nhập nhiều cung điện</button><button type="button" data-exp="1">📋 Sao chép toàn bộ (sao lưu)</button></div>`;$('cds').innerHTML=h}
 function cdIdle(){cdStop();const p=cdCur();if(!p){$('cds').innerHTML='<p>Chưa có cung điện nào. Bấm "+ Cung điện mới" hoặc "📥 Nhập nhiều".</p><div class="pxbar"><button type="button" data-imp="1">📥 Nhập nhiều cung điện</button></div>';return}
 if(cdM==='ds')return cdOverview();
@@ -1213,7 +1214,7 @@ const S=cdStations(cdUI.sc),key='cd-'+(cdUI.sc==='grp'?'g:'+p.group:p.id)+'-'+cd
 $('cds').innerHTML=`<p class="lead" style="margin-top:0">${CDD[cdM]}</p><ol class="cdr">${S.map(s=>`<li style="--c:${s.p.color}">${stLab(s)}</li>`).join('')}</ol>`
 +(cdM==='dat'&&r?`<p class="small">🏆 Kỷ lục ${cdUI.n} vị trí: <b>${r.s}/${cdUI.n}</b> vị trí đúng, nhớ trong ${fmtS(r.mt)} · ${new Date(r.at).toLocaleDateString('vi-VN')}</p>`:'')}
 function cdWalk(){const p=cdCur(),i=cdx.i,n=p.loci.length,ch=cdChain(p),k=ch.findIndex(x=>x.id===p.id),nx=ch[k+1],pv=ch[k-1];
-$('cds').innerHTML=`<p class="lead" style="margin-top:0">${CDD.xem}</p><div class="cdw" style="--c:${p.color}"><div class="cdwh">${esc(p.icon||'🏛️')} ${esc(p.name)} ${chip(p)} <span class="small">· nhóm ${esc(p.group)}, cung điện ${k+1}/${ch.length}</span></div><div class="cdwn">${i+1}<small>/${n}</small></div><div class="cdwl">${esc(p.loci[i])}</div>
+$('cds').innerHTML=`<p class="lead" style="margin-top:0">${CDD.xem}</p>${cdVids(p)}<div class="cdw" style="--c:${p.color}"><div class="cdwh">${esc(p.icon||'🏛️')} ${esc(p.name)} ${chip(p)} <span class="small">· nhóm ${esc(p.group)}, cung điện ${k+1}/${ch.length}</span></div><div class="cdwn">${i+1}<small>/${n}</small></div><div class="cdwl">${esc(p.loci[i])}</div>
 ${(()=>{const x=cdHint(p,i);return (x.s?`<div class="cdws">${esc(x.s)}</div>`:'')+(x.h?`<div class="cdwh2">💡 ${esc(x.h)}</div>`:'')})()}<div class="cdwp">${i>0?'← '+esc(p.loci[i-1]):pv?'← (từ '+esc(pv.name)+')':'(điểm xuất phát)'} · ${i<n-1?esc(p.loci[i+1])+' →':nx?'(sang '+esc(nx.name)+') →':'(điểm cuối)'}</div></div>
 <div class="pxbar"><button type="button" data-w="-1"${i?'':' disabled'}>◀ Trước</button>${i<n-1?`<button type="button" class="pri" data-w="1">Tiếp ▶</button>`:nx?`<button type="button" class="pri" data-pid="${nx.id}" data-walk="1">Sang ${esc(nx.icon||'🏛️')} ${esc(nx.name)} ▶</button>`:`<button type="button" class="pri" data-w="1">Đi lại từ đầu ↺</button>`}</div>
 <ol class="cdr">${p.loci.map((l,j)=>`<li class="${j===i?'on':''}" data-wi="${j}" style="--c:${p.color}">${chip(p)} <span class="cdsn">${j+1}.</span> ${esc(l)}</li>`).join('')}</ol>`}
@@ -1260,6 +1261,7 @@ CD[id]={name:cur.name,icon:cur.icon,group:cur.group,ord,color:CDCOL[cdLive().len
 t.split('\n').map(s=>s.trim()).forEach(s=>{if(!s)return;if(/^##/.test(s)){add();let n=s.replace(/^#+\s*/,'');const em=n.match(/(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)\s*$/u);const icon=em?em[1]:'🏛️';if(em)n=n.slice(0,em.index).trim();cur={name:n||'Cung điện',icon,group:g,loci:[]};return}
 if(/^#/.test(s)){add();g=s.replace(/^#+\s*/,'')||g;return}if(!cur)cur={name:'Cung điện '+(cdLive().length+1),icon:'🏛️',group:g,loci:[]};cur.loci.push(s.replace(/^[-*•]\s*|^\d+[.)]\s*/,''))});add();saveCD();return made}
 $('cds').onclick=ev=>{const b=ev.target.closest('button,[data-wi],[data-ci]');if(!b)return;const d=b.dataset;
+if(d.cdv){const pl=$('cdvp');if(pl){pl.innerHTML=`<video class="cdvid" src="${d.vid}" controls playsinline autoplay preload="metadata"></video><p class="small">Video phát từ kho lưu trữ riêng (Cloudflare R2). Cần mạng để xem.</p>`;pl.querySelector('video').scrollIntoView({block:'nearest',behavior:'smooth'})}$('cds').querySelectorAll('[data-cdv]').forEach(x=>x.classList.toggle('on',x===b));return}
 if(d.imp)return cdImpOpen();if(d.exp){const t=cdExport();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Đã sao chép toàn bộ cung điện. Dán vào ghi chú để sao lưu, hoặc dán lại vào "Nhập nhiều" ở máy khác.')).catch(()=>prompt('Sao chép đoạn này:',t));return}
 if(d.pid){cdId=d.pid;cdSaveUI();if(d.walk||cdM==='ds'){cdM='xem';}return cdRender()}
 if(d.w&&cdx&&cdx.m==='xem'){const n=cdCur().loci.length;cdx.i=d.w==='1'?(cdx.i+1)%n:Math.max(0,cdx.i-1);return cdWalk()}
@@ -1308,6 +1310,11 @@ if(!c||(!c.own&&(c.bv||0)<J.v&&!c.del)){CD[p.id]={name:p.name,icon:p.icon,group:
 ['nha','than'].forEach(id=>{const c=CD[id];if(c&&!c.del&&c.group==='Mẫu'&&c.last===1){delete CD[id];ch=true}});
 if(ch){saveCD();if(!CD[cdId]||CD[cdId].del)cdId=(cdList()[0]||{}).id;cdSaveUI()}if(!cdx)cdRender();else cdFill()}
 fetch('cung-dien.json').then(r=>r.json()).then(cdBuiltin).catch(()=>{});
+const VBASE='https://pub-fe9fc1596df941aeb2302a7696287a0c.r2.dev/v/';
+const vLab=(v,n,all)=>{const b=v.f.split('/').pop().replace(/\.mp4$/,'');if(/to_mau/i.test(b))return 'Bản tô màu ranh giới';if(/phan\s*1/i.test(b))return 'Phần 1';if(/phan\s*2/i.test(b))return 'Phần 2';if(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ ]/i.test(b))return b.charAt(0).toUpperCase()+b.slice(1);return all>1?(n===1?'Bản chính':'Video '+n):'Video dẫn đường'};
+const vDur=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function cdVids(p){const x=CDX[p.id];if(!x||!x.video||!x.video.length)return '';const pid=p.id.replace(/^tom-/,'');
+return `<div class="cdv"><div class="cdvb">${x.video.map((v,n)=>`<button type="button" data-cdv="${VBASE}${pid}-${n+1}.mp4">▶️ ${esc(vLab(v,n+1,x.video.length))} <span class="small">${vDur(v.s)}</span></button>`).join('')}</div><div id="cdvp"></div></div>`}
 const cdHint=(p,i)=>{const x=CDX[p.id];return x&&!CD[p.id].own?{h:x.hints[i]||'',s:x.secs[i]||''}:{h:'',s:''}};
 window.PAO_CD_RELOAD=()=>{CD=rd(K_CD)||CD;cdFix();if(!CD[cdId]||CD[cdId].del)cdId=(cdList()[0]||{}).id;if(!cdx)cdRender();else cdFill()};
 cdRender();
