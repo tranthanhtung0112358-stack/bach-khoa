@@ -3,7 +3,7 @@
    2) Mở được trang khi không có mạng.
    v2: không chặn lượt mở trang (navigation) và không lưu phản hồi có chuyển hướng,
    để Safari không báo lỗi "Response served by service worker has redirections". */
-const CACHE = "kinh-te-v7";
+const CACHE = "kinh-te-v8";
 const CORE = ["index.html", "dong-bo.js", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "figs.js", "figs-2.js", "data-1.js", "data-2.js", "data-3.js", "credits.js", "scenes.js", "events.js"];
 

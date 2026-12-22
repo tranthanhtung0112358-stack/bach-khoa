@@ -1170,7 +1170,12 @@ function tryMove(from,to,dragged){
     renderAll();
   }
 }
+/* Xác định ô theo phần tử dưới con trỏ: đúng cả khi trang được phóng to (zoom) trên màn hình PC lớn */
+const ZM=()=>parseFloat(getComputedStyle(document.body).zoom)||1;
 function sqFromPoint(x,y){
+  const els=document.elementsFromPoint?document.elementsFromPoint(x,y):[];
+  for(const el of els){const s=el.closest&&el.closest('[data-sq]');if(s&&boardEl.contains(s))return +s.dataset.sq;}
+  if(ZM()!==1)return null;
   const r=boardEl.getBoundingClientRect();
   const vc=Math.floor((x-r.left)/r.width*8),vr=Math.floor((y-r.top)/r.height*8);
   if(vc<0||vc>7||vr<0||vr>7)return null;
@@ -1200,7 +1205,7 @@ boardEl.addEventListener('pointermove',e=>{
     const size=boardEl.clientWidth/8;g.style.width=g.style.height=size+'px';g.style.inset='auto';
     g.innerHTML=drag.el.innerHTML;document.body.appendChild(g);drag.ghost=g;drag.el.classList.add('lift');
   }
-  drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+  drag.ghost.style.left=e.clientX/ZM()+'px';drag.ghost.style.top=e.clientY/ZM()+'px';
 });
 const endDrag=e=>{
   if(!drag)return;const d=drag;drag=null;

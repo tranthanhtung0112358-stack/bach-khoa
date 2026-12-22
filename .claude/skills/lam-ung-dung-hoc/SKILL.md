@@ -33,6 +33,11 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 - Trang đăng ký: `navigator.serviceWorker.register('sw.js').then(r=>r.update())`.
 - Manifest: `id`, `start_url ./index.html`, `scope ./`, `display standalone`, `lang vi`, icon 192/512; `<link rel="apple-touch-icon">`.
 
+## 2b. Màn hình PC lớn (từ 22/12/2026, TOM yêu cầu cân đối ở độ phân giải cao)
+- Mọi ứng dụng có `<style id="pc-zoom">` trong `<head>`: `body{zoom}` 1.15 (≥1600px) · 1.3 (≥2000px) · 1.5 (≥2400px). Ứng dụng mới cũng phải có.
+- Mã dựa vào toạ độ chuột phải chịu được zoom: cờ vua dùng `elementsFromPoint` để tìm ô và chia `clientX/ZM()` cho quân đang kéo (đã sửa trong `co-vua-src/app.js`). Thử bằng Playwright 2560×1440: bấm chọn 8/8 ô, kéo quân trúng ô đích.
+- PAO có thêm: Tốc độ 2 cột, Phản xạ có cột bên (≥1100px).
+
 ## 3. Tự ghi nhận đã đọc
 - Đếm thời gian mục đang mở và màn hình đang hiện (bỏ qua lúc khóa máy): **2 phút** (`READ_MS = 2*60*1000`) là đánh dấu đã đọc.
 - Luôn có **nút "✓ Đánh dấu đã đọc"** (bấm lại để bỏ) ở đầu và cuối bài; hiển thị % chương / toàn bộ.
