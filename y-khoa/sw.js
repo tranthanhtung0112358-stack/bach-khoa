@@ -1,5 +1,5 @@
 /* Sổ tay Y khoa — service worker: lưu toàn bộ tệp vào máy để mở được cả khi không có mạng. */
-const CACHE = "y-khoa-v8";
+const CACHE = "y-khoa-v9";
 const CORE = ["index.html", "dong-bo.js", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "nen-y-khoa.jpg", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "data/benh.js", "data/benh10.js", "data/benh11.js", "data/benh12.js", "data/benh13.js", "data/benh14.js", "data/benh15.js", "data/benh16.js", "data/benh17.js", "data/benh18.js", "data/benh19.js", "data/benh2.js", "data/benh20.js", "data/benh3.js", "data/benh4.js", "data/benh5.js", "data/benh6.js", "data/benh7.js", "data/benh8.js", "data/benh9.js", "data/bosung.js", "data/cauhoi1.js", "data/cauhoi2.js", "data/cauhoi3.js", "data/cauhoi4.js", "data/hinh.js", "data/hinh10.js", "data/hinh11.js", "data/hinh12.js", "data/hinh13.js", "data/hinh14.js", "data/hinh15.js", "data/hinh16.js", "data/hinh17.js", "data/hinh18.js", "data/hinh19.js", "data/hinh2.js", "data/hinh20.js", "data/hinh21.js", "data/hinh22.js", "data/hinh23.js", "data/hinh3.js", "data/hinh4.js", "data/hinh5.js", "data/hinh6.js", "data/hinh7.js", "data/hinh8.js", "data/hinh9.js", "data/thangdiem.js", "data/thangdiem2.js"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
@@ -15,7 +15,7 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
       try {
-        const r = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
+        const r = await Promise.race([fetch(req.url, { cache: "no-cache", credentials: "same-origin" }), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
         if (r && r.ok) { const b = await r.clone().blob(); await c.put("index.html", new Response(b, { headers: { "Content-Type": "text/html; charset=utf-8" } })); }
         if (r && !r.redirected) return r;
         return new Response(await r.blob(), { status: r.status, headers: r.headers });

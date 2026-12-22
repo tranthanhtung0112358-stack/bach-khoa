@@ -15,7 +15,7 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
       try {
-        const r = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
+        const r = await Promise.race([fetch(req.url, { cache: "no-cache", credentials: "same-origin" }), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
         if (r && r.ok) { const b = await r.clone().blob(); await c.put("index.html", new Response(b, { headers: { "Content-Type": "text/html; charset=utf-8" } })); }
         if (r && !r.redirected) return r;
         return new Response(await r.blob(), { status: r.status, headers: r.headers });

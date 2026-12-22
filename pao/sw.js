@@ -1,5 +1,5 @@
 /* MẪU service worker: lưu toàn bộ tệp vào máy để mở được cả khi không có mạng. */
-const CACHE = "pao-v23"; // TĂNG số mỗi lần phát hành
+const CACHE = "pao-v24"; // TĂNG số mỗi lần phát hành
 const CORE = ["index.html", "info.json", "cung-dien.json", "nhac.js", "dong-bo.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
@@ -23,7 +23,7 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
       try {
-        const r = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
+        const r = await Promise.race([fetch(req.url, { cache: "no-cache", credentials: "same-origin" }), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
         if (r && r.ok) { const b = await r.clone().blob(); await c.put("index.html", new Response(b, { headers: { "Content-Type": "text/html; charset=utf-8" } })); }
         if (r && !r.redirected) return r;
         return new Response(await r.blob(), { status: r.status, headers: r.headers });

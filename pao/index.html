@@ -309,6 +309,7 @@ section[data-v=phan-xa] #pxr .pxsl{display:grid}
 <label class="sel" for="npd">Thẻ mới/ngày
 <select id="npd"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
 <label class="sel" for="av"><input type="checkbox" id="av" style="min-height:0;width:20px;height:20px"> Tự phát video</label>
+<span class="small" id="appv"></span>
 </div></details>
 </div>
 <div class="dkbar" id="dkbar" role="tablist" aria-label="Bộ thẻ"><button type="button" data-dk="pao">PAO <small>cả bộ</small></button><button type="button" data-dk="p" class="P">P <small>Người</small></button><button type="button" data-dk="a" class="A">A <small>Hành động</small></button><button type="button" data-dk="o" class="O">O <small>Đồ vật</small></button></div>
@@ -663,6 +664,7 @@ E.forEach(migrate);
 let deck='pao',mode='num',rng='all',cur=null,shown=false,role='p',typed=null,free=false,freeQ=[],last=null,undo=null,wait=null;
 let AV=true;try{const s=JSON.parse(localStorage.getItem(LS+'-ui')||'{}');if(s.mode)mode=s.mode;if(['pao','p','a','o'].includes(s.deck))deck=s.deck;if(s.rng)rng=s.rng;if(s.av===false)AV=false}catch(e){}
 $('av').checked=AV;
+try{caches.keys().then(k=>{const v=k.find(x=>/^pao-v\d+/.test(x));if(v)$('appv').textContent='Phiên bản '+v.replace('pao-','')})}catch(_){}
 $('mode').value=mode;$('rng').value=rng;const dkSync=()=>$('dkbar').querySelectorAll('[data-dk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dk===deck));dkSync();
 $('dkbar').onclick=ev=>{const b=ev.target.closest('[data-dk]');if(!b||b.dataset.dk===deck)return;deck=b.dataset.dk;dkSync();saveUI();free=false;undo=null;next()};
 /* lịch ôn của bộ đang chọn: PAO dùng chính thẻ; P, A, O có lịch riêng trong E[i].sP/sA/sO */
@@ -1399,5 +1401,6 @@ window.NHAC_NEXT=()=>{let D={};try{D=JSON.parse(localStorage.getItem('pao-doc'))
 <script>window.DB_CFG={app:"pao",keys:{'pao-the':'mapLast','pao-cfg':'mapLast','pao-doc':'mapMax','pao-cd':'mapLast'},apply(){window.PAO_RELOAD&&window.PAO_RELOAD();window.PAO_CD_RELOAD&&window.PAO_CD_RELOAD()}};</script>
 <script src="dong-bo.js"></script>
 <script src="lo-trinh.js"></script>
+<script>/* tự nhận bản mới: mỗi lần quay lại ứng dụng thì kiểm tra cập nhật, có bản mới thì tải lại */(()=>{if(!("serviceWorker" in navigator))return;const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});const up=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")up()});addEventListener("pageshow",e=>{if(e.persisted)up()})})();</script>
 </body>
 </html>

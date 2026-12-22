@@ -3,7 +3,7 @@
    2) Nhận thông báo đẩy hằng ngày từ máy chủ (iPhone đã thêm vào MH chính, Android, máy tính).
    v2: không chặn lượt mở trang (navigation) và không lưu phản hồi có chuyển hướng,
    để Safari không báo lỗi "Response served by service worker has redirections". */
-const CACHE = "thien-van-v10";
+const CACHE = "thien-van-v11";
 const CORE = ["index.html", "dong-bo.js", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "figs.js", "figs-2.js", "data-1.js", "data-2.js", "data-3.js", "data-4.js", "events.js", "credits.js"];
 
@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
       try {
-        const r = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
+        const r = await Promise.race([fetch(req.url, { cache: "no-cache", credentials: "same-origin" }), new Promise((_, no) => setTimeout(() => no(new Error("cham")), 4000))]);
         if (r && r.ok) { const b = await r.clone().blob(); await c.put("index.html", new Response(b, { headers: { "Content-Type": "text/html; charset=utf-8" } })); }
         if (r && !r.redirected) return r;
         return new Response(await r.blob(), { status: r.status, headers: r.headers });

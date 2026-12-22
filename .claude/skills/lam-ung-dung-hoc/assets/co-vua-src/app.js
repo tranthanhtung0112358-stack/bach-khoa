@@ -1344,3 +1344,4 @@ window.DB_CFG={app:'co-vua',keys:{okc_read_v1:'mapMax',okc_progress_v1:'mapLast'
   if(document.body.classList.contains('pathmode'))renderPath();
 }};
 $('syncBtn').addEventListener('click',()=>{if(window.DongBo)DongBo.open();});
+/* tự nhận bản mới: mỗi lần quay lại ứng dụng thì kiểm tra cập nhật, có bản mới thì tải lại */(()=>{if(!("serviceWorker" in navigator))return;const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});const up=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")up()});addEventListener("pageshow",e=>{if(e.persisted)up()})})();

@@ -94,3 +94,6 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 ## 8. Hướng dẫn cài cho TOM
 - iPhone: Safari → Chia sẻ → Thêm vào MH chính; mở từ biểu tượng; khi có bản mới: mở khi có mạng, vuốt tắt hẳn, mở lại.
 - PC: gửi `assets/CAI-DAT-BACH-KHOA.bat` (1 tệp, bấm đúp; tạo 7 lối tắt `msedge --app=URL`; riêng PAO: `assets/CAI-DAT-PAO.bat` (nguồn `assets/cai-pao.ps1`) trên Desktop + Start Menu, nguồn ở `assets/cai-bach-khoa.ps1`). TOM đã cài được bằng cách này. Cách tay: Chrome/Edge: biểu tượng cài ở thanh địa chỉ (hoặc menu → Cài đặt trang dưới dạng ứng dụng) → ghim thanh tác vụ. Dữ liệu đã đọc PC và điện thoại không đồng bộ.
+
+## Cập nhật trên iPhone
+Ứng dụng cài ra màn hình chính chỉ chạy tiếp bản trong bộ nhớ, và GitHub Pages để trang chính `max-age=600`. Vì vậy: sw.js lấy trang bằng `fetch(req.url,{cache:"no-cache"})`; mỗi index.html có đoạn "tự nhận bản mới" (khi quay lại ứng dụng: `registration.update()`, có SW mới thì `controllerchange` → tải lại). PAO hiện "Phiên bản vNN" trong ⚙️ Tùy chọn.
