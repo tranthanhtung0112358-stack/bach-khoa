@@ -278,7 +278,7 @@ section[data-v=phan-xa] #pxr .pxsl{display:grid}
 .cdc{display:inline-block;font:800 11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#fff;background:var(--c,#888);border-radius:6px;padding:0 6px;vertical-align:1px;letter-spacing:.03em}
 .cdsn{color:var(--mut);font-weight:700}
 .cdr li{border-left:5px solid var(--c,var(--band))}.cdi{border-left:6px solid var(--c,var(--band))!important}
-.cdwarn{background:color-mix(in srgb,var(--o) 16%,var(--card));border-radius:12px;padding:10px 14px;margin:8px 0 14px}.cdwarn ul{margin:6px 0;padding-left:1.2em}
+.cdwarn{background:color-mix(in srgb,var(--o) 16%,var(--card));border-radius:12px;padding:10px 14px;margin:8px 0 14px}.cdwarn summary{cursor:pointer}.cdwarn ul{margin:6px 0;padding-left:1.2em}
 .cdgrp{margin:14px 0}.cdgrp h3{margin:0 0 8px}.cdcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
 .cdcard{display:flex;gap:10px;align-items:center;text-align:left;font-weight:400;padding:10px 12px;border-left:6px solid var(--c);min-height:64px;line-height:1.35}
 .cdcard.on{outline:2.5px solid var(--c)}.cdcn{flex:none;font-weight:800;color:var(--mut);width:1.4em}.cdci{font-size:26px;flex:none}
@@ -1203,10 +1203,10 @@ const g=$('cdg');if(g)g.onchange=()=>{cdUI.g=g.checked?'1':'0';cdSaveUI()};
 const go=$('cdGo');if(go)go.onclick=cdStart;cdSaveUI();cdIdle()}
 function cdStop(){clearInterval(cdT);cdT=null;cdx=null}
 function cdOverview(){const G=cdGroups(),D=cdDups();let h=`<p class="lead" style="margin-top:0">Mỗi cung điện có <b>màu</b> và <b>mã ngắn</b> riêng, hiện cạnh mọi vị trí để không lẫn. Cung điện cùng khu vực xếp chung một nhóm, theo thứ tự đi.</p>`;
-if(D.length)h+=`<div class="cdwarn"><b>⚠️ ${D.length} vị trí trùng tên ở nhiều cung điện (dễ nhầm):</b><ul>${D.slice(0,12).map(d=>`<li>"${esc(d.l)}": ${[...d.ps].map(id=>{const p={id,...CD[id]};return chip(p)+' '+esc(p.name)}).join(', ')}</li>`).join('')}</ul><span class="small">Nên đổi tên cho riêng, ví dụ "cổng nhà Huế", "cổng bệnh viện".</span></div>`;
+
 h+=[...G].map(([g,ps])=>`<div class="cdgrp"><h3>${GICON[g]?GICON[g]+' ':''}${esc(g)} <span class="small">${ps.length} cung điện · ${ps.reduce((a,x)=>a+x.loci.length,0)} vị trí</span></h3><div class="cdcards">${ps.map((p,i)=>{const r=Object.entries(PX.rec||{}).filter(([k])=>k.startsWith('cd-'+p.id+'-')).map(([,v])=>v.s).sort((a,b)=>b-a)[0];
 const cv=cdCover(p);return `<button type="button" class="cdcard${p.id===cdId?' on':''}${cv?' cdhas':''}" data-pid="${p.id}" style="--c:${p.color}">${cv?`<img class="cdcov" src="${cv}" alt="" loading="lazy">`:''}<span class="cdcn">${i+1}</span><span class="cdci">${esc(p.icon||'🏛️')}</span><span class="cdct"><b>${esc(p.name)}</b> ${chip(p)}<br><span class="small">${p.loci.length} vị trí${CDX[p.id]&&CDX[p.id].video&&CDX[p.id].video.length?' · 🎬':''} · ${esc(p.loci[0])} → ${esc(p.loci[p.loci.length-1])}${r?` · 🏆 ${r} vị trí`:''}</span></span></button>`}).join('')}</div></div>`).join('');
-h+=`<div class="pxbar"><button type="button" data-imp="1">📥 Nhập nhiều cung điện</button><button type="button" data-exp="1">📋 Sao chép toàn bộ (sao lưu)</button></div>`;$('cds').innerHTML=h}
+if(D.length)h+=`<details class="cdwarn"><summary><b>⚠️ ${D.length} vị trí trùng tên ở nhiều cung điện (dễ nhầm)</b> <span class="small">· bấm để xem</span></summary><ul>${D.slice(0,12).map(d=>`<li>"${esc(d.l)}": ${[...d.ps].map(id=>{const p={id,...CD[id]};return chip(p)+' '+esc(p.name)}).join(', ')}</li>`).join('')}</ul><span class="small">Nên đổi tên cho riêng, ví dụ "cổng nhà Huế", "cổng bệnh viện".</span></details>`;h+=`<div class="pxbar"><button type="button" data-imp="1">📥 Nhập nhiều cung điện</button><button type="button" data-exp="1">📋 Sao chép toàn bộ (sao lưu)</button></div>`;$('cds').innerHTML=h}
 function cdIdle(){cdStop();const p=cdCur();if(!p){$('cds').innerHTML='<p>Chưa có cung điện nào. Bấm "+ Cung điện mới" hoặc "📥 Nhập nhiều".</p><div class="pxbar"><button type="button" data-imp="1">📥 Nhập nhiều cung điện</button></div>';return}
 if(cdM==='ds')return cdOverview();
 if(cdM==='xem'){cdx={m:'xem',i:0};return cdWalk()}
