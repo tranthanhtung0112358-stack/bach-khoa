@@ -257,13 +257,31 @@ section[data-v=phan-xa] #pxs{grid-column:1}
 section[data-v=phan-xa] #pxr{grid-column:2;grid-row:auto;margin-top:0!important;align-self:start;position:sticky;top:16px}
 section[data-v=phan-xa] #pxr .pxsl{display:grid}
 }
+.cdr{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.cdr li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--bg);cursor:default}.cdr li b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:#fff;font-size:13px}
+.cdr li[data-wi]{cursor:pointer}.cdr li.on{outline:2.5px solid var(--band)}
+.cdw{text-align:center;padding:18px 10px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--band) 14%,var(--card)),var(--card))}
+.cdwn{font-size:22px;font-weight:800;color:var(--band)}.cdwn small{font-size:14px;color:var(--mut)}
+.cdwl{font-size:clamp(34px,7vw,56px);font-weight:800;line-height:1.15;margin:8px 0}.cdwp{color:var(--mut);font-size:15px}
+.cdq{font-size:clamp(20px,3vw,26px);text-align:center;margin:14px 0}
+.cdo4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cdo4 button{min-height:60px;font-size:17px;text-align:left;display:flex;gap:10px;align-items:center}
+.cdo4 kbd{background:var(--bg);border-radius:6px;padding:0 7px;font:700 13px/1.6 inherit}.cdo4 button.right{background:var(--g);color:#fff;border-color:var(--g)}.cdo4 button.wrong{background:var(--p);color:#fff;border-color:var(--p)}
+@media(hover:none){.cdo4 kbd{display:none}}
+.cdl{display:grid;gap:8px;margin:12px 0}
+.cdi{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--bg);border:2px solid transparent;cursor:pointer}
+.cdi.on{border-color:var(--band)}.cdi.r{border-color:var(--g)}.cdi.w{border-color:var(--p)}
+.cdk{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:#fff;font-weight:800}
+.cdi.r .cdk{background:var(--g)}.cdi.w .cdk{background:var(--p)}
+.cdn{font-size:14px;color:var(--mut);font-weight:600}.cdd{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.cdh{font-size:15px;line-height:1.4;filter:blur(6px);opacity:.6}.cdh.show{filter:none;opacity:1}
+.cdinp{font-size:24px;font-weight:700;width:8em;margin-top:4px;letter-spacing:.06em}
 </style>
 </head>
 <body>
 <header><div class="in">
 <h1>Hệ thống PAO</h1>
 <nav id="nav">
-<a href="#luyen">Luyện thẻ</a><a href="#lo-trinh">Lộ trình</a><a href="#bang">Bảng 00–99</a><a href="#ghep">Ghép số</a><a href="#ho-so">Hồ sơ</a><a href="#toc-do">Tốc độ</a><a href="#phan-xa">Phản xạ</a><a href="#cach-hoc">Cách học</a>
+<a href="#luyen">Luyện thẻ</a><a href="#lo-trinh">Lộ trình</a><a href="#bang">Bảng 00–99</a><a href="#ghep">Ghép số</a><a href="#ho-so">Hồ sơ</a><a href="#toc-do">Tốc độ</a><a href="#phan-xa">Phản xạ</a><a href="#cung-dien">Cung điện</a><a href="#cach-hoc">Cách học</a>
 </nav>
 <span class="row" style="gap:6px"><button class="hb" id="bsync" type="button" aria-label="Đồng bộ điện thoại và PC">🔄 Đồng bộ</button><button class="hb" id="bbell" type="button" aria-label="Nhắc học mỗi ngày">🔔</button></span>
 </div></header>
@@ -348,6 +366,7 @@ section[data-v=phan-xa] #pxr .pxsl{display:grid}
 <button id="pi">Số π</button>
 </div>
 <div class="row" style="margin-top:10px">
+<label class="sel" for="gpal">Cung điện <select id="gpal"></select></label>
 <label class="sel" for="loci" style="flex:1 1 300px">Vị trí
 <input id="loci" style="flex:1" value="cổng nhà, sân, cửa chính, phòng khách, bếp, cầu thang, phòng ngủ, ban công"></label>
 <label class="sel" for="hide"><input id="hide" type="checkbox" style="min-height:0;width:20px;height:20px"> Che để tự kiểm tra</label>
@@ -387,6 +406,23 @@ section[data-v=phan-xa] #pxr .pxsl{display:grid}
 <div class="card" id="pxr" style="margin-top:16px;border:1.5px solid var(--line)"></div>
 </div></section>
 
+<section data-v="cung-dien" class="band"><div class="in">
+<h2>Cung điện trí nhớ</h2>
+<p class="lead mut">Một con đường quen thuộc gồm nhiều vị trí theo thứ tự. Mỗi vị trí treo một cảnh PAO (6 chữ số), nên 10 vị trí giữ được 60 chữ số. Đây là cách các nhà vô địch trí nhớ nhớ hàng nghìn chữ số.</p>
+<div class="row"><label class="sel" for="cdSel">Cung điện <select id="cdSel"></select></label><button type="button" id="cdEdit">✏️ Sửa</button><button type="button" id="cdNew">+ Cung điện mới</button></div>
+<div class="pxm" id="cdm"></div>
+<div class="row" id="cdo" style="margin-bottom:14px"></div>
+<div class="card" id="cds" style="border:1.5px solid var(--line)"></div>
+</div></section>
+<dialog id="cdDlg"><form method="dialog" id="cdEf">
+<h2 id="cdEt" style="margin:0">Cung điện mới</h2>
+<label for="cdEn">Tên</label><input id="cdEn" placeholder="VD: Nhà ở Huế, Đường đến bệnh viện…">
+<label for="cdEi">Biểu tượng (một emoji)</label><input id="cdEi" maxlength="4" style="width:5em">
+<label for="cdEl">Các vị trí theo thứ tự, mỗi dòng một vị trí</label><textarea id="cdEl" style="min-height:220px;font-family:inherit;font-size:16px" placeholder="cổng nhà&#10;sân&#10;cửa chính&#10;…"></textarea>
+<p class="small">Mẹo: chọn chỗ thật quen, khác nhau rõ ràng, đi theo một chiều không quay lại. Nên có 10–20 vị trí.</p>
+<p class="small P" id="cdEs"></p>
+<div class="ft"><button type="button" id="cdEd" class="lnk danger l">Xóa cung điện</button><button type="button" id="cdEx">Đóng</button><button class="pri">Lưu</button></div>
+</form></dialog>
 <section data-v="cach-hoc" class="band"><div class="in">
 <h2>Hệ thống PAO trong 5 phút</h2>
 <p class="lead">PAO biến mỗi số có 2 chữ số thành ba hình ảnh: một <b class="P">Người</b>, việc người đó hay làm (<b class="A">Hành động</b>) và món đồ gắn với họ (<b class="O">Đồ vật</b>). Ghép ba cặp số khác nhau sẽ được một cảnh kỳ quặc duy nhất, nên một cảnh giữ được 6 chữ số.</p>
@@ -400,7 +436,7 @@ section[data-v=phan-xa] #pxr .pxsl{display:grid}
 <div><b>3</b><h3>Cắt dãy số 6 chữ</h3><p>Cặp 1 lấy Người, cặp 2 lấy Hành động, cặp 3 lấy Đồ vật. Dư 2 hoặc 4 chữ số thì dùng Người, hoặc Người + Hành động.</p></div>
 <div><b>4</b><h3>Đặt vào vị trí</h3><p>Mỗi cảnh đặt ở một chỗ quen trên đường đi trong nhà. Khi nhớ lại, đi lại con đường và đọc cảnh ra số.</p></div>
 <div><b>5</b><h3>Làm cảnh sống động</h3><p>Phóng to, phi lý, có âm thanh, mùi, cảm giác. Cảnh càng lạ, càng dễ nhớ.</p></div>
-<div><b>6</b><h3>Ôn đúng lịch</h3><p>Ôn thẻ đến hạn mỗi ngày, rồi luyện Tốc độ và Phản xạ (theo giáo án) để việc đổi số ra hình thành phản xạ.</p></div>
+<div><b>6</b><h3>Ôn đúng lịch</h3><p>Ôn thẻ đến hạn mỗi ngày, rồi luyện Tốc độ và Phản xạ (theo giáo án) để việc đổi số ra hình thành phản xạ. Khi đã nhanh, treo cảnh vào Cung điện trí nhớ để nhớ dãy số dài.</p></div>
 </div>
 </div></section>
 
@@ -568,7 +604,7 @@ const putMeta=()=>{meta.last=Date.now();saveLocal()};
 const saveDoc=()=>wr(K_DOC,DOC);
 
 /* ---------- views ---------- */
-const views=['luyen','bang','ho-so','ghep','toc-do','phan-xa','cach-hoc'];
+const views=['luyen','bang','ho-so','ghep','toc-do','phan-xa','cung-dien','cach-hoc'];
 function route(){const h=location.hash.slice(1),m=h.match(/^so-(\d\d)$/);if(m)hs=+m[1];const v=m?'ho-so':views.includes(h)?h:'luyen';
 document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
 document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(h==='lo-trinh'?h:v)));ctr($('nav'),document.querySelector('#nav a[aria-current]'));
@@ -1098,6 +1134,100 @@ const el=$('pxfl');el.textContent='';me.to=setTimeout(()=>{if(px!==me)return;el.
 step(-3)}
 pxUI();
 
+/* ---------- cung điện trí nhớ ---------- */
+const K_CD='pao-cd';
+const CD0={nha:{name:'Nhà tôi',icon:'🏠',loci:['cổng nhà','sân','cửa chính','phòng khách','bếp','cầu thang','phòng ngủ','ban công'],last:1},
+than:{name:'Cơ thể',icon:'🧍',loci:['đỉnh đầu','trán','mắt','mũi','miệng','cổ','vai','ngực','bụng','đùi','đầu gối','bàn chân'],last:1}};
+let CD=rd(K_CD);if(!CD||typeof CD!=='object'||!Object.keys(CD).length){CD=JSON.parse(JSON.stringify(CD0));wr(K_CD,CD)}
+const saveCD=()=>wr(K_CD,CD);
+const cdList=()=>Object.entries(CD).filter(([,v])=>v&&!v.del&&Array.isArray(v.loci)&&v.loci.length).map(([id,v])=>({id,...v}));
+let cdId=(rd('pao-cd-ui')||{}).id;if(!CD[cdId]||CD[cdId].del)cdId=(cdList()[0]||{}).id;
+let cdM='xem',cdx=null,cdT=null;
+const cdCur=()=>CD[cdId]&&!CD[cdId].del?{id:cdId,...CD[cdId]}:null;
+const cdUI=Object.assign({n:'4',t:'0',g:'1'},rd('pao-cd-ui')||{});const cdSaveUI=()=>wr('pao-cd-ui',{...cdUI,id:cdId});
+const CDM={xem:'🗺️ Đi dạo',thu:'🔢 Thứ tự vị trí',dat:'🏛️ Đặt số vào cung điện'};
+const CDD={xem:'Đi chậm qua từng vị trí theo đúng thứ tự, nhắm mắt hình dung thật rõ từng chỗ (màu sắc, ánh sáng, đồ vật). Một cung điện thuộc lòng là "bộ nhớ" để treo các cảnh PAO.',
+thu:'Kiểm tra bạn đã thuộc đường đi chưa: vị trí thứ mấy là gì, sau vị trí này là vị trí nào. Phải thuộc trôi chảy trước khi đặt số vào.',
+dat:'Bài chính của người thi trí nhớ: mỗi vị trí giữ 1 cảnh PAO = 6 chữ số. Nhớ xong, "đi lại" cung điện và viết lại số ở từng vị trí.'};
+function cdFill(){const L=cdList();
+$('cdSel').innerHTML=L.map(p=>`<option value="${p.id}"${p.id===cdId?' selected':''}>${esc(p.icon||'🏛️')} ${esc(p.name)} (${p.loci.length} vị trí)</option>`).join('');
+const gs=$('gpal');if(gs)gs.innerHTML='<option value="">Tự gõ vị trí</option>'+L.map(p=>`<option value="${p.id}">${esc(p.icon||'🏛️')} ${esc(p.name)}</option>`).join('')}
+function cdRender(){cdFill();$('cdm').innerHTML=Object.entries(CDM).map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${k===cdM}">${t}</button>`).join('');
+const p=cdCur();let o='';
+if(cdM==='dat'&&p){const ns=[4,6,8,10,12,16,20].filter(n=>n<p.loci.length);o=`<label class="sel" for="cdn">Số vị trí <select id="cdn">${[...ns,p.loci.length].map(n=>`<option value="${n}"${+cdUI.n===n?' selected':''}>${n} (${n*6} chữ số)</option>`).join('')}</select></label>
+<label class="sel" for="cdt">Thời gian nhớ <select id="cdt">${[['0','Không giới hạn'],['60','1 phút'],['120','2 phút'],['300','5 phút'],['600','10 phút']].map(([v,t])=>`<option value="${v}"${cdUI.t===v?' selected':''}>${t}</option>`).join('')}</select></label>
+<label class="sel" for="cdg"><input type="checkbox" id="cdg" style="min-height:0;width:20px;height:20px"${cdUI.g==='1'?' checked':''}> Hiện gợi ý cảnh</label>`}
+$('cdo').innerHTML=o+(cdM==='xem'?'':`<button class="pri" type="button" id="cdGo">Bắt đầu</button>`);
+['cdn','cdt'].forEach(id=>{const s=$(id);if(s)s.onchange=()=>{cdUI[id.slice(2)]=s.value;cdSaveUI();cdIdle()}});
+const g=$('cdg');if(g)g.onchange=()=>{cdUI.g=g.checked?'1':'0';cdSaveUI()};
+const go=$('cdGo');if(go)go.onclick=cdStart;cdIdle()}
+function cdStop(){clearInterval(cdT);cdT=null;cdx=null}
+function cdIdle(){cdStop();const p=cdCur();if(!p){$('cds').innerHTML='<p>Chưa có cung điện nào. Bấm "+ Cung điện mới".</p>';return}
+const r=(PX.rec||{})['cd-'+p.id+'-'+cdUI.n];
+if(cdM==='xem'){cdx={m:'xem',i:0};return cdWalk()}
+$('cds').innerHTML=`<p class="lead" style="margin-top:0">${CDD[cdM]}</p><ol class="cdr">${p.loci.map((l,i)=>`<li><b>${i+1}</b>${esc(l)}</li>`).join('')}</ol>`
++(cdM==='dat'&&r?`<p class="small">🏆 Kỷ lục ${cdUI.n} vị trí: <b>${r.s}/${cdUI.n}</b> vị trí đúng, nhớ trong ${fmtS(r.mt)} · ${new Date(r.at).toLocaleDateString('vi-VN')}</p>`:'')}
+function cdWalk(){const p=cdCur(),i=cdx.i,n=p.loci.length;
+$('cds').innerHTML=`<p class="lead" style="margin-top:0">${CDD.xem}</p><div class="cdw"><div class="cdwn">${i+1}<small>/${n}</small></div><div class="cdwl">${esc(p.loci[i])}</div>
+<div class="cdwp">${i>0?'← '+esc(p.loci[i-1]):'(điểm xuất phát)'} · ${i<n-1?esc(p.loci[i+1])+' →':'(điểm cuối)'}</div></div>
+<div class="pxbar"><button type="button" data-w="-1"${i?'':' disabled'}>◀ Trước</button><button type="button" class="pri" data-w="1">${i<n-1?'Tiếp ▶':'Đi lại từ đầu ↺'}</button></div>
+<ol class="cdr">${p.loci.map((l,k)=>`<li class="${k===i?'on':''}" data-wi="${k}"><b>${k+1}</b>${esc(l)}</li>`).join('')}</ol>`}
+function cdStart(){const p=cdCur();if(!p)return;cdStop();
+requestAnimationFrame(()=>{const y=$('cds').getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})});
+if(cdM==='thu'){if(p.loci.length<4){$('cds').innerHTML='<p>Cần ít nhất 4 vị trí để làm bài này.</p>';return}
+cdx={m:'thu',i:0,ok:0,q:Array.from({length:10},()=>{const t=Math.random()<.5?'k':'sau',k=Math.floor(Math.random()*(t==='sau'?p.loci.length-1:p.loci.length));return{t,k}}),miss:[]};return cdQ()}
+const n=Math.min(+cdUI.n,p.loci.length);cdx={m:'dat',ph:'memo',n,sc:Array.from({length:n},()=>[pick([...Array(100).keys()]),pick([...Array(100).keys()]),pick([...Array(100).keys()])]),start:Date.now(),mt:+cdUI.t,g:cdUI.g==='1',cur:0};cdMemo();
+cdT=setInterval(()=>{if(location.hash!=='#cung-dien'){cdIdle();return}if(!cdx||cdx.ph!=='memo')return;const el=(Date.now()-cdx.start)/1000,c=$('cdclk');if(cdx.mt&&el>=cdx.mt){cdRecall();return}if(c)c.textContent=cdx.mt?fmtS(cdx.mt-el)+' còn lại':fmtS(el)},250)}
+function cdQ(){const p=cdCur(),q=cdx.q[cdx.i],ans=q.t==='k'?q.k:q.k+1,o=shuf([ans,...shuf([...Array(p.loci.length).keys()].filter(x=>x!==ans)).slice(0,3)]);cdx.o=o;cdx.ans=ans;cdx.lock=false;
+$('cds').innerHTML=`<div class="row pxh"><span>Câu <b>${cdx.i+1}</b>/10</span><span class="G">Đúng <b>${cdx.ok}</b></span><button type="button" class="lnk" data-cx="1">Dừng</button></div>
+<p class="cdq">${q.t==='k'?`Vị trí thứ <b>${q.k+1}</b> là gì?`:`Đi tiếp sau <b>${esc(p.loci[q.k])}</b> là đâu?`}</p><div class="cdo4">${o.map((x,n)=>`<button type="button" data-a="${x}"><kbd>${n+1}</kbd>${esc(p.loci[x])}</button>`).join('')}</div>`}
+function cdA(x){if(!cdx||cdx.m!=='thu'||cdx.lock)return;cdx.lock=true;const ok=x===cdx.ans;if(ok)cdx.ok++;else cdx.miss.push(cdx.i);
+$('cds').querySelectorAll('[data-a]').forEach(b=>{const v=+b.dataset.a;if(v===cdx.ans)b.classList.add('right');else if(v===x)b.classList.add('wrong')});
+setTimeout(()=>{if(!cdx)return;cdx.i++;if(cdx.i<10)return cdQ();const p=cdCur(),s=cdx.ok;markDay();
+$('cds').innerHTML=`<h3>${s===10?'🏆 Thuộc đường đi rồi!':'Kết quả'}</h3><div class="pxsum"><div><b class="G">${s}/10</b><span>câu đúng</span></div><div><b>${p.loci.length}</b><span>vị trí</span></div><div><b>${s===10?'✓':'…'}</b><span>${s===10?'sẵn sàng đặt số':'ôn thêm đường đi'}</span></div></div>
+<p class="small">${s===10?'Đường đi đã chắc. Sang "Đặt số vào cung điện" để dùng nó.':'Dùng "Đi dạo" để đi lại cung điện vài lượt rồi thử lại.'}</p><div class="pxbar"><button type="button" class="pri" data-cagain="1">Làm lại</button></div>`;cdx=null},ok?350:1100)}
+const cdScene=(s,i)=>`<b class="P">${esc(E[s[0]].p)}</b> <span class="A">${esc(E[s[1]].a)}</span> <span class="O">${esc(E[s[2]].o)}</span>`;
+function cdMemo(){const p=cdCur();$('cds').innerHTML=`<div class="row pxh"><span><b>Nhớ</b> ${cdx.n} vị trí · ${cdx.n*6} chữ số</span><span id="cdclk" class="mut"></span><button type="button" class="lnk" data-cx="1">Dừng</button></div>
+<p class="small" style="margin:0">Đi lần lượt từng vị trí, đặt cảnh PAO của 6 chữ số vào đó, làm cảnh thật kỳ quặc và tương tác với chỗ đó.${cdx.g?' Chạm vào số để xem gợi ý cảnh.':''}</p>
+<div class="cdl">${cdx.sc.map((s,i)=>`<div class="cdi${i===cdx.cur?' on':''}" data-ci="${i}"><span class="cdk">${i+1}</span><div><div class="cdn">${esc(p.loci[i])}</div><div class="cdd">${s.map(pad).join(' ')}</div>${cdx.g?`<div class="cdh${cdx.show===i?' show':''}">${cdScene(s)}</div>`:''}</div></div>`).join('')}</div>
+<div class="pxbar"><button type="button" class="pri" data-crec="1">Nhớ xong · Đi lại và viết số</button></div>`}
+function cdRecall(){if(!cdx||cdx.ph!=='memo')return;cdx.memoS=(Date.now()-cdx.start)/1000;cdx.ph='rec';const p=cdCur();
+$('cds').innerHTML=`<div class="row pxh"><span><b>Đi lại</b> cung điện, viết số ở từng vị trí</span><button type="button" class="lnk" data-cx="1">Bỏ</button></div>
+<div class="cdl">${cdx.sc.map((s,i)=>`<label class="cdi" for="cdin${i}"><span class="cdk">${i+1}</span><div><div class="cdn">${esc(p.loci[i])}</div><input id="cdin${i}" class="cdinp" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 chữ số" data-ri="${i}"></div></label>`).join('')}</div>
+<div class="pxbar"><button type="button" class="pri" data-cgrade="1">Chấm điểm</button></div>`;
+const f=$('cdin0');if(f)f.focus()}
+function cdGrade(){if(!cdx||cdx.ph!=='rec')return;const p=cdCur(),c=cdx;const got=c.sc.map((_,i)=>($('cdin'+i).value||'').replace(/\D/g,'').slice(0,6));
+const ok=c.sc.map((s,i)=>got[i]===s.map(pad).join('')),s=ok.filter(Boolean).length,dig=c.sc.reduce((a,sc,i)=>a+[...sc.map(pad).join('')].filter((d,k)=>got[i][k]===d).length,0);
+const key='cd-'+p.id+'-'+c.n;PX.rec=PX.rec||{};const r=PX.rec[key],rec=s>0&&(!r||s>r.s||(s===r.s&&c.memoS<r.mt));if(rec)PX.rec[key]={s,mt:Math.round(c.memoS),at:Date.now()};savePX();cdStop();
+$('cds').innerHTML=`<h3>${rec?'🏆 Kỷ lục mới!':'Kết quả'}</h3><div class="pxsum"><div><b class="G">${s}/${c.n}</b><span>vị trí đúng hết</span></div><div><b>${dig}/${c.n*6}</b><span>chữ số đúng</span></div><div><b>${fmtS(c.memoS)}</b><span>thời gian nhớ</span></div></div>
+<div class="cdl">${c.sc.map((sc,i)=>`<div class="cdi ${ok[i]?'r':'w'}"><span class="cdk">${ok[i]?'✓':'✗'}</span><div><div class="cdn">${i+1}. ${esc(p.loci[i])}</div><div class="cdd">${sc.map(pad).join(' ')}${ok[i]?'':` <span class="small P">bạn viết: ${esc(got[i].replace(/(\d\d)(?=\d)/g,'$1 ')||'trống')}</span>`}</div><div class="cdh show">${cdScene(sc)}</div></div></div>`).join('')}</div>
+<div class="pxbar"><button type="button" class="pri" data-cagain="1">Chơi lại</button></div>`;cdx=null}
+$('cds').onclick=ev=>{const b=ev.target.closest('button,[data-wi],[data-ci]');if(!b)return;const d=b.dataset;
+if(d.w&&cdx&&cdx.m==='xem'){const n=cdCur().loci.length;cdx.i=d.w==='1'?(cdx.i+1)%n:Math.max(0,cdx.i-1);return cdWalk()}
+if(d.wi!=null&&cdx&&cdx.m==='xem'){cdx.i=+d.wi;return cdWalk()}
+if(d.ci!=null&&cdx&&cdx.ph==='memo'){cdx.cur=+d.ci;cdx.show=cdx.show===+d.ci?null:+d.ci;return cdMemo()}
+if(d.a!=null)return cdA(+d.a);if(d.cx)return cdIdle();if(d.cagain)return cdStart();if(d.crec)return cdRecall();if(d.cgrade)return cdGrade()};
+$('cds').addEventListener('input',ev=>{const t=ev.target;if(!t.matches('.cdinp'))return;if(t.value.replace(/\D/g,'').length>=6){const nx=$('cdin'+(+t.dataset.ri+1));if(nx)nx.focus()}});
+addEventListener('keydown',ev=>{if(location.hash!=='#cung-dien'||ev.metaKey||ev.ctrlKey||ev.altKey)return;if(ev.target.matches&&ev.target.matches('input,select,textarea'))return;
+if(cdx&&cdx.m==='thu'&&/^[1-4]$/.test(ev.key)){ev.preventDefault();cdA(cdx.o[+ev.key-1])}
+else if(cdx&&cdx.m==='xem'&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft'||ev.key===' ')){ev.preventDefault();const n=cdCur().loci.length;cdx.i=ev.key==='ArrowLeft'?Math.max(0,cdx.i-1):(cdx.i+1)%n;cdWalk()}});
+$('cdm').onclick=ev=>{const b=ev.target.closest('button[data-m]');if(!b)return;cdM=b.dataset.m;cdRender()};
+$('cdSel').onchange=()=>{cdId=$('cdSel').value;cdSaveUI();cdRender()};
+/* tạo / sửa cung điện */
+let cdEdId=null;
+function cdOpen(id){cdEdId=id;const p=id?CD[id]:{name:'',icon:'🏛️',loci:[]};$('cdEn').value=p.name||'';$('cdEi').value=p.icon||'🏛️';$('cdEl').value=(p.loci||[]).join('\n');
+$('cdEt').textContent=id?'Sửa cung điện':'Cung điện mới';$('cdEd').hidden=!id||cdList().length<2;$('cdEs').textContent='';$('cdDlg').showModal()}
+$('cdNew').onclick=()=>cdOpen(null);$('cdEdit').onclick=()=>cdId&&cdOpen(cdId);
+$('cdEf').onsubmit=ev=>{ev.preventDefault();const name=$('cdEn').value.trim(),loci=$('cdEl').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
+if(!name){$('cdEs').textContent='Đặt tên cho cung điện.';return}if(loci.length<2){$('cdEs').textContent='Cần ít nhất 2 vị trí, mỗi dòng một vị trí.';return}
+const id=cdEdId||('p'+Date.now().toString(36));CD[id]={name,icon:$('cdEi').value.trim()||'🏛️',loci:loci.slice(0,100),last:Date.now()};saveCD();cdId=id;cdSaveUI();$('cdDlg').close();cdRender()};
+$('cdEd').onclick=()=>{if(!cdEdId||!confirm('Xóa cung điện "'+CD[cdEdId].name+'"?'))return;CD[cdEdId]={...CD[cdEdId],del:true,last:Date.now()};saveCD();cdId=(cdList()[0]||{}).id;cdSaveUI();$('cdDlg').close();cdRender()};
+$('cdEx').onclick=()=>$('cdDlg').close();
+/* dùng cung điện ở Ghép số */
+$('gpal').onchange=()=>{const p=CD[$('gpal').value];if(p){$('loci').value=p.loci.join(', ');renderStory()}};
+window.PAO_CD_RELOAD=()=>{CD=rd(K_CD)||CD;if(!CD[cdId]||CD[cdId].del)cdId=(cdList()[0]||{}).id;if(!cdx)cdRender();else cdFill()};
+cdRender();
+
 /* ---------- guide ---------- */
 $('code').innerHTML=[...L].map((c,d)=>`<div><b>${d}</b><span>${c}</span></div>`).join('');
 const dm=[27,14,5];
@@ -1123,7 +1253,7 @@ units(){return window.PAO_UNITS?window.PAO_UNITS():[]}};
 window.NHAC_NEXT=()=>{let D={};try{D=JSON.parse(localStorage.getItem('pao-doc'))||{}}catch(e){}for(let i=0;i<100;i++){const k=String(i).padStart(2,'0');if(!D[k])return{t:'Số '+k+' · '+((window.PAO_NAMES||[])[i]||''),href:'#so-'+k}}return{t:'Ôn thẻ PAO hôm nay',href:'#luyen'}};</script>
 <script>window.NHAC_APP="pao";</script>
 <script src="nhac.js"></script>
-<script>window.DB_CFG={app:"pao",keys:{'pao-the':'mapLast','pao-cfg':'mapLast','pao-doc':'mapMax'},apply(){window.PAO_RELOAD&&window.PAO_RELOAD()}};</script>
+<script>window.DB_CFG={app:"pao",keys:{'pao-the':'mapLast','pao-cfg':'mapLast','pao-doc':'mapMax','pao-cd':'mapLast'},apply(){window.PAO_RELOAD&&window.PAO_RELOAD();window.PAO_CD_RELOAD&&window.PAO_CD_RELOAD()}};</script>
 <script src="dong-bo.js"></script>
 <script src="lo-trinh.js"></script>
 </body>
