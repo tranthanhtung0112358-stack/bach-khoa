@@ -71,3 +71,9 @@ Bước học 1 → 10 phút, học lại 10 phút, tốt nghiệp 1 ngày, Dễ
 - Trang: `https://tranthanhtung0112358-stack.github.io/bach-khoa/pao/` · thư mục `pao/` · app id `pao` · khóa `pao-the`, `pao-cfg`, `pao-doc`, giao diện `pao-ui` · CACHE `pao-v2`.
 - Dữ liệu 00–99 nằm trong `RAW` đầu tệp `pao/index.html` (Người|Hành động|Đồ vật); hồ sơ `pao/info.json`; ảnh `pao/img/NN_{p,a,o}.jpg`; video `pao/vid/NN.mp4`.
 - Bản artifact Claude (slug ở mục 4) là bản cũ, **không chung dữ liệu** với bản PWA.
+
+## 10. Mục Câu chuyện trong PAO (`#cau-chuyen`)
+- Mỗi cảnh của truyện treo vào một vị trí liên tiếp của cung điện. Khóa `pao-cc` (nội dung truyện) và `pao-cc-on` (lịch ôn, cảnh yếu, kết quả từng lần kể), đều `mapLast`; bản nháp `pao-cc-nhap` chỉ nằm trên máy. Xóa truyện = `{del:true,last}`.
+- Truyện mẫu ở `pao/cau-chuyen.json`, lấy từ dữ liệu `lich-su/` (giữ nguồn, ghi rõ chỗ sử chép không thống nhất). `h` (hình ảnh) viết riêng cho từng vị trí của cung điện `pal`; đặt sang cung điện khác thì app để trống `h`. Năm dùng Người của 2 số cuối.
+- Cung điện đang giữ truyện bị khóa ở "Đặt số vào cung điện" và "Ghép số" (`ccLock`).
+- Lịch: lần kể đầu 1 ngày, sau đó theo `sched()`; kể trước hạn không đẩy lịch xa thêm; cảnh quên/lờ mờ ôn riêng từ hôm sau.
