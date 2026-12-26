@@ -76,4 +76,5 @@ Bước học 1 → 10 phút, học lại 10 phút, tốt nghiệp 1 ngày, Dễ
 - Mỗi cảnh của truyện treo vào một vị trí liên tiếp của cung điện. Khóa `pao-cc` (nội dung truyện) và `pao-cc-on` (lịch ôn, cảnh yếu, kết quả từng lần kể), đều `mapLast`; bản nháp `pao-cc-nhap` chỉ nằm trên máy. Xóa truyện = `{del:true,last}`.
 - Truyện mẫu ở `pao/cau-chuyen.json`, lấy từ dữ liệu `lich-su/` (giữ nguồn, ghi rõ chỗ sử chép không thống nhất). `h` (hình ảnh) viết riêng cho từng vị trí của cung điện `pal`; đặt sang cung điện khác thì app để trống `h`. Năm dùng Người của 2 số cuối.
 - Cung điện đang giữ truyện bị khóa ở "Đặt số vào cung điện" và "Ghép số" (`ccLock`).
+- Trang Claude "Phân tích câu chuyện" (artifact `d008a664-ffca-4021-9364-f090b81bed30`, quyền `sample`) chia cảnh theo cung điện rồi xuất mã `PAO-CC1:{t,pal,start,sc:[{t,h,n,y}]}`; app nhận bằng `ccPaste`. Đổi cung điện trong `cung-dien.json` thì cập nhật cả dữ liệu trong trang đó.
 - Lịch: lần kể đầu 1 ngày, sau đó theo `sched()`; kể trước hạn không đẩy lịch xa thêm; cảnh quên/lờ mờ ôn riêng từ hôm sau.

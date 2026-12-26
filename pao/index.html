@@ -1386,7 +1386,7 @@ function ccChanged(){wr(K_CC,CC);wr(K_CO,CO);ccBadge();if(!cdx||cdx.m==='xem')cd
 /* số trong cảnh → gợi ý PAO. Năm (4 chữ số) dùng Người của 2 số cuối cho gọn, kèm cách ghép đủ */
 function ccPao(y){const d=String(y||'').replace(/\D/g,'');if(d.length<2)return '';const pr=d.match(/\d\d/g),odd=d.length%2?` + chữ số lẻ ${d.slice(-1)}`:'';
 const full=pr.map((x,i)=>`<span class="${'PAO'[i%3]}">${esc(E[+x]['pao'[i%3]])}</span>`).join(' · ')+odd;
-if(/^(1\d|20)\d\d$/.test(d)){const j=+pr[1];return `<div class="ccy">${im(j,'','p')}<span><b>${esc(y)}</b> → ${pr[1]} = <b class="P">${esc(E[j].p)}</b><br><span class="small">Ghép đủ ${d}: ${full}</span></span></div>`}
+if(/^(\d|1\d|20)\d\d$/.test(d)){const j=+d.slice(-2);return `<div class="ccy">${im(j,'','p')}<span><b>${esc(y)}</b> → ${pad(j)} = <b class="P">${esc(E[j].p)}</b>${d.length===4?`<br><span class="small">Ghép đủ ${d}: ${full}</span>`:''}</span></div>`}
 return `<div class="ccy">${im(+pr[0],'','p')}<span><b>${esc(y)}</b><br>${full}</span></div>`}
 function ccMedia(p,i){const x=CDX[p.id];if(!x||!x.img||CD[p.id].own)return '';return `<div class="cdm"><img class="cdimg" src="${cdIU(p,i)}" alt="Ảnh vị trí ${i+1}" onerror="this.parentNode.remove()"></div>`}
 function ccPlace(s,i){const p=ccPal(s);if(!p)return `<div class="cdwl">Cảnh ${i+1}</div><p class="small P">Cung điện của truyện này đã bị xóa. Bấm Sửa để chọn cung điện khác.</p>`;
@@ -1435,6 +1435,12 @@ ${miss.length?`<div class="cdl">${miss.map(i=>`<div class="cdi ${res[i]===1?'w':
 const ccKey=()=>Math.random().toString(36).slice(2,8);
 const ccYear=t=>(String(t).match(/\b(1\d{3}|20\d\d)\b/)||[''])[0];
 function ccSplit(t){let a=t.split(/\n+/).map(x=>x.trim().replace(/^[-*•]\s*|^\d{1,2}[.)]\s+/,'')).filter(Boolean);if(a.length<2)a=t.replace(/([.!?…]["”’)]*)\s+/g,'$1\n').split('\n').map(x=>x.trim()).filter(Boolean);return a.slice(0,40).map(x=>({k:ccKey(),t:x,h:'',n:'',y:ccYear(x)}))}
+/* mã từ trang "Phân tích câu chuyện" của Claude: PAO-CC1:{t,pal,start,sc:[{t,h,n,y}]}. Hình đã gắn với vị trí nên giữ nguyên chỗ bắt đầu */
+function ccPaste(x){let o;try{o=JSON.parse(x.slice(x.indexOf('PAO-CC1:')+8,x.lastIndexOf('}')+1))}catch(e){}
+const S=o&&Array.isArray(o.sc)?o.sc.filter(c=>c&&c.t).slice(0,40).map(c=>({k:ccKey(),t:String(c.t),h:String(c.h||''),n:String(c.n||''),y:String(c.y||'')})):[];
+if(S.length<2){$('ccE').textContent='Mã chưa đủ hoặc bị cắt mất một đoạn. Hãy sao chép lại từ trang Phân tích câu chuyện.';return}
+const kn=CD[o.pal]&&!CD[o.pal].del;ccD.sc=S;ccD.raw='';if(o.t)ccD.t=String(o.t);if(kn){ccD.pal=o.pal;ccD.start=Math.max(0,Math.min(CD[o.pal].loci.length-1,o.start|0))}ccSave1();ccEdit();
+const u=ccUsed(ccD.pal,ccD.id);if(!kn)$('ccE').textContent='Hãy chọn đúng cung điện và vị trí bắt đầu mà bạn đã dùng khi phân tích.';else if(S.some((_,i)=>u.has(ccD.start+i)))$('ccE').textContent='Một số vị trí đang giữ truyện khác. Nếu đổi chỗ, bạn cần sửa lại hình ảnh cho hợp vị trí mới.'}
 /* vị trí bắt đầu đầu tiên còn đủ chỗ trống liền nhau */
 function ccFree(pid,n,except){const p=CD[pid];if(!p)return -1;const u=ccUsed(pid,except);for(let s=0;s+n<=p.loci.length;s++){let ok=true;for(let j=0;j<n;j++)if(u.has(s+j)){ok=false;break}if(ok)return s}return -1}
 const CCLS=['Quốc gia','Tỉnh thành'];
@@ -1446,7 +1452,7 @@ const grp=[...cdGroups()].map(([g,ps])=>`<optgroup label="${esc(g)}${CCLS.includ
 $('ccs').innerHTML=`<div class="row pxh"><span><b>${d.id?'Sửa truyện':'Truyện mới'}</b></span><button type="button" class="lnk" data-cq="1">✕ Đóng</button></div>
 <div class="ccf"><label for="ccT">Tên truyện</label><input id="ccT" value="${esc(d.t)}" placeholder="VD: Trận Bạch Đằng 938">
 <div class="ccf2"><div><label for="ccP">Cung điện</label><select id="ccP">${grp}</select></div><div><label for="ccS">Bắt đầu từ vị trí</label><select id="ccS">${p?p.loci.map((l,i)=>`<option value="${i}"${i===d.start?' selected':''}${u.has(i)?' disabled':''}>${i+1}. ${esc(l)}${u.has(i)?' (đang giữ truyện khác)':''}</option>`).join(''):''}</select></div></div>
-${d.sc.length?'':`<label for="ccR">Dán câu chuyện. Mỗi dòng một cảnh, hoặc cả đoạn thì app tách theo câu</label><textarea id="ccR" style="font-family:inherit;font-size:16px">${esc(d.raw||'')}</textarea><div class="pxbar"><button type="button" class="pri" data-ct="1">✂️ Chia cảnh</button></div>`}</div>
+${d.sc.length?'':`<label for="ccR">Dán câu chuyện. Mỗi dòng một cảnh, hoặc cả đoạn thì app tách theo câu. Cũng dán được mã từ trang Phân tích câu chuyện</label><textarea id="ccR" style="font-family:inherit;font-size:16px">${esc(d.raw||'')}</textarea><div class="pxbar"><button type="button" class="pri" data-ct="1">✂️ Chia cảnh</button></div>`}</div>
 ${d.sc.length?`<p class="small">${d.sc.length} cảnh.${d.sc.length>12?' <b class="P">Hơi nhiều, nên gộp còn 7–12 cảnh hoặc tách thành hai truyện.</b>':''} Hình ảnh nên do bạn tự nghĩ, càng lạ càng tốt, và phải va chạm với vị trí.</p>
 ${d.sc.map((c,i)=>`<fieldset class="cce" style="--c:${p?p.color:'#888'}"><legend>${i+1}. ${esc(p&&p.loci[d.start+i]||'⚠️ hết vị trí')}</legend>
 <label for="cct${i}">Ý chính</label><textarea id="cct${i}" data-f="t" data-j="${i}" rows="2">${esc(c.t)}</textarea>
@@ -1474,7 +1480,7 @@ if(d.cx){ccV={v:'xem',id:d.cx,i:0};ccWalk();return ccGoTop()}
 if(d.cs){ccV.i=Math.max(0,Math.min(ccGet(ccV.id).sc.length-1,ccV.i+ +d.cs));ccWalk();return ccGoTop()}
 if(d.ck)return ccTell(d.ck,CC[d.ck].sc.map((_,i)=>i));if(d.cw)return ccTell(d.cw,ccWeakDue(d.cw),true);if(d.cp)return ccTell(ccV.id,ccV.miss,true,true);
 if(d.ci){ccV.hint=true;return ccQ()}if(d.ca){ccV.show=true;return ccQ()}if(d.cg)return ccG(+d.cg);if(d.ce)return ccEditId(d.ce);
-if(d.ct){const a=ccSplit($('ccR').value);if(a.length<2){$('ccE').textContent='Cần ít nhất 2 dòng hoặc 2 câu.';return}ccD.sc=a;const f=ccFree(ccD.pal,a.length,ccD.id);if(f>=0)ccD.start=f;ccSave1();return ccEdit()}
+if(d.ct){if(/PAO-CC1:/.test($('ccR').value))return ccPaste($('ccR').value);const a=ccSplit($('ccR').value);if(a.length<2){$('ccE').textContent='Cần ít nhất 2 dòng hoặc 2 câu.';return}ccD.sc=a;const f=ccFree(ccD.pal,a.length,ccD.id);if(f>=0)ccD.start=f;ccSave1();return ccEdit()}
 if(d.co){const S=ccD.sc,j=+d.j;if(d.co==='add')S.push({k:ccKey(),t:'',h:'',n:'',y:''});if(d.co==='rm')S.splice(j,1);if(d.co==='up')[S[j-1],S[j]]=[S[j],S[j-1]];if(d.co==='dn')[S[j+1],S[j]]=[S[j],S[j+1]];
 if(d.co==='mg'){const a=S[j-1],c=S[j],jn=f=>[a[f],c[f]].filter(Boolean).join(' ');a.t=jn('t');a.h=jn('h');a.n=c.n;a.y=a.y||c.y;S.splice(j,1)}ccSave1();return ccEdit()}
 if(d.csv)return ccSaveStory();
