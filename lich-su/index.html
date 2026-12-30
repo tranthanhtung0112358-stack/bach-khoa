@@ -226,7 +226,8 @@ td.yy{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--bronze);f
 .mn-so li>b,.mn-so li>span{display:block}
 .mn-pao{display:block;margin:2px 0;font:500 14px/1.45 var(--ui);color:var(--patina)}
 .mn-pao b{display:inline-block;padding:0 7px;margin-right:4px;border-radius:6px;background:var(--patina);color:var(--paper)}
-.mn-pao small{font-size:13px;color:var(--muted)}
+.mn-pao small{font-size:13px;color:var(--muted)}.mn-pao em{font-style:normal;font-weight:700}
+.mn-tr{font:400 17.5px/1.75 var(--text)}.mn-tr mark{background:none;color:var(--patina);font-weight:700}.mn-tr sup{font:700 11px/1 var(--ui);margin-left:2px;color:var(--bronze)}
 .mn details{margin-top:14px}.mn summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 14.5px var(--ui);color:var(--bronze)}
 .mn summary::before{content:"▸";margin-right:8px}.mn details[open]>summary::before{content:"▾"}
 .mn-cung{margin-top:10px!important}.mn-cung li{padding-top:10px;border-top:1px solid var(--line)}
@@ -627,10 +628,12 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 <script src="kings.js"></script>
 <script src="data-14.js"></script>
 <script src="data-15.js"></script>
+<script src="data-16.js"></script>
 <script src="data-them.js"></script>
 <script src="meo-nho.js"></script>
 <script src="meo-nho-2.js"></script>
 <script src="meo-nho-3.js"></script>
+<script src="meo-nho-4.js"></script>
 <script src="meo-nho-ui.js"></script>
 <script>
 {
@@ -677,7 +680,7 @@ function kingTable(k) {
   return `<div class="scroll"><table class="kings stack"><thead><tr><th>Miếu hiệu / tôn hiệu</th><th>Tên húy</th><th>Niên hiệu</th><th>Trị vì</th><th>Ghi chú</th></tr></thead><tbody>${g.ds.map(r => `<tr><td class="kn" data-l="Hiệu">${esc(r[0])}</td><td data-l="Tên húy">${esc(r[1])}</td><td data-l="Niên hiệu">${esc(r[2])}</td><td class="yy" data-l="Trị vì">${esc(r[3])}</td><td data-l="Ghi chú">${esc(r[4])}</td></tr>`).join("")}</tbody></table></div>`;
 }
 const kingText = k => KG[k] ? KG[k].ds.map(r => r.join(" ")).join(" ") : "";
-E.forEach(e => { e._h = fold([e.t, e.s, (e.gt || []).map(d => d.join(" ")).join(" "), (e.nb || []).join(" "), (e.tho || []).map(t => t.tieude + " " + t.loi.join(" ")).join(" "), e.b.join(" "), e.yl, e.note || "", e.yn || "", e.kd || "", e.bc || "", e.ah ? (e.ah.qg || "") + " " + (e.ah.tg || "") : "", (e.tt || []).join(" "), (e.bb || []).join(" "), e.ts ? Object.values(e.ts).join(" ") : "", (e.cq || []).map(d => d.join(" ")).join(" "), (e.db || []).map(d => d.join(" ")).join(" "), kingText(KF[e.id])].join(" ")); e._t = fold(e.t); e._s = fold(e.s); });
+E.forEach(e => { e._h = fold([e.t, e.s, (e.sk || []).concat(e.gt || []).map(d => d.join(" ")).join(" "), (e.nb || []).join(" "), (e.tho || []).map(t => t.tieude + " " + t.loi.join(" ")).join(" "), e.b.join(" "), e.yl, e.note || "", e.yn || "", e.kd || "", e.bc || "", e.ah ? (e.ah.qg || "") + " " + (e.ah.tg || "") : "", (e.tt || []).join(" "), (e.bb || []).join(" "), e.ts ? Object.values(e.ts).join(" ") : "", (e.cq || []).map(d => d.join(" ")).join(" "), (e.db || []).map(d => d.join(" ")).join(" "), kingText(KF[e.id])].join(" ")); e._t = fold(e.t); e._s = fold(e.s); });
 
 const st = { q: "", p: "", k: "", ev: "", cur: null, realm: "vn", tlr: "vn", tag: "" };
 try { const saved = JSON.parse(localStorage.getItem("suviet") || "{}"); if (saved.p && P[saved.p]) { st.p = saved.p; st.realm = P[saved.p].tg ? "tg" : "vn"; } } catch (_) {}
@@ -878,6 +881,7 @@ function renderEntry(id) {
     ${e.tho ? `<h3>Thơ văn tiêu biểu</h3>${e.tho.map(t => `<figure class="poem"><figcaption><b>${esc(t.tieude)}</b>${t.nam ? ` · ${esc(t.nam)}` : ""}${t.the ? ` · thể ${esc(t.the)}` : ""}</figcaption><blockquote>${t.loi.map(l => `<span>${esc(l)}</span>`).join("")}</blockquote>${t.chu ? `<p class="pn">${esc(t.chu)}</p>` : ""}${t.giai ? `<dl class="pg">${t.giai.map(g => `<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("")}</dl>` : ""}</figure>`).join("")}` : ""}
     ${e.db ? `<h3>Diễn biến chính</h3><ol class="db">${e.db.map(d => `<li><span class="dt">${esc(d[0])}</span><span>${esc(d[1])}</span></li>`).join("")}</ol>` : ""}
     ${e.tt || e.bb ? `<h3>Thành tựu và bê bối</h3><div class="ttbb">${e.tt ? `<div class="tt"><h4>Thành tựu nổi bật</h4><ul>${e.tt.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${e.bb ? `<div class="bb"><h4>Bê bối, sai lầm và tranh cãi</h4><ul>${e.bb.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}
+    ${e.sk ? `<h3>Phân tích sự kiện</h3><dl class="gt">${e.sk.map(g => `<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("")}</dl>` : ""}
     ${e.gt ? `<h3>Giai thoại và câu nói</h3><dl class="gt">${e.gt.map(g => `<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("")}</dl>` : ""}
     ${e.ah ? `<h3>Ảnh hưởng đến quốc gia và thế giới</h3><div class="ahg">${e.ah.qg ? `<div class="ahq"><h4>Đối với quốc gia</h4><p>${esc(e.ah.qg)}</p></div>` : ""}${e.ah.tg ? `<div class="aht"><h4>Đối với thế giới</h4><p>${esc(e.ah.tg)}</p></div>` : ""}</div>` : ""}
     ${e.yn ? `<h3>Ý nghĩa lịch sử</h3><div class="body"><p>${esc(e.yn)}</p></div>` : ""}
