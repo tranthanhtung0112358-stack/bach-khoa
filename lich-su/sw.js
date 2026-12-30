@@ -1,13 +1,17 @@
 /* Bách Khoa Lịch sử — service worker
    1) Lưu các tệp đã mở vào bộ nhớ đệm để dùng được khi không có mạng.
    2) Nhắc mỗi ngày bằng thông báo (Periodic Background Sync, chủ yếu Chrome/Edge trên Android khi đã cài ra màn hình chính). */
-const CACHE = "bach-khoa-lich-su-v19";
+const CACHE = "bach-khoa-lich-su-v20";
 const CORE = ["index.html", "meo-nho.js", "meo-nho-2.js", "meo-nho-3.js", "meo-nho-4.js", "meo-nho-5.js", "meo-nho-ui.js", "dong-bo.js", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const DATA = ["data-13.js", "world-12.js", "images-7.js", "nhan-vat.js", "data-1.js", "data-2.js", "data-3.js", "data-4.js", "data-5.js", "data-6.js", "data-7.js", "data-8.js", "data-9.js", "data-10.js", "data-11.js", "data-12.js",
   "world-1.js", "world-2.js", "world-3.js", "world-4.js", "world-5.js", "world-6.js", "world-7.js", "world-8.js", "world-9.js", "world-10.js", "world-11.js", "data-14.js", "data-15.js", "data-16.js", "data-them.js"];
 
+/* hình và danh sách vua: để riêng, lỡ tải lỗi thì phần chữ vẫn được lưu đủ */
+const HINH = ["images.js", "images-2.js", "images-3.js", "images-4.js", "images-5.js", "images-6.js", "world-images.js", "world-images-2.js", "world-images-3.js", "kings.js"];
+const moi = (c, L) => c.addAll(L.map(f => new Request(f, { cache: "reload" }))).catch(() => {});
+
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.concat(DATA)).catch(() => {})).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all([moi(c, CORE.concat(DATA)), moi(c, HINH)])).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "bk-meta").map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -35,7 +39,8 @@ self.addEventListener("fetch", e => {
   e.respondWith(caches.open(CACHE).then(async c => {
     let hit = await c.match(req, { ignoreSearch: true });
     if (hit && hit.redirected) { c.delete(req, { ignoreSearch: true }); hit = null; }
-    const net = fetch(req).then(r => { if (r && r.ok && !r.redirected) c.put(req, r.clone()); return r; }).catch(() => hit || new Response("", { status: 504 }));
+    /* no-cache: hỏi lại máy chủ, không dùng bản trình duyệt giữ 10 phút */
+    const net = fetch(req.url, { cache: "no-cache" }).then(r => { if (r && r.ok && !r.redirected) c.put(req, r.clone()); return r; }).catch(() => hit || new Response("", { status: 504 }));
     return hit || net;
   }));
 });
