@@ -14,7 +14,7 @@ window.NV = {
   },
   /* Tên ngắn hiển thị trên thẻ (nếu khác tên mục) */
   TEN: {
-    "dinh-bo-linh": "Đinh Tiên Hoàng", "le-hoan": "Lê Hoàn (Lê Đại Hành)", "ly-cong-uan": "Lý Công Uẩn (Lý Thái Tổ)",
+    "le-van-duyet": "Lê Văn Duyệt", "dinh-bo-linh": "Đinh Tiên Hoàng", "le-hoan": "Lê Hoàn (Lê Đại Hành)", "ly-cong-uan": "Lý Công Uẩn (Lý Thái Tổ)",
     "tran-nhan-tong": "Trần Nhân Tông", "le-thanh-tong": "Lê Thánh Tông", "quang-trung": "Quang Trung – Nguyễn Huệ",
     "gia-long": "Gia Long", "minh-mang": "Minh Mạng", "nguyen-du": "Nguyễn Du", "phan-boi-chau": "Phan Bội Châu",
     "phan-chau-trinh": "Phan Châu Trinh", "le-van-huu": "Lê Văn Hưu", "tue-tinh": "Tuệ Tĩnh", "ngo-si-lien": "Ngô Sĩ Liên",
@@ -42,6 +42,7 @@ window.NV = {
     "au-lac": ["ct", "qs"], "nam-viet": ["ct"], "hai-ba-trung": ["cm", "qs"], "ba-trieu": ["cm", "qs"], "ly-nam-de": ["ct", "cm"],
     "mai-thuc-loan": ["cm", "qs"], "phung-hung": ["cm", "qs"], "ngo-quyen": ["qs", "ct"],
     /* Tự chủ – Lý – Trần – Hồ */
+    "tran-quang-khai": ["ct", "qs", "vh"], "mac-dang-dung": ["ct", "qs"], "nguyen-huu-canh": ["ct", "qs"], "le-van-duyet": ["ct", "qs"],
     "dinh-bo-linh": ["ct", "qs"], "le-hoan": ["ct", "qs"], "khuong-viet": ["tg", "ct"], "van-hanh": ["tg"], "ly-cong-uan": ["ct"],
     "y-lan": ["ct"], "ly-thuong-kiet": ["qs"], "to-hien-thanh": ["ct"], "tran-thu-do": ["ct"], "tran-hung-dao": ["qs"],
     "tran-binh-trong": ["qs"], "tran-nhan-tong": ["ct", "tg", "vh"], "phap-loa": ["tg"], "huyen-quang": ["tg", "vh"],
