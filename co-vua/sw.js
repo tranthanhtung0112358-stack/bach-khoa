@@ -1,8 +1,8 @@
 /* Học Khai Cuộc — service worker: lưu toàn bộ tệp vào máy để mở được cả khi không có mạng. */
-const CACHE = "co-vua-v23";
+const CACHE = "co-vua-v24";
 const CORE = ["index.html", "dong-bo.js", "nhac.js", "manifest.webmanifest", "icon-192-ma.png", "icon-512-ma.png", "apple-touch-icon-ma.png", "hlv.jpg", "ma-3d-moi.png", "may-trang.png", "may-vang.png", "den.png", "thap.png"];
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(f => new Request(f, { cache: "reload" }))).catch(() => {})).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -29,7 +29,8 @@ self.addEventListener("fetch", e => {
   e.respondWith(caches.open(CACHE).then(async c => {
     let hit = await c.match(req, { ignoreSearch: true });
     if (hit && hit.redirected) { c.delete(req, { ignoreSearch: true }); hit = null; }
-    const net = fetch(req).then(r => { if (r && r.ok && !r.redirected) c.put(req, r.clone()); return r; }).catch(() => hit || new Response("", { status: 504 }));
+    /* no-cache: hỏi lại máy chủ, không dùng bản trình duyệt giữ 10 phút */
+    const net = fetch(req.url, { cache: "no-cache" }).then(r => { if (r && r.ok && !r.redirected) c.put(req, r.clone()); return r; }).catch(() => hit || new Response("", { status: 504 }));
     return hit || net;
   }));
 });

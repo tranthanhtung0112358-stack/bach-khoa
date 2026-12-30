@@ -88,12 +88,16 @@ description: Làm mới, sửa, hoặc thêm tính năng cho các ứng dụng h
 ## 7. Kiểm tra trước khi đưa lên
 1. `cd <thư mục chứa bach-khoa> && python3 -m http.server 8765 &` (server hay chết giữa các lượt → khởi động lại cùng lệnh test).
 2. `node scripts/kiem-tra.js` → mọi dòng phải "ĐẠT" (SW activated, có lộ trình, chuông mở bảng, mở được khi tắt mạng, không lỗi JS). Ảnh `kt_<app>.png` để gửi duyệt.
+2b. Trong thư mục `bach-khoa`, sau khi tăng CACHE: `node .claude/skills/lam-ung-dung-hoc/scripts/kiem-tra-cap-nhat.js <app>` → phải "ĐẠT": ứng dụng đã cài ở bản cũ tự nhận bản mới sau một lần mở lại.
 3. Chụp ảnh iPhone (`devices['iPhone 13']`), ghép ngang bằng PIL, gửi bằng SendUserFile. Video: Playwright `recordVideo` → ffmpeg crop `390:664` (khung nhìn) → mp4.
 4. Sau khi đẩy: đợi ~60–120 giây, `curl` trang thật thêm `?r=$RANDOM` để chắc đã cập nhật (sw.js có CACHE mới).
 
 ## 8. Hướng dẫn cài cho TOM
 - iPhone: Safari → Chia sẻ → Thêm vào MH chính; mở từ biểu tượng; khi có bản mới: mở khi có mạng, vuốt tắt hẳn, mở lại.
 - PC: gửi `assets/CAI-DAT-BACH-KHOA.bat` (1 tệp, bấm đúp; tạo 7 lối tắt `msedge --app=URL`; riêng PAO: `assets/CAI-DAT-PAO.bat` (nguồn `assets/cai-pao.ps1`) trên Desktop + Start Menu, nguồn ở `assets/cai-bach-khoa.ps1`). TOM đã cài được bằng cách này. Cách tay: Chrome/Edge: biểu tượng cài ở thanh địa chỉ (hoặc menu → Cài đặt trang dưới dạng ứng dụng) → ghim thanh tác vụ. Dữ liệu đã đọc PC và điện thoại không đồng bộ.
+
+## Tự cập nhật trên PC
+Biểu tượng phải mở địa chỉ `https://…github.io/bach-khoa/<app>/`, không mở tệp `file:///` (bản chép trong máy không bao giờ cập nhật). Trong sw.js, `addAll` dùng `new Request(f, { cache: "reload" })` và tệp phụ dùng `cache: "no-cache"`; thiếu hai chỗ này thì bản mới vẫn chạy tệp cũ.
 
 ## Cập nhật trên iPhone
 Ứng dụng cài ra màn hình chính chỉ chạy tiếp bản trong bộ nhớ, và GitHub Pages để trang chính `max-age=600`. Vì vậy: sw.js lấy trang bằng `fetch(req.url,{cache:"no-cache"})`; mỗi index.html có đoạn "tự nhận bản mới" (khi quay lại ứng dụng: `registration.update()`, có SW mới thì `controllerchange` → tải lại). PAO hiện "Phiên bản vNN" trong ⚙️ Tùy chọn.
