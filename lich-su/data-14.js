@@ -189,6 +189,7 @@ SU.entries.push(
   gt: [["Gạt cháo, xé băng", "Quân Pháp chạy chữa cho ông. Ông gạt đi và nói: “Bây giờ nếu ta chỉ gắng lây lất mà sống, sao bằng thung dung chết về việc nghĩa”."]],
   tt: ["Khiến kế hoạch “đánh nhanh thắng nhanh” của Pháp ở Đà Nẵng thất bại.", "Lập nhiều đồn điền, làng mới ở Nam Kỳ."],
   bb: ["Nặng về phòng thủ, để địch yên khi quân Pháp ở Gia Định chỉ còn khoảng một nghìn người (1860)."],
+  note: "Ngày mất 20/12/1873 ghi theo nhiều sách, nhưng chưa đối chiếu được với chính sử.",
   ah: { qg: "Tấm gương trung liệt đầu tiên của thành Hà Nội; chín năm sau Hoàng Diệu nối gót. Hai ông được thờ chung ở Bắc Môn." } },
 "hoang-dieu": {
   ts: { xt: "Tên cũ Hoàng Kim Tích, quê làng Xuân Đài, Điện Bàn (Quảng Nam); gia đình Nho học, nhiều anh em đỗ đạt.", hv: "Đỗ Cử nhân, rồi Phó bảng năm 1853.", sn: "Tri phủ, Tri huyện, Án sát, Bố chính, Tham tri; Tổng đốc Hà – Ninh từ đầu năm 1880.", ht: "Tuẫn tiết trưa ngày 25/4/1882, thọ 53 tuổi." },
