@@ -636,6 +636,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 <script src="meo-nho-4.js"></script>
 <script src="meo-nho-5.js"></script>
 <script src="meo-nho-ui.js"></script>
+<script src="cau-hoi.js"></script>
 <script>
 {
 const S = window.SU || { entries: [], periods: [], sources: {}, dynasties: [] };
@@ -987,8 +988,12 @@ function wCard(e, onDay) {
     ${v ? `<p class="wvn"><b>Liên hệ Việt Nam:</b> <a href="#muc-${v[0]}">${esc(byId[v[0]].t)}</a>. ${esc(v[1] || "")}</p>` : ""}
     <a class="go" href="#muc-${e.id}">Đọc toàn bộ →</a></div></article>`;
 }
-/* ===== CÂU ĐỐ LIÊN HỆ KIẾN THỨC: 6 dạng câu sinh từ dữ liệu, kèm mẹo nhớ ===== */
-const QT = { nam: "Năm nào?", thuoc: "Mốc này thuộc mục nào?", lienhe: "Liên hệ Việt Nam – Thế giới", truoc: "Cái nào trước, cái nào sau?", nhanvat: "Đoán nhân vật", cungthoi: "Cùng thời điểm" };
+/* ===== CÂU ĐỐ: phần chính là câu hỏi suy luận viết tay (cau-hoi.js); phần máy ghép chỉ để luyện thứ tự, nhân vật, năm ===== */
+const QT = { suyluan: "Suy luận", visao: "Vì sao?", hequa: "Dẫn tới điều gì?", sosanh: "So sánh", ngonhan: "Gỡ hiểu lầm", truoc: "Trước hay sau?", nhanvat: "Đoán nhân vật", cungthoi: "Cùng thời", nam: "Luyện năm" };
+const TAY = ["suyluan", "visao", "hequa", "sosanh", "ngonhan"];
+const CH = (SU.cauhoi || []).map((c, i) => ({ i, type: c[0] === "lacloai" ? "suyluan" : c[0], q: c[1], d: c[2], s: c[3], g: c[4], ids: c[5].split(" ").filter(x => byId[x]) })).filter(c => c.ids.length);
+/* Bỏ năm trong tên mục để đáp án không tự lộ */
+const boNam = t => t.replace(/\s*\([^)]*\d{3,4}[^)]*\)/g, "").replace(/\s*(?:,\s*)?(?:năm\s+)?\d{3,4}(?:\s*[–-]\s*\d{2,4})?/gi, "").replace(/^[\s:,–-]+/, "").trim();
 const DBQ = [];
 E.forEach(e => (e.db || []).forEach(([t, x]) => {
   if (/TCN|thế kỷ|khoảng/i.test(t)) return;
@@ -996,9 +1001,8 @@ E.forEach(e => (e.db || []).forEach(([t, x]) => {
   if (ys.length !== 1 || +ys[0] > 2026) return;
   DBQ.push({ id: e.id, t, x, y: +ys[0] });
 }));
-const LINKS = []; E.forEach(w => { if (isW(w)) (w.vn || []).forEach(([v, why]) => LINKS.push({ w: w.id, v, why: why || "" })); });
-const SHORT = E.filter(e => e.y > 0 && e.k !== "nhan-vat" && e.k !== "chuyen-de" && ((e.y2 ?? e.y) - e.y) <= 3);
-const PAIRS = []; SHORT.filter(e => !isW(e)).forEach(a => SHORT.filter(b => isW(b) && Math.abs(b.y - a.y) <= 1).forEach(b => PAIRS.push([a.id, b.id])));
+const SHORT = E.filter(e => e.y > 0 && e.k === "su-kien" && ((e.y2 ?? e.y) - e.y) <= 3 && boNam(e.t).length >= 8);
+const PAIRS = []; SHORT.filter(e => !isW(e)).forEach(a => SHORT.filter(b => isW(b) && b.y === a.y).forEach(b => PAIRS.push([a.id, b.id])));
 const PERS = E.filter(e => e.k === "nhan-vat" && (e.nb || e.ts));
 const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pickR = (a, r) => a[Math.floor(r() * a.length)];
@@ -1008,11 +1012,21 @@ function memo(e) {
   const o = E.filter(x => realmOf(x) !== realmOf(e) && x.k !== "nhan-vat" && x.k !== "chuyen-de" && ((x.y2 ?? x.y) - x.y) <= 5 && Math.abs(x.y - e.y) <= 1).sort((a, b) => Math.abs(a.y - e.y) - Math.abs(b.y - e.y))[0];
   return o ? `<span class="memo"><b>Mẹo nhớ:</b> khoảng năm ${e.y}, ${isW(o) ? "trên thế giới" : "ở Việt Nam"} có «<a href="#muc-${o.id}">${esc(o.t)}</a>» (${esc(o.yl)}).</span>` : "";
 }
-function distract(e, n, r, pool) {
-  const near = pool.filter(x => x.id !== e.id && Math.abs(x.y - e.y) < 400);
-  return shuf(near.length >= n ? near : pool.filter(x => x.id !== e.id), r).slice(0, n);
+/* Đáp án nhiễu: lấy những mục gần nhất về thời gian, để phải nghĩ mới loại được */
+function distract(e, n, r, pool) { return shuf(pool.filter(x => x.id !== e.id).sort((a, b) => Math.abs(a.y - e.y) - Math.abs(b.y - e.y)).slice(0, n + 5), r).slice(0, n); }
+function mkOpts(right, wrong, r) { const all = shuf([right, ...wrong], r); return { opts: all.map(x => boNam(x.t)), ans: all.indexOf(right) }; }
+function cauTay(c, r) { const all = shuf([c.d, ...c.s], r); return { type: c.type, tay: c.i, q: esc(c.q), opts: all, ans: all.indexOf(c.d), long: true, hint: esc(c.g), read: c.ids[0], ids: [c.ids[0]] }; }
+/* Câu viết tay: ưu tiên câu lâu chưa gặp */
+function rdG() { try { return JSON.parse(localStorage.getItem("bk-cauhoi") || "[]"); } catch (_) { return []; } }
+function genTay(t) {
+  return (r, R, F) => {
+    let pool = CH.filter(c => (!t || c.type === t) && c.ids.some(x => inR(byId[x], R)) && (!F || c.ids.some(x => F.has(x)))); if (!pool.length) return null;
+    const g = rdG(), moi = pool.filter(c => !g.includes(c.i));
+    if (moi.length) pool = moi; else pool = pool.slice().sort((a, b) => g.indexOf(a.i) - g.indexOf(b.i)).slice(0, Math.max(1, pool.length >> 1));
+    return cauTay(pickR(pool, r), r);
+  };
 }
-function mkOpts(right, wrong, r) { const all = shuf([right, ...wrong], r); return { opts: all.map(x => x.t), ans: all.indexOf(right) }; }
+function daGap(q) { if (q.tay == null) return; const g = rdG().filter(x => x !== q.tay); g.push(q.tay); try { localStorage.setItem("bk-cauhoi", JSON.stringify(g)); } catch (_) {} }
 const GEN = {
   nam(r, R, F) {
     const pool = DBQ.filter(d => inR(byId[d.id], R) && (!F || F.has(d.id))); if (!pool.length) return null;
@@ -1021,46 +1035,37 @@ const GEN = {
     const opts = [...s].sort((a, b) => a - b), txt = String(d.x).split(String(d.y)).join("…");
     return { type: "nam", q: `«${esc(txt)}» gắn với năm nào?<small>Trong mục: ${esc(e.t)}</small>`, opts: opts.map(String), ans: opts.indexOf(d.y), hint: `${esc(d.t)}. ${memo({ ...e, y: d.y })}`, read: e.id, ids: [e.id] };
   },
-  thuoc(r, R, F) {
-    const pool = DBQ.filter(d => inR(byId[d.id], R) && (!F || F.has(d.id))); if (!pool.length) return null;
-    const d = pickR(pool, r), e = byId[d.id];
-    const o = mkOpts(e, distract(e, 3, r, E.filter(x => realmOf(x) === realmOf(e) && x.k !== "chuyen-de")), r);
-    return { type: "thuoc", q: `<span class="qdt">${esc(d.t)}</span> «${esc(d.x)}» — mốc này thuộc mục nào?`, ...o, long: true, hint: `${esc(e.s)} ${memo({ ...e, y: d.y })}`, read: e.id, ids: [e.id] };
-  },
-  lienhe(r, R, F) {
-    const pool = LINKS.filter(l => !F || F.has(l.w) || F.has(l.v)); if (!pool.length) return null;
-    const l = pickR(pool, r), w = byId[l.w], v = byId[l.v], toVN = r() < 0.6, right = toVN ? v : w;
-    const linked = new Set(LINKS.filter(x => toVN ? x.w === w.id : x.v === v.id).map(x => toVN ? x.v : x.w));
-    const o = mkOpts(right, distract(right, 3, r, E.filter(x => realmOf(x) === realmOf(right) && !linked.has(x.id) && x.k !== "chuyen-de")), r);
-    return { type: "lienhe", q: toVN ? `Điều gì ở Việt Nam liên quan đến «${esc(w.t)}» (${esc(w.yl)})?` : `Sự kiện hay nhân vật thế giới nào liên quan đến «${esc(v.t)}» (${esc(v.yl)})?`, ...o, long: true, hint: esc(l.why), read: right.id, ids: [w.id, v.id] };
-  },
   truoc(r, R, F) {
     const pool = SHORT.filter(e => inR(e, R)); if (pool.length < 8) return null;
-    const pk = [], base = F ? SHORT.filter(e => F.has(e.id)) : []; let g = 0;
-    if (base.length) pk.push(pickR(base, r));
-    while (pk.length < 4 && g++ < 400) { const c = pickR(pool, r); if (pk.every(x => x.id !== c.id && Math.abs(x.y - c.y) >= 8)) pk.push(c); }
+    const base = F ? pool.filter(e => F.has(e.id)) : pool; if (!base.length) return null;
+    const goc = pickR(base, r), rong = goc.y > 1850 ? 45 : goc.y > 900 ? 160 : 700, cach = goc.y > 1850 ? 3 : 10, gan = pool.filter(x => Math.abs(x.y - goc.y) <= rong && realmOf(x) === realmOf(goc)), pk = [goc]; let g = 0;
+    if (gan.length < 6) return null;
+    while (pk.length < 4 && g++ < 400) { const c = pickR(gan, r); if (pk.every(x => x.id !== c.id && Math.abs(x.y - c.y) >= cach)) pk.push(c); }
     if (pk.length < 4) return null;
     const late = r() < 0.4, right = pk.slice().sort((a, b) => late ? b.y - a.y : a.y - b.y)[0];
     const o = mkOpts(right, pk.filter(x => x !== right), r);
-    return { type: "truoc", q: `Sự kiện nào diễn ra <b>${late ? "muộn nhất" : "sớm nhất"}</b>?`, ...o, long: true, hint: "Thứ tự thời gian: " + pk.slice().sort((a, b) => a.y - b.y).map(x => `${esc(x.t)} (${esc(x.yl)})`).join(" → "), read: right.id, ids: pk.map(x => x.id) };
+    return { type: "truoc", q: `Bốn sự kiện gần nhau. Sự kiện nào diễn ra <b>${late ? "muộn nhất" : "sớm nhất"}</b>?`, ...o, long: true, hint: "Thứ tự thời gian: " + pk.slice().sort((a, b) => a.y - b.y).map(x => `${esc(x.t)} (${esc(x.yl)})`).join(" → "), read: right.id, ids: pk.map(x => x.id) };
   },
   nhanvat(r, R, F) {
     const pool = PERS.filter(e => inR(e, R) && (!F || F.has(e.id))); if (!pool.length) return null;
-    const e = pickR(pool, r), clues = [...(e.nb || []), ...(e.ts ? [e.ts.xt, e.ts.hv].filter(Boolean) : [])];
-    let c = pickR(clues, r); e.t.split(/[\s(),–-]+/).filter(w => w.length > 2).forEach(w => { c = c.split(w).join("…"); });
+    const e = pickR(pool, r), ten = e.t.split(/[\s(),–-]+/).filter(w => w.length > 1);
+    /* Chỉ lấy gợi ý đủ ý và không lộ tên hay năm sinh, năm mất */
+    const clues = shuf((e.nb || []).filter(c => c.length >= 28 && !ten.some(w => c.includes(w)) && !/\(\d{3,4}/.test(c)), r).slice(0, 2); if (!clues.length) return null;
     const o = mkOpts(e, distract(e, 3, r, PERS.filter(x => realmOf(x) === realmOf(e))), r);
-    return { type: "nhanvat", q: `Ai là người: «${esc(c)}»?`, ...o, long: true, hint: `${esc(e.t)} (${esc(e.yl)}). ${esc(e.s)}`, read: e.id, ids: [e.id] };
+    return { type: "nhanvat", q: clues.length > 1 ? `Đây là ai?<ul class="qgy">${clues.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : `Đây là ai? «${esc(clues[0])}»`, ...o, long: true, hint: `${esc(e.t)} (${esc(e.yl)}). ${esc(e.s)}`, read: e.id, ids: [e.id] };
   },
   cungthoi(r, R, F) {
     const pool = PAIRS.filter(p => !F || F.has(p[0]) || F.has(p[1])); if (!pool.length) return null;
     const p = pickR(pool, r), toW = r() < 0.5, a = byId[toW ? p[0] : p[1]], b = byId[toW ? p[1] : p[0]];
-    const o = mkOpts(b, shuf(SHORT.filter(x => realmOf(x) === realmOf(b) && Math.abs(x.y - a.y) > 40), r).slice(0, 3), r);
-    return { type: "cungthoi", q: `Năm ${a.y}, ${isW(a) ? "trên thế giới" : "ở Việt Nam"} có «${esc(a.t)}». Cùng thời điểm đó, ${isW(b) ? "trên thế giới" : "ở Việt Nam"} diễn ra sự kiện nào?`, ...o, long: true, hint: `«${esc(b.t)}» (${esc(b.yl)}). Ghi nhớ hai sự kiện thành cặp giúp định vị thời gian dễ hơn.`, read: b.id, ids: [a.id, b.id] };
+    const lech = x => Math.abs(x.y - a.y), o = mkOpts(b, distract(b, 3, r, SHORT.filter(x => realmOf(x) === realmOf(b) && lech(x) >= (a.y > 1850 ? 6 : 15) && lech(x) <= (a.y > 1850 ? 60 : 300))), r);
+    return { type: "cungthoi", q: `Khi ${isW(a) ? "thế giới" : "Việt Nam"} đang có «${esc(boNam(a.t))}», thì ${isW(b) ? "thế giới" : "Việt Nam"} có chuyện gì?`, ...o, long: true, hint: `Cùng khoảng năm ${a.y}: «${esc(a.t)}» và «${esc(b.t)}» (${esc(b.yl)}). Nhớ thành một cặp thì dễ định vị thời gian hơn.`, read: b.id, ids: [a.id, b.id] };
   }
 };
+TAY.forEach(t => GEN[t] = genTay(t)); GEN.tay = genTay();
 function makeQ(type, r, R, F) {
-  const types = type && type !== "mix" ? [type] : shuf(Object.keys(GEN), r);
-  for (let k = 0; k < 6; k++) for (const t of types) { const q = GEN[t](r, R, F); if (q && q.ans >= 0 && q.opts.length === 4 && new Set(q.opts).size === 4) return q; }
+  /* Hỗn hợp: bốn câu thì ba câu là suy luận, còn lại xen thứ tự, nhân vật, cùng thời */
+  const may = ["truoc", "nhanvat", "cungthoi"], types = type && type !== "mix" ? [type] : r() < 0.75 ? ["tay", ...shuf(may, r)] : [...shuf(may, r), "tay"];
+  for (let k = 0; k < 12; k++) for (const t of types) { const q = GEN[t](r, R, F); if (q && q.ans >= 0 && q.opts.length === 4 && new Set(q.opts).size === 4) return q; }
   return null;
 }
 function rdS() { try { return JSON.parse(localStorage.getItem("bk-ontap") || "{}"); } catch (_) { return {}; } }
@@ -1078,25 +1083,27 @@ function revealQ(root, q, j) {
 }
 function nextBtn(root, label, fn) { const b = document.createElement("button"); b.className = "btn qnext"; b.type = "button"; b.textContent = label; b.onclick = fn; root.appendChild(b); }
 /* Câu đố của ngày: 5 câu cố định theo ngày */
-const DTYPES = ["lienhe", "nam", "cungthoi", "nhanvat", "truoc"];
-function dailyQs(n) { const r = rng(n * 97 + 13); return DTYPES.map(t => makeQ(t, r, "all")).filter(Boolean); }
+const NGAY = shuf(CH, rng(20260));
+/* Năm câu viết tay mỗi ngày, xoay hết bộ rồi mới lặp lại */
+function dailyQs(n) { const r = rng(n * 97 + 13), m = NGAY.length; return m < 5 ? [] : [0, 1, 2, 3, 4].map(k => cauTay(NGAY[(n * 5 + k) % m], r)); }
 function rdD() { try { return JSON.parse(localStorage.getItem("bk-daily") || "{}"); } catch (_) { return {}; } }
 function drawDaily(n, isToday) {
-  const box = $("#dq"), qs = dailyQs(n), D0 = rdD(), old = readQuiz();
-  const sv = D0.day === n ? D0 : { day: n, a: [], streak: D0.streak ?? old.streak ?? 0, last: D0.last ?? old.lastOk };
+  const box = $("#dq"), qs = dailyQs(n), D0 = rdD(), old = readQuiz(); if (!qs.length) return;
+  if (D0.v !== 2) { D0.a = []; D0.v = 2; } /* đổi bộ câu hỏi: bỏ câu trả lời dở của bộ cũ, giữ chuỗi ngày */
+  const sv = D0.day === n ? D0 : { v: 2, day: n, a: [], streak: D0.streak ?? old.streak ?? 0, last: D0.last ?? old.lastOk };
   const ans = isToday ? (sv.a || []).slice() : [];
-  const head = () => `<span class="streak">${sv.streak ? `Chuỗi: ${sv.streak} ngày` : ""}</span><h3>Câu đố của ngày</h3><p class="sub">5 câu liên hệ kiến thức, đổi mới mỗi ngày.</p>`;
+  const head = () => `<span class="streak">${sv.streak ? `Chuỗi: ${sv.streak} ngày` : ""}</span><h3>Câu đố của ngày</h3><p class="sub">5 câu suy luận, đổi mới mỗi ngày. Không cần nhớ năm, chỉ cần nghĩ.</p>`;
   const render = () => {
     if (ans.length >= qs.length) {
       const ok = ans.filter((j, k) => j === qs[k].ans).length;
-      box.innerHTML = head() + `<div class="qdone"><b>${ok}/${qs.length}</b> câu đúng${isToday ? " hôm nay" : ""}.</div><ol class="qrev">${qs.map((q, k) => `<li class="${ans[k] === q.ans ? "ok" : "no"}">${QT[q.type]}: <span>${esc(q.opts[q.ans])}</span></li>`).join("")}</ol><a class="btn qmore" href="#on-tap">Luyện thêm ở mục Ôn tập →</a>`;
+      box.innerHTML = head() + `<div class="qdone"><b>${ok}/${qs.length}</b> câu đúng${isToday ? " hôm nay" : ""}.</div><ol class="qrev">${qs.map((q, k) => `<li class="${ans[k] === q.ans ? "ok" : "no"}">${q.q} <span>${esc(q.opts[q.ans])}</span></li>`).join("")}</ol><a class="btn qmore" href="#on-tap">Luyện thêm ở mục Ôn tập →</a>`;
       return;
     }
     const i = ans.length, q = qs[i];
     box.innerHTML = head() + `<div class="qprog">${qs.map((_, k) => `<i class="${k < ans.length ? (ans[k] === qs[k].ans ? "ok" : "no") : k === i ? "cur" : ""}"></i>`).join("")}</div>` + qCard(q, `<span class="qn">Câu ${i + 1}/${qs.length}</span>`);
     const root = box.querySelector(".qz");
     root.querySelectorAll(".opts button").forEach(b => b.onclick = () => {
-      const j = +b.dataset.j; record(q, revealQ(root, q, j)); ans.push(j);
+      const j = +b.dataset.j; record(q, revealQ(root, q, j)); if (isToday) daGap(q); ans.push(j);
       if (isToday) { sv.a = ans.slice(); if (ans.length === qs.length && sv.done !== n) { sv.streak = (sv.last === n - 1 ? sv.streak || 0 : 0) + 1; sv.last = n; sv.done = n; } try { localStorage.setItem("bk-daily", JSON.stringify(sv)); } catch (_) {} }
       nextBtn(root, ans.length < qs.length ? "Câu tiếp theo →" : "Xem kết quả", render);
     });
@@ -1108,7 +1115,7 @@ const OT = { mode: "mix", scope: "all", fix: false, n: 0, ok: 0 };
 const otStat = s => `Phiên này: <b>${OT.ok}/${OT.n}</b> đúng · Tổng cộng: ${s.ok || 0}/${s.done || 0} câu · Đang cần ôn lại: ${Object.keys(s.sai || {}).filter(id => byId[id]).length} mục`;
 function drawOnTap() {
   const s = rdS(), nsai = Object.keys(s.sai || {}).filter(id => byId[id]).length;
-  $("#v-on-tap").innerHTML = `<h2>Ôn tập</h2><p class="intro">Câu đố sinh từ chính các mục trong bách khoa: năm của từng mốc, liên hệ Việt Nam – thế giới, sự kiện cùng thời, thứ tự trước sau, đoán nhân vật qua xuất thân và nét nổi bật. Sau mỗi câu có <b>mẹo nhớ</b> gắn sự kiện với một mốc cùng thời; câu trả lời sai được ghi lại để ôn lại sau.</p>
+  $("#v-on-tap").innerHTML = `<h2>Ôn tập</h2><p class="intro">Phần chính là <b>câu hỏi suy luận</b>: vì sao chuyện đó xảy ra, nó dẫn tới điều gì, hai việc khác nhau ở đâu, và những điều hay bị hiểu lầm. Mỗi câu đều có lời giải thích. Muốn luyện trí nhớ thì chọn "Trước hay sau?", "Đoán nhân vật", "Cùng thời" hoặc "Luyện năm". Câu trả lời sai được ghi lại để ôn lại sau.</p>
     <div class="otbar"><div class="chips" id="otm">${[["mix", "Hỗn hợp"], ...Object.entries(QT)].map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${OT.mode === k && !OT.fix}">${v}</button>`).join("")}<button type="button" data-m="fix" class="fix" aria-pressed="${OT.fix}"${nsai ? "" : " disabled"}>Ôn câu sai (${nsai})</button></div>
     <div class="chips" id="ots">${[["all", "Việt Nam và thế giới"], ["vn", "Chỉ Việt Nam"], ["tg", "Chỉ thế giới"]].map(([k, v]) => `<button type="button" data-s="${k}" aria-pressed="${OT.scope === k}">${v}</button>`).join("")}</div></div>
     <div class="otstat">${otStat(s)}</div><section class="box quiz" id="otq"></section>`;
@@ -1122,7 +1129,7 @@ function nextOT() {
   const box = $("#otq"); if (!q) { box.innerHTML = "<p>Chưa tạo được câu hỏi, hãy đổi dạng câu.</p>"; return; }
   box.innerHTML = qCard(q, `<span class="qn">Câu ${OT.n + 1}</span>`); const root = box.querySelector(".qz");
   root.querySelectorAll(".opts button").forEach(b => b.onclick = () => {
-    const ok = revealQ(root, q, +b.dataset.j); const s2 = record(q, ok); OT.n++; if (ok) OT.ok++;
+    const ok = revealQ(root, q, +b.dataset.j); const s2 = record(q, ok); daGap(q); OT.n++; if (ok) OT.ok++;
     $(".otstat").innerHTML = otStat(s2);
     nextBtn(root, "Câu tiếp theo →", () => { nextOT(); box.scrollIntoView({ block: "nearest" }); });
   });

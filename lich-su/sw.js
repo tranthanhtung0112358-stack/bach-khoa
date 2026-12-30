@@ -1,8 +1,8 @@
 /* Bách Khoa Lịch sử — service worker
    1) Lưu các tệp đã mở vào bộ nhớ đệm để dùng được khi không có mạng.
    2) Nhắc mỗi ngày bằng thông báo (Periodic Background Sync, chủ yếu Chrome/Edge trên Android khi đã cài ra màn hình chính). */
-const CACHE = "bach-khoa-lich-su-v20";
-const CORE = ["index.html", "meo-nho.js", "meo-nho-2.js", "meo-nho-3.js", "meo-nho-4.js", "meo-nho-5.js", "meo-nho-ui.js", "dong-bo.js", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CACHE = "bach-khoa-lich-su-v21";
+const CORE = ["index.html", "meo-nho.js", "meo-nho-2.js", "meo-nho-3.js", "meo-nho-4.js", "meo-nho-5.js", "meo-nho-ui.js", "cau-hoi.js", "dong-bo.js", "nhac.js", "lo-trinh.js", "may-trang.png", "may-vang.png", "den.png", "thap.png", "hinh-tuong.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const DATA = ["data-13.js", "world-12.js", "images-7.js", "nhan-vat.js", "data-1.js", "data-2.js", "data-3.js", "data-4.js", "data-5.js", "data-6.js", "data-7.js", "data-8.js", "data-9.js", "data-10.js", "data-11.js", "data-12.js",
   "world-1.js", "world-2.js", "world-3.js", "world-4.js", "world-5.js", "world-6.js", "world-7.js", "world-8.js", "world-9.js", "world-10.js", "world-11.js", "data-14.js", "data-15.js", "data-16.js", "data-them.js"];
 
