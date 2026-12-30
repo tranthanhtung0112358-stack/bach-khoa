@@ -70,7 +70,7 @@ SU.meo = {
   so: [["22/12/1788: lên ngôi", "88", "Hulk Hogan xé áo hò reo, nâng bổng Nguyễn Huệ lên ngôi trên núi Bân."],
     ["Năm 1789: đại phá quân Thanh", "89", "Horatio Nelson bỏ chiến hạm, cưỡi voi theo quân Tây Sơn húc đổ đồn Ngọc Hồi."],
     ["Năm 1792: vua mất", "92", "Napoleon ngả mũ hai sừng, cúi đầu tiễn vị vua đã đánh tan quân Thanh."]],
-  lt: [["Hai năm cùng đuôi 88", "1288 là cọc Bạch Đằng, 1788 là ngai vàng núi Bân. Cùng Hulk Hogan nhưng một bên ướt sũng, một bên đội mũ vua."],
+  lt: [["Hai năm cùng đuôi 88", "1288 là cọc Bạch Đằng, 1788 là ngai vàng núi Bân. Cùng số 88 của đô vật: một bên quật thuyền xuống cọc, một bên buộc khăn rồi đội mũ vua."],
     ["Mùng 5 phá đồn", "Năm đạo quân, mùng năm Tết: hai số 5 đi cùng nhau."],
     ["Sầm Nghi Đống", "Tên có chữ ĐỐNG: chết ở ĐỐNG Đa."]],
   pao: "Quang Trung đại phá quân Thanh (9 cảnh, Wildwood)" },
