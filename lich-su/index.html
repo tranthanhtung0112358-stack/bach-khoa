@@ -211,6 +211,35 @@ td.yy{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--bronze);f
 .poem dl.pg{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 12px;font-size:13.5px}
 .poem dl.pg dt{font-weight:600;font-style:italic}.poem dl.pg dd{margin:0;color:var(--muted)}
 @media (max-width:600px){.poem{padding:16px}.poem dl.pg{grid-template-columns:minmax(0,1fr)}.poem dl.pg dd{margin-bottom:6px}}
+.mn{margin:0 0 22px;padding:14px 16px 12px;border-radius:14px;max-width:72ch;background:color-mix(in srgb,var(--hl) 28%,var(--paper));border:1px solid color-mix(in srgb,var(--bronze) 40%,transparent)}
+.mn.mn-trong{padding:0;background:none;border:0}
+.mn-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mn-top h4{flex:1 1 180px;margin:0;font:700 19px var(--display);color:var(--bronze)}
+.mn-top h4 small{font:500 13px var(--ui);color:var(--muted)}
+.mn .btn{min-height:44px;font-size:14px;padding:8px 12px}
+.mn h5{margin:16px 0 6px;font:600 14.5px var(--ui);color:var(--bronze)}
+.mn ul,.mn ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mn li,.mn p{font:400 15.5px/1.55 var(--text);margin:0;overflow-wrap:anywhere}
+.mn-ve{margin:12px 0 0;font:italic 500 18px/1.65 var(--text)}
+.mn-ve span.a,.mn-ve span.b{display:block}.mn-ve span.a{padding-left:1.2em}
+.mn-so li>b,.mn-so li>span{display:block}
+.mn-pao{display:block;margin:2px 0;font:500 14px/1.45 var(--ui);color:var(--patina)}
+.mn-pao b{display:inline-block;padding:0 7px;margin-right:4px;border-radius:6px;background:var(--patina);color:var(--paper)}
+.mn-pao small{font-size:13px;color:var(--muted)}
+.mn details{margin-top:14px}.mn summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 14.5px var(--ui);color:var(--bronze)}
+.mn summary::before{content:"▸";margin-right:8px}.mn details[open]>summary::before{content:"▾"}
+.mn-cung{margin-top:10px!important}.mn-cung li{padding-top:10px;border-top:1px solid var(--line)}
+.mn-vt{display:flex;gap:8px;align-items:baseline;font:600 14px/1.4 var(--ui);color:var(--muted)}
+.mn-vt i{flex:none;min-width:24px;text-align:center;font-style:normal;border-radius:999px;background:var(--bronze);color:var(--paper);padding:1px 6px}
+.mn p.mn-t{font-weight:600;margin:4px 0}.mn p.mn-n{color:var(--muted);font-style:italic;margin-top:4px}
+.mn p.mn-hd{font:400 13.5px/1.5 var(--ui);color:var(--muted);margin-top:10px}
+.mn p.mn-gc{white-space:pre-wrap}.mn p.mn-msg{font:500 14px/1.5 var(--ui);color:var(--patina)}.mn p.mn-msg:not(:empty){margin-top:10px}
+.mn-che .mn-an:not(.mo){filter:blur(6px);cursor:pointer;user-select:none;-webkit-user-select:none}
+.mn-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mn-sua textarea,.mn-sua input{width:100%;font:400 16px/1.5 var(--ui);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);resize:vertical}
+.mn-r{margin:0 0 12px}.mn-r2{display:flex;gap:6px;margin-bottom:6px}.mn-r2 input.so{flex:0 0 96px}.mn-r2 .btn{flex:none}
+.mn-r label{display:block;margin:8px 0;font:500 13.5px var(--ui);color:var(--muted)}
+.mn .btn.mn-luu{background:var(--patina);border-color:var(--patina);color:var(--paper)}
 .nb{margin:0 0 22px;padding:16px 18px 14px;border-radius:14px;max-width:72ch;background:linear-gradient(135deg,color-mix(in srgb,var(--patina) 12%,var(--paper)),var(--paper));border:1px solid color-mix(in srgb,var(--patina) 35%,transparent)}
 .nb h4{margin:0 0 8px;font:700 17px var(--display);color:var(--patina)}
 .nb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
@@ -596,6 +625,8 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute
 <script src="nhan-vat.js"></script>
 <script src="kings.js"></script>
 <script src="data-them.js"></script>
+<script src="meo-nho.js"></script>
+<script src="meo-nho-ui.js"></script>
 <script>
 {
 const S = window.SU || { entries: [], periods: [], sources: {}, dynasties: [] };
@@ -665,8 +696,13 @@ function setRealm(r) {
 /* Bộ lọc */
 $("#fk").innerHTML = `<option value="">Tất cả</option>` + Object.entries(KIND).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
 $("#fe").innerHTML = `<option value="">Tất cả</option>` + Object.entries(EV).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+/* thẻ lọc "Có mẹo nhớ" */
+function tagMeo() { E.forEach(e => { e.tag = (e.tag || []).filter(t => t !== "meo"); if (MEO.has(e.id)) e.tag.push("meo"); }); }
+tagMeo();
 function drawRibbon() {
+  const nMeo = E.filter(e => realmOf(e) === st.realm && MEO.has(e.id)).length;
   $("#ribbon").innerHTML = `<button class="era" data-p="" aria-pressed="${!st.p && !st.tag}"><i style="--c:var(--bronze)"></i>Mọi thời kỳ</button>` +
+    (nMeo ? `<button class="era tagb" data-tag="meo" aria-pressed="${st.tag === "meo"}"><i style="--c:var(--bronze-2)"></i>🧠 Có mẹo nhớ <small>${nMeo} mục</small></button>` : "") +
     (st.realm === "tg" ? Object.entries(TAGS).map(([k, t]) => `<button class="era tagb" data-tag="${k}" aria-pressed="${st.tag === k}"><i style="--c:${t.c}"></i>${t.ten} <small>${E.filter(e => (e.tag || []).includes(k) && isW(e)).length} mục</small></button>`).join("") : "") +
     PER_OF(st.realm).map(p => `<button class="era" data-p="${p.id}" aria-pressed="${st.p === p.id}" style="--c:${p.mau}">${PIMG[p.id] ? `<img src="img/${PIMG[p.id]}.jpg" alt="" loading="lazy">` : "<i></i>"}${esc(p.ten)} <small>${esc(p.khoang)} · <span class="rp">${rdPct(E.filter(e => e.p === p.id))[2]}%</span></small></button>`).join("");
   drawBanner();
@@ -741,7 +777,7 @@ function drawList() {
   drawRealm();
   $("#count").textContent = r.length + " mục";
   $("#list").innerHTML = r.length ? r.map(e => { const k = firstImg(e); return `<button class="item" data-id="${e.id}" aria-current="${st.cur === e.id}">
-      <div class="ic"><div class="yr">${esc(e.yl)}</div><div class="tt">${mark(e.t)}</div><div class="ss">${mark(e.s)}</div></div>${k ? `<img class="th" src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${IMG[k].pos || "center"}">` : ""}</button>`; }).join("")
+      <div class="ic"><div class="yr">${esc(e.yl)}${MEO.has(e.id) ? ` · 🧠 mẹo nhớ` : ""}</div><div class="tt">${mark(e.t)}</div><div class="ss">${mark(e.s)}</div></div>${k ? `<img class="th" src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${IMG[k].pos || "center"}">` : ""}</button>`; }).join("")
     : `<div class="empty">Không tìm thấy mục nào. Thử bỏ bộ lọc thời kỳ, hoặc gõ từ khóa ngắn hơn.</div>`;
   if ((!st.cur || !r.some(e => e.id === st.cur)) && r[0] && !location.hash.startsWith("#muc-")) renderEntry(r[0].id);
   refreshRead();
@@ -828,6 +864,7 @@ function renderEntry(id) {
     ${(() => { const k = imgKey(e); if (!k) return e.k === "nhan-vat" ? `<figure class="ph portrait solo"><img src="img/${e.id}.jpg" alt="${esc(e.t)}" onerror="this.closest('figure').remove()"><figcaption>${esc(e.t)}. Ảnh do người dùng bổ sung.</figcaption></figure>` : figure(PIMG[e.p], "Minh họa thời kỳ " + p.ten + ":");
        const ks = [].concat(k).filter(x => IMG[x]); return ks.length > 1 ? `<div class="ph-row">${ks.map(x => figure(x, "", "portrait")).join("")}</div>` : figure(ks[0], "", IMG[ks[0]] && IMG[ks[0]].portrait ? "portrait solo" : ""); })()}
     <p class="sum">${esc(e.s)}</p>
+    <div class="mn" id="mn"></div>
     ${e.ts ? `<div class="bio"><h4>Xuất thân, học vấn và sự nghiệp</h4><dl>${[["xt", "Xuất thân"], ["hv", "Học vấn"], ["sn", "Con đường sự nghiệp"], ["ht", e.y2 >= 2026 ? "Hiện nay" : "Những năm cuối đời"]].filter(([k]) => e.ts[k]).map(([k, l]) => `<dt>${l}</dt><dd>${esc(e.ts[k])}</dd>`).join("")}</dl></div>` : ""}
     ${e.tp ? `<div class="works"><h4>Tác phẩm tiêu biểu</h4>${e.tp.filter(([k]) => k && IMG[k]).map(([k]) => figure(k, "", "work")).join("")}<ul>${e.tp.map(([, t, d]) => `<li><b>${esc(t)}</b>${d ? ` – ${esc(d)}` : ""}</li>`).join("")}</ul></div>` : ""}
     ${e.bc ? `<div class="ctx"><h4>Bối cảnh thời đại</h4><p>${esc(e.bc)}</p></div>` : ""}
@@ -848,7 +885,7 @@ function renderEntry(id) {
     <div class="rdbar" id="rdbar"></div>
     <div class="tools"><button class="btn" id="cp">Sao chép trích dẫn</button><button class="btn" id="prev">← Mục trước</button><button class="btn" id="next">Mục sau →</button><span class="toast" id="toast"></span></div>`;
   const ordered = E.filter(x => realmOf(x) === realmOf(e)).sort((a, b) => a.y - b.y), i = ordered.findIndex(x => x.id === id);
-  markUI(e);
+  markUI(e); MEO.mount($("#mn"), e.id, () => { tagMeo(); drawRibbon(); drawList(); });
   $("#prev").disabled = i <= 0; $("#next").disabled = i >= ordered.length - 1;
   $("#prev").onclick = () => { if (i > 0) location.hash = "muc-" + ordered[i - 1].id; };
   $("#next").onclick = () => { if (i < ordered.length - 1) location.hash = "muc-" + ordered[i + 1].id; };
@@ -1200,7 +1237,7 @@ drawRibbon(); drawTimeline(); drawDynasties(); drawSources(); drawList(); drawTo
 <script>window.LT_CFG={theme:{bg:'#7a2318',bg2:'#8a2c1f',ink:'#b9773a',bar:'#5a170f',bar2:'#4b130c',foot:'#4b130c',pat:'dongson'},title:"Lộ trình Lịch sử",home:"#hom-nay",token:"hinh-tuong.png",units(){let R={};try{R=JSON.parse(localStorage.getItem("bk-read")||"{}")||{}}catch(e){}const S=window.SU;return S.periods.map(p=>({name:p.ten,items:S.entries.filter(e=>e.p===p.id).map(e=>({id:e.id,t:e.t,done:!!R[e.id],href:"#muc-"+e.id}))}))}};</script>
 <script>window.NHAC_APP="lich-su";</script>
 <script src="nhac.js"></script>
-<script>window.DB_CFG={app:"lich-su",keys:{'bk-read':'mapMax'}};</script>
+<script>window.DB_CFG={app:"lich-su",keys:{'bk-read':'mapMax','bk-meo':'mapLast'}};</script>
 <script src="dong-bo.js"></script>
 <script src="lo-trinh.js"></script>
 <script>/* tự nhận bản mới: mỗi lần quay lại ứng dụng thì kiểm tra cập nhật, có bản mới thì tải lại */(()=>{if(!("serviceWorker" in navigator))return;const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});const up=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")up()});addEventListener("pageshow",e=>{if(e.persisted)up()})})();</script>
