@@ -3,7 +3,7 @@
   "short_name": "Lịch sử",
   "description": "Bách khoa thư lịch sử Việt Nam và thế giới: nhân vật của ngày, ngày này năm xưa, câu đố ôn tập mỗi ngày",
   "lang": "vi",
-  "id": "./",
+  "id": "/bach-khoa/lich-su/",
   "start_url": "./index.html#hom-nay",
   "scope": "./",
   "display": "standalone",
