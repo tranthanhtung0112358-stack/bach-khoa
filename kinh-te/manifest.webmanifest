@@ -3,7 +3,7 @@
   "short_name": "Kinh tế",
   "description": "Bách khoa kinh tế học ba cấp độ: 71 mục từ có ảnh thật, đồ thị, công thức, câu hỏi ôn tập và bài học mỗi ngày",
   "lang": "vi",
-  "id": "./",
+  "id": "/bach-khoa/kinh-te/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
