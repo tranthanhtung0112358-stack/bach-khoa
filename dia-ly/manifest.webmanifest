@@ -3,7 +3,7 @@
   "short_name": "Địa lý",
   "description": "Bách khoa địa lý ba cấp độ: 84 bài có ảnh thật, hình vẽ, công thức, câu hỏi ôn tập và bài học mỗi ngày",
   "lang": "vi",
-  "id": "./",
+  "id": "/bach-khoa/dia-ly/",
   "start_url": "./index.html#hom-nay",
   "scope": "./",
   "display": "standalone",
