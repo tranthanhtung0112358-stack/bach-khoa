@@ -3,7 +3,7 @@
   "short_name": "Y khoa",
   "description": "Thư viện kiến thức y khoa tiếng Việt: bệnh học, thang điểm lâm sàng, hình minh họa và câu hỏi ôn tập",
   "lang": "vi",
-  "id": "./",
+  "id": "/bach-khoa/TEN-THU-MUC/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
