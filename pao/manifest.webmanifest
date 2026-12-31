@@ -3,7 +3,7 @@
   "short_name": "PAO",
   "description": "Hệ thống ghi nhớ PAO Dominic 00–99: thẻ ôn kiểu Anki, hồ sơ nhân vật, video, ghép số và lộ trình học",
   "lang": "vi",
-  "id": "./",
+  "id": "/bach-khoa/pao/",
   "start_url": "./index.html#luyen",
   "scope": "./",
   "display": "standalone",
