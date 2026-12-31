@@ -3,7 +3,7 @@
   "short_name": "Khai cuộc",
   "description": "Thư viện khai cuộc cờ vua có bàn cờ luyện tập, hình thế cờ đặc trưng và ôn tập",
   "lang": "vi",
-  "id": "./",
+  "id": "/bach-khoa/co-vua/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
