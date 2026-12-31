@@ -2,7 +2,7 @@
   "name": "Bách khoa Thiên văn",
   "short_name": "Thiên văn",
   "description": "Bách khoa thiên văn học cho người mới bắt đầu: 62 bài có ảnh NASA/ESA, hình vẽ, câu hỏi ôn tập và bài học mỗi ngày",
-  "lang": "vi",
+  "lang": "/bach-khoa/thien-van/",
   "id": "./",
   "start_url": "./index.html#hom-nay",
   "scope": "./",
